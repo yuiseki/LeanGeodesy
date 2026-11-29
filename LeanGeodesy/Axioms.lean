@@ -2470,3 +2470,39 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.LocalApprox.drop_10km' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.LocalApprox.drop_10km
+
+/-- info: 'Geodesy.ofEnu_enu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ofEnu_enu
+
+/-- info: 'Geodesy.enu_ofEnu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.enu_ofEnu
+
+/-- info: 'Geodesy.enu_localToECEF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.enu_localToECEF
+
+/-- info: 'Geodesy.norm_ofEnu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_ofEnu
+
+/-- info: 'Geodesy.ned_eq_enu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ned_eq_enu
+
+/-- info: 'Geodesy.norm_ned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_ned
+
+/-- info: 'Geodesy.swapNeg_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.swapNeg_det
+
+/-- info: 'Geodesy.enu_change_origin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.enu_change_origin
+
+/-- info: 'Geodesy.norm_enu_ofEnu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_enu_ofEnu
