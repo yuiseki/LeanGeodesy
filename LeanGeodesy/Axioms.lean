@@ -2366,3 +2366,75 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.SphereEllipsoid.geoDist_sub_chordDist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.SphereEllipsoid.geoDist_sub_chordDist_le
+
+/-- info: 'Geodesy.up_eq_normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.up_eq_normal
+
+/-- info: 'Geodesy.inner_east_north' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.inner_east_north
+
+/-- info: 'Geodesy.inner_east_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.inner_east_up
+
+/-- info: 'Geodesy.inner_north_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.inner_north_up
+
+/-- info: 'Geodesy.norm_east' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_east
+
+/-- info: 'Geodesy.norm_north' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_north
+
+/-- info: 'Geodesy.norm_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_up
+
+/-- info: 'Geodesy.east_cross_north' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.east_cross_north
+
+/-- info: 'Geodesy.north_cross_east' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.north_cross_east
+
+/-- info: 'Geodesy.enu_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.enu_reconstruct
+
+/-- info: 'Geodesy.norm_enu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_enu
+
+/-- info: 'Geodesy.enu_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.enu_sub
+
+/-- info: 'Geodesy.dist_enu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.dist_enu
+
+/-- info: 'Geodesy.pole_frame_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.pole_frame_not_unique
+
+/-- info: 'Geodesy.areaElement_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.areaElement_eq
+
+/-- info: 'Geodesy.capFraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.capFraction
+
+/-- info: 'Geodesy.uniform_latitude_biased' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.uniform_latitude_biased
+
+/-- info: 'Geodesy.arcsin_sampling_cdf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.arcsin_sampling_cdf

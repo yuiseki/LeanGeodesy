@@ -65,3 +65,5 @@ import LeanGeodesy.CRS.EPSG
 import LeanGeodesy.SphereEllipsoid
 import LeanGeodesy.SphereEllipsoid.StereographicMercator
 import LeanGeodesy.SphereEllipsoid.ChordApprox
+import LeanGeodesy.LocalFrame
+import LeanGeodesy.SphereSampling
