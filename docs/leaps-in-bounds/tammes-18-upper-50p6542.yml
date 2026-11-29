@@ -1,0 +1,20 @@
+constant: tammes-18
+bound: upper
+value: '50.6542'
+kind: lean
+lean:
+  url: https://github.com/yuiseki/LeanGeodesy/blob/d8cacc962844ec7fbfcf4e5a5a8ade8e2329ef28/LeanGeodesy/Spherical/Tammes18LeapsInBounds.lean
+  theorem: Geodesy.Spherical.tammes18_upperBound_leapsInBounds
+submitted_by: yuiseki
+date: 2026-11-29
+notes: >-
+  Degree-8 Bachoc–Vallentin three-point SDP certificate checked in the Lean kernel by `decide`
+  (`Geodesy.Spherical.tammes_18_strict_upper_317_500`: every 18 points on the unit sphere that are
+  pairwise at least theta apart satisfy theta < arccos(317/500) ≈ 50.65414426°), followed by
+  arccos(317/500) ≤ 50.6542° (`arccos_317_500_le_deg_506542`, Taylor bounds and pi_gt_d20/pi_lt_d20).
+  The theorem's type is RadicalUpperBound 18 [(253271, 1)] 5000 unfolded into Mathlib definitions
+  (EuclideanSpace ℝ (Fin 3), norm, InnerProductGeometry.angle); the same file copies the
+  definitions of Statements/Radical.lean and Statements/Tammes.lean and checks the match by
+  `LeapsInBoundsCopy.tammes18 := tammes18_upperBound_leapsInBounds`. Built with Lean v4.34.0 and
+  Mathlib v4.34.0 (`lake build LeanGeodesyResearch`); axioms: propext, Classical.choice,
+  Quot.sound (no sorry, no native_decide). Improves Robinson (1961), 50.68095°.
