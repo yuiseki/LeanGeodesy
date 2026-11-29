@@ -3,6 +3,7 @@ import JointWorld.Terrain
 import JointWorld.World
 import JointWorld.Camera
 import JointWorld.Aggregation
+import JointWorld.Clearance
 
 /-!
 # Axiom audit of the four-library joint theorems
@@ -101,3 +102,31 @@ Built only when `LEAN_SPATIAL_STATISTICS` is given to `scripts/joint_check.sh`.
 /-- info: 'JointWorld.intersectionWeights_props' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JointWorld.intersectionWeights_props
+
+/-- info: 'JointWorld.Clearance.clear_move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.clear_move
+
+/-- info: 'JointWorld.Clearance.clear_moves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.clear_moves
+
+/-- info: 'JointWorld.Clearance.valid_of_clear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.valid_of_clear
+
+/-- info: 'JointWorld.Clearance.budget_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.budget_valid
+
+/-- info: 'JointWorld.Clearance.ae_budget_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.ae_budget_valid
+
+/-- info: 'JointWorld.Clearance.toward_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.toward_small
+
+/-- info: 'JointWorld.Clearance.drift_breaks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.Clearance.drift_breaks

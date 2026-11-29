@@ -45,6 +45,7 @@ places that import them together.
 | D | Georeferenced cameras: ECEF → ENU → camera isometry, epipolar consistency | Complete (normalized cameras) | `camCoords_dist`, `georeferenced_epipolar` |
 | E | Aggregation and uncertainty: contiguity weights from regions | Partial | `intersectionWeights_props` |
 | F | Constrained world generator: frame, Gaussian heights, terrain, jittered obstacle valid a.s. and non-degenerate, observation | Partial (small fixed world) | `frame_isometry`, `heights_law`, `jitter_base_valid`, `jitter_preserves`, `jitter_ae_valid`, `jitter_nontrivial`, `observation_consistent` |
+| F′ | Composed randomizers: clearance budget `2nδ < c` keeps disjointness for `n` steps of size `δ`, also almost surely; per-step bounds alone do not compose | Complete for disjointness constraints | `clear_moves`, `budget_valid`, `ae_budget_valid`, `drift_breaks` (`joint/JointWorld/Clearance.lean`) |
 
 ## Next steps (smallest first)
 
