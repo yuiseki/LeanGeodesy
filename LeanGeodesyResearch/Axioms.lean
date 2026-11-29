@@ -56,6 +56,22 @@ Built as part of `lake build LeanGeodesyResearch`.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.tammes_18_strict_upper_317_500
 
+/-- info: 'Geodesy.Spherical.cos_deg_506542_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.cos_deg_506542_le
+
+/-- info: 'Geodesy.Spherical.arccos_317_500_le_deg_506542' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.arccos_317_500_le_deg_506542
+
+/-- info: 'Geodesy.Spherical.tammes18_upperBound_leapsInBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.tammes18_upperBound_leapsInBounds
+
+/-- info: 'Geodesy.Spherical.LeapsInBoundsCopy.tammes18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.LeapsInBoundsCopy.tammes18
+
 /-- info: 'Geodesy.Spherical.arccos_317_500_lt_deg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.arccos_317_500_lt_deg

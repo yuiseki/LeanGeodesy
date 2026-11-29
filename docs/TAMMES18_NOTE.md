@@ -4,6 +4,12 @@
 > bound for Tammes `N = 18` (`Tammes18BV8.lean`), strictly improving R. M. Robinson's
 > (1961, Theorem Ba, Section 9.1) classical bound $T(18) \le 50.68095^\circ$.
 
+> **Leaps in Bounds form:** `Tammes18LeapsInBounds.lean` restates the bound as
+> `T(18) ≤ 50.6542°` in the exact form of Leaps in Bounds' `RadicalUpperBound 18 [(253271, 1)] 5000`
+> (`tammes18_upperBound_leapsInBounds`, unfolded into Mathlib definitions; the match with a copy of
+> their statement is checked by `LeapsInBoundsCopy.tammes18`), via
+> `arccos(317/500) ≤ 50.6542°` (`arccos_317_500_le_deg_506542`).
+
 ## 1. Main Mathematical Statements (`Tammes18BV8.lean`)
 
 We formalize and verify unconditionally in the Lean 4 kernel the following upper

@@ -1,3 +1,4 @@
 import LeanGeodesy.Spherical.KissingNumber3
 import LeanGeodesy.Spherical.Tammes18
 import LeanGeodesy.Spherical.Tammes18BV8
+import LeanGeodesy.Spherical.Tammes18LeapsInBounds
