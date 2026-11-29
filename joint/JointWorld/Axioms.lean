@@ -4,6 +4,7 @@ import JointWorld.World
 import JointWorld.Camera
 import JointWorld.Aggregation
 import JointWorld.Clearance
+import JointWorld.WorldV2
 
 /-!
 # Axiom audit of the four-library joint theorems
@@ -130,3 +131,75 @@ Built only when `LEAN_SPATIAL_STATISTICS` is given to `scripts/joint_check.sh`.
 /-- info: 'JointWorld.Clearance.drift_breaks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JointWorld.Clearance.drift_breaks
+
+/-- info: 'JointWorld.V2.orient₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.orient₁
+
+/-- info: 'JointWorld.V2.orient₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.orient₂
+
+/-- info: 'JointWorld.V2.mesh_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.mesh_covers
+
+/-- info: 'JointWorld.V2.terrainH_eq_interp₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainH_eq_interp₁
+
+/-- info: 'JointWorld.V2.terrainH_eq_interp₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainH_eq_interp₂
+
+/-- info: 'JointWorld.V2.terrainH_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainH_diag
+
+/-- info: 'JointWorld.V2.terrainH_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainH_le
+
+/-- info: 'JointWorld.V2.terrainH_add_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainH_add_const
+
+/-- info: 'JointWorld.V2.valid_observationConsistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.valid_observationConsistent
+
+/-- info: 'JointWorld.V2.downRot_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.downRot_mem
+
+/-- info: 'JointWorld.V2.obstacles_follow_terrain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.obstacles_follow_terrain
+
+/-- info: 'JointWorld.V2.generate_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_valid
+
+/-- info: 'JointWorld.V2.generate_observationConsistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_observationConsistent
+
+/-- info: 'JointWorld.V2.generate_ae_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_ae_valid
+
+/-- info: 'JointWorld.V2.height0_hasGaussianLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.height0_hasGaussianLaw
+
+/-- info: 'JointWorld.V2.generate_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_nondegenerate
+
+/-- info: 'JointWorld.V2.generate_heights_law_ne_dirac' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_heights_law_ne_dirac
+
+/-- info: 'JointWorld.V2.generate_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.generate_nonconstant
