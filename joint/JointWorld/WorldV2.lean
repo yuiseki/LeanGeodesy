@@ -63,6 +63,10 @@ the placement adapts to them.
   (`generate_heights_law_ne_dirac`); nonconstancy follows
   (`generate_nonconstant`), not conversely
   (`Randomization.nonconstant_but_degenerate`);
+* `generate_heights_support`: for positive definite `S` the law of the
+  generated vertex heights has full support `ℝ⁴`: the generator covers every
+  height configuration in the sense of the support (obstacle jitters are
+  constrained to the admissible box and are not claimed to cover anything);
 * `obstacles_follow_terrain`: raising all heights by `c` raises both obstacle
   bases by `c`;
 * `downRot_eq_quatRot`: the camera orientation is the rotation of the unit
@@ -442,5 +446,14 @@ theorem generate_heights_law_ne_dirac [IsProbabilityMeasure ν] (hS : S.PosDef) 
 theorem generate_nonconstant (hS : S.PosDef) : Randomization.Nonconstant (generate φ lam p₀) := by
   have : IsProbabilityMeasure (law 0 S (Measure.dirac 0)) := by unfold law; infer_instance
   exact (generate_nondegenerate φ lam p₀ 0 S (Measure.dirac 0) hS).nonconstant
+
+/-- **Coverage of the height configurations**: for positive definite `S` the
+law of the generated vertex heights has the whole of `ℝ⁴` as support; every
+height vector is a possible outcome in the sense of the support. -/
+theorem generate_heights_support [IsProbabilityMeasure ν] (hS : S.PosDef) :
+    ((law m S ν).map fun ω => WithLp.toLp 2 (generate φ lam p₀ ω).heights).support = Set.univ := by
+  have h : (fun ω : Ω => WithLp.toLp 2 (generate φ lam p₀ ω).heights) = Prod.fst := rfl
+  rw [h, law, Measure.map_fst_prod, measure_univ, one_smul]
+  exact support_multivariateGaussian m hS
 
 end JointWorld.V2

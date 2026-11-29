@@ -45,7 +45,7 @@ places that import them together.
 | D | Georeferenced cameras: ECEF → ENU → camera isometry, epipolar consistency | Complete (normalized cameras) | `camCoords_dist`, `georeferenced_epipolar` |
 | E | Aggregation and uncertainty: contiguity weights from regions | Partial | `intersectionWeights_props` |
 | F | Constrained world generator (V1): frame, Gaussian heights, terrain, jittered obstacle valid a.s., nonconstant jitter map, observation | Partial (separate statements, superseded by G) | `frame_isometry`, `heights_law`, `jitter_base_valid`, `jitter_preserves`, `jitter_ae_valid`, `jitter_nontrivial`, `observation_consistent` |
-| G | **Integrated world generator (V2)**: one `World` state (ENU origin, two-triangle terrain with four Gaussian vertex heights, two box obstacles placed on the generated terrain, ground, free space, camera pose and intrinsics, target) and one `generate : Ω → World`; validity, observation consistency and nondegeneracy proved for the same generated world | Complete for this minimal model; support coverage not proved | `generate_valid`, `generate_ae_valid`, `generate_observationConsistent`, `generate_nondegenerate`, `generate_heights_law_ne_dirac`, `obstacles_follow_terrain` (`joint/JointWorld/WorldV2.lean`) |
+| G | **Integrated world generator (V2)**: one `World` state (ENU origin, two-triangle terrain with four Gaussian vertex heights, two box obstacles placed on the generated terrain, ground, free space, camera pose and intrinsics, target) and one `generate : Ω → World`; validity, observation consistency and nondegeneracy proved for the same generated world | Complete for this minimal model (heights cover `ℝ⁴` in the sense of the support; obstacle jitters only stay admissible) | `generate_valid`, `generate_ae_valid`, `generate_observationConsistent`, `generate_nondegenerate`, `generate_heights_law_ne_dirac`, `generate_heights_support`, `obstacles_follow_terrain`, `downRot_eq_quatRot`, `terrainMesh_oriented_not_closed` (`joint/JointWorld/WorldV2.lean`) |
 | F′ | Composed randomizers: clearance budget `2nδ < c` keeps disjointness for `n` steps of size `δ`, also almost surely; per-step bounds alone do not compose | Complete for disjointness constraints | `clear_moves`, `budget_valid`, `ae_budget_valid`, `drift_breaks` (`joint/JointWorld/Clearance.lean`) |
 
 ## What the earlier joint and library theorems actually state
@@ -62,6 +62,18 @@ Audit of names whose meaning could be read more strongly than the statement.
 | `observation_consistent` (joint F) | the epipolar identity for an arbitrary point and arbitrary depths, including depth zero by Lean's `x / 0 = 0` | positive depth, visibility, or that the point belongs to a generated world; G's `valid_observationConsistent` states these |
 | `clear_moves`, `budget_valid`, `ae_budget_valid` (joint F′) | `n` steps each moving points by at most `δ` keep clearance `c − 2nδ`, hence disjointness when `2nδ < c`; almost surely when the step lists satisfy this almost surely | containment, contact or other RCC8 relations; independence is not assumed and not needed |
 | `quaternion_double_cover` (LCG) | `q` and `−q` induce the same conjugation `v ↦ q v q⁻¹` | that conjugation lands in `SO(3)`, that it is onto, or that the fibre is exactly `{q, −q}` |
+
+## Verification boundary of the world generator (G)
+
+| Kind of guarantee | What it covers here |
+| --- | --- |
+| Proved by the Lean kernel | every theorem named in row G, about the mathematical objects `World`, `Valid`, `generate`, `law`: validity for all heights and admissible jitters, almost sure validity, observation consistency of the same generated world, nondegeneracy and full support of the height law, terrain-dependent placement |
+| Non-computational constructions | the Gaussian law `N(m, S)` (Mathlib's `multivariateGaussian`, defined through the matrix square root), the product law with the jitter law, supports and almost-sure statements; these are measures, not samplers |
+| Checkable by executable procedures | the combinatorial mesh tests (`Meshes.Oriented`, `Meshes.Closed`), the exact rational triangle–triangle and ray–triangle tests (`triTriQ`, `rayTriQ`) and convex-hull membership (`Hull.InHull`) of LeanComputationalGeometry, all decided by `decide` on rational data |
+| Depends on an external random number generator | that a program's samples follow `N(m, S)` and the jitter law; nothing about pseudo-random generators is proved |
+| Depends on floating point | any implementation computing heights, square roots of covariance matrices, or projections in floating point; the proofs are over `ℝ` and the exact tests over `ℚ` |
+| Depends on an external simulator | physics (stability of obstacles on terrain, contact), rendering, sensor noise; none is modelled |
+| Needs real data | whether the covariance, the obstacle model or the camera placement resemble any real place, and whether training on such worlds transfers to real observations |
 
 ## Next steps (smallest first)
 
