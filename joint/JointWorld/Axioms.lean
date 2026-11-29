@@ -1,6 +1,8 @@
 import JointWorld.SphericalKernel
 import JointWorld.Terrain
 import JointWorld.World
+import JointWorld.Camera
+import JointWorld.Aggregation
 
 /-!
 # Axiom audit of the four-library joint theorems
@@ -83,3 +85,19 @@ Built only when `LEAN_SPATIAL_STATISTICS` is given to `scripts/joint_check.sh`.
 /-- info: 'JointWorld.common_motion_preserves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JointWorld.common_motion_preserves
+
+/-- info: 'JointWorld.dot_ofLp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.dot_ofLp
+
+/-- info: 'JointWorld.camCoords_dist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.camCoords_dist
+
+/-- info: 'JointWorld.georeferenced_epipolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.georeferenced_epipolar
+
+/-- info: 'JointWorld.intersectionWeights_props' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.intersectionWeights_props
