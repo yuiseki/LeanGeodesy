@@ -2438,3 +2438,35 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.arcsin_sampling_cdf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.arcsin_sampling_cdf
+
+/-- info: 'Geodesy.LocalApprox.drop_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.drop_nonneg
+
+/-- info: 'Geodesy.LocalApprox.drop_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.drop_le
+
+/-- info: 'Geodesy.LocalApprox.le_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.le_drop
+
+/-- info: 'Geodesy.LocalApprox.horizontal_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.horizontal_lt
+
+/-- info: 'Geodesy.LocalApprox.sub_cube_lt_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.sub_cube_lt_horizontal
+
+/-- info: 'Geodesy.LocalApprox.chord_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.chord_lt
+
+/-- info: 'Geodesy.LocalApprox.arc_sub_chord_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.arc_sub_chord_lt
+
+/-- info: 'Geodesy.LocalApprox.drop_10km' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LocalApprox.drop_10km

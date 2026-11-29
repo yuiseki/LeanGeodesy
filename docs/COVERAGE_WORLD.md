@@ -13,7 +13,7 @@ and sampling, spherical harmonic analysis). The existing theorem tables are in
 | L3 | ECEF ↔ ENU for a fixed origin: reconstruction, isometry | Complete | `enu`, `enu_reconstruct`, `norm_enu`, `enu_sub`, `dist_enu` | |
 | L4 | Frame degeneracy at the poles | Counterexample | `pole_frame_not_unique` | |
 | L5 | Ellipsoidal vertical vs gravity vertical | Not Started | — | the gravity field and the geoid are not geometric and are not modelled |
-| L6 | Local plane approximation: arc vs chord, tangent-plane height error | Partial | `SphereEllipsoid/ChordApprox.lean` (existing) | quantitative ENU-plane error bounds not yet stated |
+| L6 | Local plane approximation: arc vs chord, tangent-plane height error | Partial | `SphereEllipsoid/ChordApprox.lean` (existing); `LocalApproximation.lean`: `drop_le`, `le_drop`, `horizontal_lt`, `sub_cube_lt_horizontal`, `chord_lt`, `arc_sub_chord_lt`, `drop_10km` | sphere only: curvature drop `d²/(2R)` to fourth order, horizontal and chord errors `O(d³/R²)`, 10 km gives 7.84 to 7.85 m; azimuth-dependent ellipsoidal drop not stated |
 | L7 | Area element in latitude–longitude coordinates | Complete | `areaElement_eq` (`M N cos φ`) | |
 | L8 | Area-uniform sampling of latitude, bias of uniform latitude | Complete | `capFraction`, `uniform_latitude_biased`, `arcsin_sampling_cdf` | joint law with longitude and rotation invariance of the sphere measure not formalised |
 | L9 | Orthometric height, geoid undulation, slope, aspect, surface gradient | Not Started | — | |
