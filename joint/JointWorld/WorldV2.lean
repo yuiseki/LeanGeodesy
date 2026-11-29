@@ -64,7 +64,11 @@ the placement adapts to them.
   (`generate_nonconstant`), not conversely
   (`Randomization.nonconstant_but_degenerate`);
 * `obstacles_follow_terrain`: raising all heights by `c` raises both obstacle
-  bases by `c`.
+  bases by `c`;
+* `downRot_eq_quatRot`: the camera orientation is the rotation of the unit
+  quaternion `i` (LeanComputationalGeometry's `Rotation.lean`);
+  `terrainMesh_oriented_not_closed`: the terrain mesh is oriented and has a
+  boundary (LeanComputationalGeometry's `Mesh.lean`).
 
 ## Trust boundary
 
@@ -273,6 +277,17 @@ theorem downRot_mem : downRot ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := b
     fin_cases i <;> fin_cases j <;>
       simp [downRot, Matrix.mul_apply, Fin.sum_univ_three]
   · simp [downRot, Matrix.det_fin_three]
+
+/-- **The camera orientation is the rotation of the unit quaternion `i`**
+(LeanComputationalGeometry's `quatRot`): a half turn about the east axis. -/
+theorem downRot_eq_quatRot : downRot = quatRot ⟨0, 1, 0, 0⟩ := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [downRot, quatRot]
+
+/-- The terrain mesh as a combinatorial mesh: consistently oriented, and **not
+closed** (it has a boundary), as a surface patch over the square should be. -/
+theorem terrainMesh_oriented_not_closed :
+    Meshes.Oriented [(0, 1, 2), (0, 2, 3)] = true ∧ Meshes.Closed [(0, 1, 2), (0, 2, 3)] = false := by
+  decide
 
 /-- Unit focal length, principal point at the origin. -/
 def unitK : Intrinsics := ⟨1, 0, 0, one_pos⟩

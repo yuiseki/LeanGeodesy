@@ -203,3 +203,11 @@ Built only when `LEAN_SPATIAL_STATISTICS` is given to `scripts/joint_check.sh`.
 /-- info: 'JointWorld.V2.generate_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JointWorld.V2.generate_nonconstant
+
+/-- info: 'JointWorld.V2.downRot_eq_quatRot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.downRot_eq_quatRot
+
+/-- info: 'JointWorld.V2.terrainMesh_oriented_not_closed' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms JointWorld.V2.terrainMesh_oriented_not_closed
