@@ -2506,3 +2506,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.norm_enu_ofEnu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.norm_enu_ofEnu
+
+/-- info: 'Geodesy.norm_direction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.norm_direction
+
+/-- info: 'Geodesy.measurable_direction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.measurable_direction
+
+/-- info: 'Geodesy.direction_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.direction_isometry
+
+/-- info: 'Geodesy.map_direction_stdGaussian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.map_direction_stdGaussian
+
+/-- info: 'Geodesy.stdGaussian_singleton_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.stdGaussian_singleton_zero
+
+/-- info: 'Geodesy.ae_norm_direction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ae_norm_direction
