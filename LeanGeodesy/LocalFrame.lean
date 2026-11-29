@@ -2,6 +2,7 @@ import LeanGeodesy.GeodeticCoordinate
 import LeanGeodesy.Curvature
 import LeanGeodesy.FirstFundamentalForm
 import LeanGeodesy.Helmert
+import LeanGeodesy.Geodesic
 
 /-!
 # Local tangent frames: ENU and NED
@@ -12,8 +13,8 @@ At geodetic latitude `φ` and longitude `λ` the **east, north, up** vectors are
 * `north = (−sin φ cos λ, −sin φ sin λ, cos φ)`,
 * `up    = (cos φ cos λ, cos φ sin λ, sin φ)`,
 
-`up` being the ellipsoid normal of `GeodeticCoordinate.normal`
-(`up_eq_normal`): the *ellipsoidal* vertical, which is not the direction of
+`up` being the ellipsoid normal of `GeodeticCoordinate.normal` and the `direction` of
+`Geodesic.lean` (`up_eq_normal`): the *ellipsoidal* vertical, which is not the direction of
 gravity (the plumb line) and not the direction to the Earth's centre on an
 ellipsoid; neither can be derived from this geometry alone.
 
@@ -44,21 +45,22 @@ noncomputable def east (lam : ℝ) : E3 := vec3 (-sin lam) (cos lam) 0
 /-- The north unit vector. -/
 noncomputable def north (φ lam : ℝ) : E3 := vec3 (-sin φ * cos lam) (-sin φ * sin lam) (cos φ)
 
-/-- The up unit vector (ellipsoid normal). -/
-noncomputable def up (φ lam : ℝ) : E3 := vec3 (cos φ * cos lam) (cos φ * sin lam) (sin φ)
+/-- The up unit vector (ellipsoid normal): the existing `direction` of
+`Geodesic.lean`, under the name used for local frames. -/
+noncomputable abbrev up (φ lam : ℝ) : E3 := Geodesic.direction φ lam
 
 theorem up_eq_normal (c : GeodeticCoordinate) (lam : ℝ) (h : c.lon = (lam : Real.Angle)) :
     up c.lat.1 lam = c.normal := by
-  simp [up, GeodeticCoordinate.normal, h, Real.Angle.cos_coe, Real.Angle.sin_coe]
+  simp [up, Geodesic.direction, GeodeticCoordinate.normal, h, Real.Angle.cos_coe, Real.Angle.sin_coe]
 
 theorem inner_east_north (φ lam : ℝ) : inner ℝ (east lam) (north φ lam) = 0 := by
   rw [east, north, inner_vec3]; ring
 
 theorem inner_east_up (φ lam : ℝ) : inner ℝ (east lam) (up φ lam) = 0 := by
-  rw [east, up, inner_vec3]; ring
+  rw [east, up, Geodesic.direction, inner_vec3]; ring
 
 theorem inner_north_up (φ lam : ℝ) : inner ℝ (north φ lam) (up φ lam) = 0 := by
-  rw [north, up, inner_vec3]; linear_combination (-(sin φ * cos φ)) * sin_sq_add_cos_sq lam
+  rw [north, up, Geodesic.direction, inner_vec3]; linear_combination (-(sin φ * cos φ)) * sin_sq_add_cos_sq lam
 
 theorem norm_east (lam : ℝ) : ‖east lam‖ = 1 := by
   have h : ‖east lam‖ ^ 2 = 1 := by
@@ -73,13 +75,13 @@ theorem norm_north (φ lam : ℝ) : ‖north φ lam‖ = 1 := by
 
 theorem norm_up (φ lam : ℝ) : ‖up φ lam‖ = 1 := by
   have h : ‖up φ lam‖ ^ 2 = 1 := by
-    rw [up, norm_vec3_sq]
+    rw [up, Geodesic.direction, norm_vec3_sq]
     linear_combination (cos φ ^ 2) * sin_sq_add_cos_sq lam + sin_sq_add_cos_sq φ
   nlinarith [norm_nonneg (up φ lam)]
 
 /-- **ENU is right handed**: `east × north = up`. -/
 theorem east_cross_north (φ lam : ℝ) : cross (east lam) (north φ lam) = up φ lam := by
-  simp only [cross, east, north, up, vec3_0, vec3_1, vec3_2]
+  simp only [cross, east, north, up, Geodesic.direction, vec3_0, vec3_1, vec3_2]
   apply vec3_congr
   · ring
   · ring
@@ -88,7 +90,7 @@ theorem east_cross_north (φ lam : ℝ) : cross (east lam) (north φ lam) = up �
 /-- **NED is right handed**: `north × east = −up` (down). -/
 theorem north_cross_east (φ lam : ℝ) : cross (north φ lam) (east lam) = -up φ lam := by
   have : -up φ lam = vec3 (-(cos φ * cos lam)) (-(cos φ * sin lam)) (-sin φ) := by
-    ext i; fin_cases i <;> simp [up, vec3]
+    ext i; fin_cases i <;> simp [up, Geodesic.direction, vec3]
   rw [this]
   simp only [cross, east, north, vec3_0, vec3_1, vec3_2]
   apply vec3_congr
@@ -108,7 +110,7 @@ theorem enu_reconstruct (φ lam : ℝ) (d : E3) :
   set x := d 0; set y := d 1; set z := d 2
   have hφ := sin_sq_add_cos_sq φ
   have hl := sin_sq_add_cos_sq lam
-  simp only [east, north, up, inner_vec3, vec3_smul, vec3_add]
+  simp only [east, north, up, Geodesic.direction, inner_vec3, vec3_smul, vec3_add]
   apply vec3_congr
   · linear_combination (x * cos lam ^ 2 + y * sin lam * cos lam) * hφ + x * hl
   · linear_combination (y * sin lam ^ 2 + x * sin lam * cos lam) * hφ + y * hl
@@ -140,7 +142,7 @@ east vectors. -/
 theorem pole_frame_not_unique :
     up (π / 2) 0 = up (π / 2) (π / 2) ∧ east 0 ≠ east (π / 2) := by
   constructor
-  · simp [up]
+  · simp [up, Geodesic.direction]
   · intro h
     have := congrArg (fun v : E3 => v 1) h
     simp [east] at this
