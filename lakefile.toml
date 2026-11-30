@@ -1,6 +1,9 @@
 name = "lean-geodesy"
 version = "0.1.0"
 defaultTargets = ["LeanGeodesy"]
+# Mathlib is built with the module system; Lean v4.35.0 warns on every
+# non-module file that imports it. This library does not use the module system.
+allowNonModules = true
 
 [[lean_lib]]
 name = "LeanGeodesy"
@@ -13,4 +16,4 @@ globs = ["LeanGeodesyResearch", "LeanGeodesyResearch.Axioms"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.0"
+rev = "v4.35.0"

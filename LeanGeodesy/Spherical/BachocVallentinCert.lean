@@ -34,6 +34,13 @@ namespace Geodesy.Spherical
 
 open scoped Matrix
 
+/-- `==` on `ℤ` in the certificate checkers is `Int.decEq`. Since Lean v4.35.0 the
+default `BEq ℤ` instance comes from core's `Std.LinearOrderPackage ℤ`, whose proof
+fields use `Classical.choice`; that would make every certificate validity check
+depend on `Classical.choice` and `Quot.sound` as well as `propext`. This scoped
+instance keeps those checks on `propext` alone. -/
+scoped instance (priority := high) intBEqOfDecEq : BEq ℤ := instBEqOfDecidableEq
+
 /-! ## Exact integer matrix representation and Cholesky + DD verification -/
 
 /-- Entry `(i, j)` of a matrix stored as `List (List ℤ)`, defaulting to `0`. -/
