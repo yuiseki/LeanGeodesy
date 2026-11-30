@@ -89,7 +89,7 @@ Let $T(N)$ denote the maximum possible minimum geodesic angle among $N$ points o
 
 No external solver (Clarabel, CVXPY, NumPy, SciPy) is part of the trusted
 computing base. Every claim is independently checked in the Lean 4 kernel
-(`v4.34.0`, Mathlib `v4.34.0`) with zero unfinished proofs, no `native_decide`,
+(`v4.35.0`, Mathlib `v4.35.0`) with zero unfinished proofs, no `native_decide`,
 and no custom axioms (`LeanGeodesy/Axioms.lean`):
 
 - `Geodesy.Spherical.tammes18BV8Cert_valid` → `[propext]`

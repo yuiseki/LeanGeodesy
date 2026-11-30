@@ -111,10 +111,11 @@ for `morton z x y` to be the code of a tile, `x, y < 2 ^ z`. Subtraction is
 
 ## Toolchain note
 
-- Upstream lean-rs pins Lean `v4.35.0`, while LeanGeodesy,
-  LeanComputationalGeometry and LeanGeospatial pin Lean `v4.34.0` and Mathlib
-  `v4.34.0` together (see `AGENTS.md`). `lean-rust` builds unchanged under Lean
-  `v4.34.0` (`lake +leanprover/lean4:v4.34.0 build lean-rust`), generating Rust
+- Upstream lean-rs pins Lean `v4.35.0`. LeanGeodesy,
+  LeanComputationalGeometry and LeanGeospatial pin Lean `v4.35.0` and Mathlib
+  `v4.35.0` together (see `AGENTS.md`), the same Lean as lean-rs. `lean-rust`
+  was previously also checked under Lean `v4.34.0`
+  (`lake +leanprover/lean4:v4.34.0 build lean-rust`), generating Rust
   from `LeanGeodesy.Tiles.Quadtree`, `LeanGeodesy.Tiles.Morton` and
   `LeanGeodesy.Tiles.Hilbert`.
 - `Nat` in Rust is `lean_rust::Nat`. Narrowing to `u32` or `u64` is ordinary
