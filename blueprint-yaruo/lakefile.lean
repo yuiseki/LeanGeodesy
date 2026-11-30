@@ -6,21 +6,22 @@ open Lake DSL
 -- to their revisions; otherwise VersoBlueprint's shallower requirements win
 -- and Mathlib or the books rebuild against other versions:
 -- ProofWidgets and Plausible as Mathlib has them, and Verso, SubVerso,
--- verso-slides and illuminate at Verso v4.34.0, as the books in manual/ use it.
+-- verso-slides and illuminate at Verso v4.35.0-patch1, as the books in
+-- manual/ use it and as the v4.35.0 branch of VersoBlueprint expects.
 require «lean-geodesy» from ".."
 require proofwidgets from git
-  "https://github.com/leanprover-community/ProofWidgets4"@"106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
-require verso from git "https://github.com/leanprover/verso"@"v4.34.0"
+  "https://github.com/leanprover-community/ProofWidgets4"@"df72b022e558978a1c50264cfc4d7fec86fa8e04"
+require verso from git "https://github.com/leanprover/verso"@"v4.35.0-patch1"
 require subverso from git
-  "https://github.com/leanprover/subverso"@"9b90b7f938d6169246325df002351014f49945ef"
-require «verso-slides» from git "https://github.com/leanprover/verso-slides"@"v4.34.0"
+  "https://github.com/leanprover/subverso"@"892d6dc520270b5fb8c1291dd1b131e8c16255ed"
+require «verso-slides» from git "https://github.com/leanprover/verso-slides"@"v4.35.0"
 require plausible from git
-  "https://github.com/leanprover-community/plausible"@"118aa17ee84656b8bd727fef7c458ee8c833385c"
+  "https://github.com/leanprover-community/plausible"@"dfa4f38190d07c37e315953e08b90fe2d95b3c24"
 require illuminate from git
-  "https://github.com/leanprover/illuminate"@"a1a61c9678da010e958ed24cdfa6f635b85f172a"
--- The v4.34.0 release branch at the merge of leanprover/verso-blueprint#471.
+  "https://github.com/leanprover/illuminate"@"f77493ba242e94f518b125ef2e538cd4ab0ca678"
+-- The head of the v4.35.0 release branch of leanprover/verso-blueprint.
 require VersoBlueprint from git
-  "https://github.com/leanprover/verso-blueprint"@"5d230ee7369bb6c18e667803c75f96dee5377d94"
+  "https://github.com/leanprover/verso-blueprint"@"7a1519102476aa270df2f309a2e340f46d7d16e1"
 
 package LeanGeodesyBlueprintYaruo where
   packagesDir := "../.lake/packages"
