@@ -2530,3 +2530,155 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.ae_norm_direction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.ae_norm_direction
+
+/-- info: 'Geodesy.Spherical.sum_gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sum_gram_eq
+
+/-- info: 'Geodesy.Spherical.dist_sq_eq_gram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.dist_sq_eq_gram
+
+/-- info: 'Geodesy.Spherical.gram_comp_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.gram_comp_isometry
+
+/-- info: 'Geodesy.Spherical.rank_gram_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.rank_gram_le
+
+/-- info: 'Geodesy.Spherical.exists_gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_gram_eq
+
+/-- info: 'Geodesy.Spherical.exists_code_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_code_iff_gram
+
+/-- info: 'Geodesy.Spherical.sum_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sum_inner_le
+
+/-- info: 'Geodesy.Spherical.simplex_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.simplex_bound
+
+/-- info: 'Geodesy.Spherical.simplex_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.simplex_tight
+
+/-- info: 'Geodesy.Spherical.simplex_tight_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.simplex_tight_card_le
+
+/-- info: 'Geodesy.Spherical.IsPDKernel.add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.IsPDKernel.add
+
+/-- info: 'Geodesy.Spherical.IsPDKernel.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.IsPDKernel.smul
+
+/-- info: 'Geodesy.Spherical.IsPDKernel.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.IsPDKernel.mul
+
+/-- info: 'Geodesy.Spherical.isPDKernel_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isPDKernel_const
+
+/-- info: 'Geodesy.Spherical.isPDKernel_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isPDKernel_id
+
+/-- info: 'Geodesy.Spherical.isPDKernel_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isPDKernel_pow
+
+/-- info: 'Geodesy.Spherical.isPDKernel_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isPDKernel_poly
+
+/-- info: 'Geodesy.Spherical.posSemidef_sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.posSemidef_sum_nonneg
+
+/-- info: 'Geodesy.Spherical.sum_mul_inner_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sum_mul_inner_sq_ge
+
+/-- info: 'Geodesy.Spherical.isPDKernel_gegenbauer2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isPDKernel_gegenbauer2
+
+/-- info: 'Geodesy.Spherical.posSemidef_of_ldlOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.posSemidef_of_ldlOK
+
+/-- info: 'Geodesy.Spherical.sos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sos_nonneg
+
+/-- info: 'Geodesy.Spherical.sos_nonneg_of_ldlOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sos_nonneg_of_ldlOK
+
+/-- info: 'Geodesy.Spherical.lp_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.lp_weak_duality
+
+/-- info: 'Geodesy.Spherical.lp_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.lp_infeasible
+
+/-- info: 'Geodesy.Spherical.lpDualOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.lpDualOK_sound
+
+/-- info: 'Geodesy.Spherical.trace_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.trace_mul_nonneg
+
+/-- info: 'Geodesy.Spherical.sdp_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sdp_weak_duality
+
+/-- info: 'Geodesy.Spherical.IsPDKernel.posSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.IsPDKernel.posSum
+
+/-- info: 'Geodesy.Spherical.PosSumKernel.add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.PosSumKernel.add
+
+/-- info: 'Geodesy.Spherical.PosSumKernel.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.PosSumKernel.smul
+
+/-- info: 'Geodesy.Spherical.delsarte_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.delsarte_general
+
+/-- info: 'Geodesy.Spherical.simplex_of_delsarte' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.simplex_of_delsarte
+
+/-- info: 'Geodesy.Spherical.twice_dim_of_delsarte' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.twice_dim_of_delsarte
+
+/-- info: 'Geodesy.Spherical.posSum_legendre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.posSum_legendre
+
+/-- info: 'Geodesy.Spherical.delsarte_bound_of_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.delsarte_bound_of_general
+
+/-- info: 'Geodesy.Spherical.exists_gram_eq_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_gram_eq_of_rank_le
+
+/-- info: 'Geodesy.Spherical.exists_code_iff_gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_code_iff_gram_rank
