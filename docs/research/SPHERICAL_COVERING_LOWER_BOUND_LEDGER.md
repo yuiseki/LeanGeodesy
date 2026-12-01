@@ -38,6 +38,10 @@ lemmas.
   A1 declarations are guarded in `LeanGeodesy/Axioms.lean` and depend only on
   `[propext, Classical.choice, Quot.sound]`.
 - A1 commit: `1f72cdb17395453193051a63cbff312937a0ac22`.
-- A2 changes are being verified as an independent increment; no cap-area
-  identity is claimed.
+- A2 validation: the direct source check, `lake build
+  LeanGeodesy.Spherical.SurfaceMeasure LeanGeodesy.Axioms` (3897 jobs), and
+  `lake build` (3898 jobs) passed without warnings. The theorem statements are
+  guarded in `Axioms.lean` with only the standard three axioms.
+- A2 commit: `3d0023acb899797ed7a188c9491fb22bf3c8d013`.
+- No cap-area identity or boundary-null result is claimed by A2.
 - No cap-area identity or general covering lower bound is claimed by A1.
