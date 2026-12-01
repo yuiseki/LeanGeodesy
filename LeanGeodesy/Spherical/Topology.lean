@@ -22,6 +22,8 @@ This module supplies the topological foundations for extremal problems on `S²`:
   centre by at most `δ` changes the covering radius by at most `δ`.
 - `coveringRadius_le_of_range_subset`: adding centres cannot increase the
   covering radius.
+- `coveringRadius_comp_equiv`, `coveringRadius_mapUnitSphere`: invariance under
+  relabelling and orthogonal transformations.
 -/
 
 namespace Geodesy.Spherical
@@ -231,6 +233,37 @@ theorem coveringRadius_le_of_range_subset {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤
   obtain ⟨i, hi⟩ := isCovering_coveringRadius hn p x
   obtain ⟨j, hj⟩ := hrange ⟨i, rfl⟩
   exact ⟨j, by rw [hj]; exact hi⟩
+
+/-- Reordering the labels of a configuration does not change its covering
+radius. -/
+theorem coveringRadius_comp_equiv {n : ℕ} (hn : 1 ≤ n)
+    (p : Fin n → UnitSphere) (σ : Equiv.Perm (Fin n)) :
+    coveringRadius hn (fun i => p (σ i)) = coveringRadius hn p := by
+  apply le_antisymm
+  · apply coveringRadius_le_of_range_subset hn hn
+    intro x hx
+    rcases hx with ⟨i, rfl⟩
+    exact ⟨σ.symm i, by simp⟩
+  · apply coveringRadius_le_of_range_subset hn hn
+    intro x hx
+    rcases hx with ⟨i, rfl⟩
+    exact ⟨σ i, rfl⟩
+
+/-- Orthogonal transformations preserve the covering radius. -/
+theorem coveringRadius_mapUnitSphere {n : ℕ} (hn : 1 ≤ n)
+    (Q : E3 ≃ₗᵢ[ℝ] E3) (p : Fin n → UnitSphere) :
+    coveringRadius hn (fun i => mapUnitSphere Q (p i)) = coveringRadius hn p := by
+  apply le_antisymm
+  · rw [coveringRadius_le_iff]
+    exact (isCovering_mapUnitSphere Q p (coveringRadius hn p)).2
+      (isCovering_coveringRadius hn p)
+  · rw [coveringRadius_le_iff]
+    have h := (isCovering_mapUnitSphere Q.symm (fun i => mapUnitSphere Q (p i))
+      (coveringRadius hn (fun i => mapUnitSphere Q (p i)))).2
+      (isCovering_coveringRadius hn (fun i => mapUnitSphere Q (p i)))
+    convert h using 1
+    funext i
+    exact Subtype.ext (Q.symm_apply_apply (p i).1).symm
 
 /-- Moving every labelled centre by at most `δ` in geodesic distance changes
 the covering radius by at most `δ`. The configurations may contain repeated
