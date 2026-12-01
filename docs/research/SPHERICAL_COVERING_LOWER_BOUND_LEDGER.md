@@ -47,5 +47,5 @@ lemmas.
 - A3 validation: `lake build LeanGeodesy.Spherical.Covering
   LeanGeodesy.Axioms` passed (3897 jobs), including five new axiom guards;
   `lake build` passed (3898 jobs), without warnings.
-- A3 commit: to be recorded after this increment is committed.
+- A3 commit: `fd9730aa5ee5188ab8f935f8f773a16107467fa2`.
 - No cap-area identity or general covering lower bound is claimed by A1.
