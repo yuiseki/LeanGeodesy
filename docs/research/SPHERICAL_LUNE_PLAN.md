@@ -26,7 +26,7 @@ not part of the acceptance criteria for this task.
 
 | Area | Status | Evidence / next action |
 |---|---|---|
-| L0 existing results | Complete | Cap formulas and great-circle nullity exist in `Spherical/CapAreaAll.lean`; measure invariance under `mapUnitSphere` exists in `SurfaceMeasure.lean`. Prior joint check was verified from its preserved log. |
+| L0 existing results | Complete | Cap formulas and great-circle nullity exist in `Spherical/CapAreaAll.lean`; measure invariance under `mapUnitSphere` exists in `SurfaceMeasure.lean`. Prior joint check was verified from its preserved log and rerun after this increment. |
 | Previous joint-check record | Complete | `a13-a18/logs/joint-check-final3.log`: 9366 jobs and success messages for `Joint`, `JointWorld`, and all four libraries. No elapsed time is printed in this log. |
 | L1 hemisphere/lune foundations | Partial | `Spherical/Lune.lean`: hemisphere-cap equivalence, measurability, symmetry, open inclusion, boundary contained in two great circles and null, open/closed measure equality, and equal/opposite-normal cases. |
 | L2–L3 standardization and longitude geometry | Not started | Need exact Mathlib API investigation before selecting proof route. |
@@ -63,6 +63,11 @@ Checked with a scratch Lean file under the task log directory:
 - `lake build LeanGeodesy.Axioms` passed (3902 jobs); guards confirm the new
   declarations depend only on `[propext, Classical.choice, Quot.sound]`.
 - Full `lake build` passed (3903 jobs; 3.78 s elapsed as reported by `/usr/bin/time`).
+- Four-repository `scripts/joint_check.sh` passed after this increment
+  (9367 jobs; `Joint`, `JointWorld`, both axiom targets, and the false-statement
+  rejection check succeeded). The preserved run is
+  `logs/joint-check-current.log`; the checked out repositories all pin Lean
+  `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - Logs are kept in `/home/yuiseki/Workspaces/tmp/spherical-covering-lune/logs/`.
 
 ## Verification provenance correction

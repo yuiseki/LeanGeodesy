@@ -146,5 +146,17 @@ lemmas.
   committed and pushed as `4c5e03d2b270ecd371c2637a4377387be7885f68`; the
   ledger-only provenance commit is `381b8dbcdb92e2d1c8847163316337d396f53120`.
 
+## Spherical lune follow-up compatibility check
+
+- After adding the exported `Spherical.Lune` foundations, the four-repository
+  `scripts/joint_check.sh` was rerun in a fresh task work directory.
+- Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`
+  matched across the four repositories.
+- The check passed (9367 jobs, exit 0), including `Joint.Axioms`,
+  `JointWorld.Axioms`, `Joint`, `JointWorld`, and rejection of the deliberate
+  false statement. Log: `/home/yuiseki/Workspaces/tmp/spherical-covering-lune/logs/joint-check-current.log`.
+- No elapsed wall-clock duration is claimed because the command was not wrapped
+  with a timer.
+
 - Implementation commit and push: `4c5e03d2b270ecd371c2637a4377387be7885f68`.
   The commit is on `main` and was pushed to `origin/main`.
