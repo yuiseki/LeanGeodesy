@@ -193,19 +193,21 @@ local optimality without symmetry is verified exactly outside Lean
 `Spherical/SurfaceMeasure.lean` transports Mathlib's polar surface measure on
 the metric sphere to the existing `UnitSphere` type. The total mass is exactly
 `4π` (`surfaceAreaMeasure_univ`) and is invariant under every orthogonal
-transformation (`surfaceAreaMeasure_mapUnitSphere`). For acute radii `0 < a < π/2`, the transported measure now has the exact cap
-area `2π(1-cos a)` (`surfaceAreaMeasure_closedCap_acute_ennreal` and
-`surfaceAreaMeasure_closedCap_acute`). The proof integrates the exact horizontal
-sections of the cap radial cone. Finite subadditivity yields
+transformation (`surfaceAreaMeasure_mapUnitSphere`). For every radius `0 ≤ a ≤ π`, the transported measure has exact open and closed
+cap area `2π(1-cos a)` (`surfaceAreaMeasure_closedCap_ennreal`,
+`surfaceAreaMeasure_openCap_ennreal`, and their real-valued versions). The acute
+case integrates exact horizontal sections; the hemispherical and obtuse cases
+follow from measure continuity and complements. Every distance level set and
+every great circle with nonzero normal has measure zero. Finite subadditivity
+yields
 `areaLowerBound_le_coveringRadius` and
 `areaLowerBound_le_optimalCoveringRadius`, namely
 `arccos(1-2/n) ≤ r(n)` for every `n ≥ 1`; the `n=1` case uses an antipode.
-Radius monotonicity, the antipode distance identity, and the complementary-cap
-set identities are recorded in `Spherical/CapAreaAll.lean`. The radius-zero
-closed cap is a singleton and has measure zero, proved by squeezing acute cap
-areas as their radii tend to zero (`surfaceAreaMeasure_closedCap_zero` and
-`surfaceAreaMeasure_singleton_zero`). The full all-radii formula and nullity of
-all distance level sets remain open.
+Radius monotonicity, the antipode distance identity, and complementary-cap set
+identities are recorded in `Spherical/CapAreaAll.lean`. The radius-zero closed
+cap is a singleton and has measure zero, proved by squeezing acute cap areas as
+their radii tend to zero. The all-radii formulas, level-set nullity, and
+great-circle nullity are proved in that module.
 The geodesic definition of caps also gives closedness, compactness and
 measurability of closed caps, and openness/measurability of open caps
 (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`,

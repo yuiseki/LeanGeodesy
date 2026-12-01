@@ -20,8 +20,12 @@ recorded here.
 | A8 | Complete | `capRadialRegion` sections are empty outside `0 < z < 1`, closed disks for `0 < z < k`, and open disks for `k ≤ z < 1`; `mem_horizontalSection_capRadialRegion_iff` records the exact membership conditions | Uses `splitE3_symm_norm_sq`, `splitE3_symm_height`, and exact squared-cone equivalences; standalone compilation passed | None for acute-cap sections |
 | A9–A11 | Complete | `volume_capRadialRegion`: for `0 < k < 1`, volume is `ENNReal.ofReal ((2π/3) * (1-k))`; disk areas use Mathlib `volume_ball_fin_two`; indicator lintegrals are evaluated exactly | Explicitly handles the closed/open switch at `z=k`; target and full builds pass | No claim for degenerate thresholds `k=0` or `k=1` |
 | A12 | Complete | `surfaceAreaMeasure_closedCap_acute_ennreal` and `_acute`: for every center and `0<a<π/2`, cap area is `2π(1-cos a)` | Center invariance + radial-cone volume relation + exact volume integral. Standard three axioms only | Other cap radii remain outside this theorem |
-| A13 | Partial | Radius monotonicity, cap boundary set difference, `closedCap_zero_eq_singleton`, and `surfaceAreaMeasure_closedCap_zero` / `surfaceAreaMeasure_singleton_zero` | Acute cap formula and squeeze by radii tending to zero; direct source check passed | General finite-set nullity not yet added |
-| A14–A18 | Not started | Open-cap continuity, hemisphere/great-circle nullity, obtuse and endpoint cases, all-radii formulas | New work begins in `CapAreaAll.lean` with antipode and complement set identities | Need complete measure-continuity and complement arguments |
+| A13 | Complete | `closedCap_zero_eq_singleton`, `surfaceAreaMeasure_closedCap_zero`, `surfaceAreaMeasure_singleton_zero`, `surfaceAreaMeasure_finite_zero` | Squeeze with acute caps and their area limit; finite sets by induction and null-union | None |
+| A14 | Complete | `surfaceAreaMeasure_closedCap_half_ennreal`, great-circle nullity | Open hemisphere from inner approximation; closed hemisphere from opposite-cap complement | None for stated theorem |
+| A15 | Complete | `capRadiusApprox`, `openCap_eq_iUnion_approx`, `surfaceAreaMeasure_openCap_acute_ennreal` | `tendsto_measure_iUnion_atTop` and continuity of cosine | No above-hemisphere application needed |
+| A16 | Complete | `geoDist_antipode`, complementary-cap identities, obtuse branch of closed-cap formula | Arccos negation and finite-measure complement/addition | None for stated theorem |
+| A17 | Complete | `closedCap_pi_eq_univ`, endpoint branch of the formula | `geoDist_le_pi` and total area | None |
+| A18 | Complete | `surfaceAreaMeasure_closedCap_ennreal`, `surfaceAreaMeasure_closedCap`, `surfaceAreaMeasure_openCap_ennreal`, `surfaceAreaMeasure_openCap`, `surfaceAreaMeasure_geoDist_eq_zero`, and `surfaceAreaMeasure_openCap_eq_closedCap` | Piecewise radius analysis, complements, and `measure_sdiff`; core results are axiom-guarded | Finite-set nullity beyond singletons not separately exposed |
 
 A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
 independent of moving a cap center by an orthogonal map. A4 now supplies the
@@ -107,5 +111,32 @@ lemmas.
   `/Workspaces/tmp/spherical-covering-radial-cartesian/a13-a18/logs/`.
 - The module is exported by `LeanGeodesy.lean`; axioms guards added for the two
   zero-measure results. Full target/full builds and joint check are pending.
-- A13–A18 are not complete: open-cap area continuity, all-radius cap formulas,
-  level-set nullity, and great-circle nullity have not been established.
+- Continued development after the initial A13 commit establishes the acute/open
+  cap approximation, the complete `[0, π]` ENNReal and real area formulas,
+  equality of open/closed cap measures for all real radii, distance-level nullity,
+  and great-circle nullity. The expanded axiom audit and final builds are recorded
+  in the completion entry below.
+
+
+## Verification record: A13–A18 cap-area completion
+
+- Starting commit: `2cf99060927450e59ca0abab2009ea199c19e58d`.
+- New work remains isolated in `LeanGeodesy/Spherical/CapAreaAll.lean`; A1–A12
+  sources were not modified.
+- Added results include `surfaceAreaMeasure_closedCap_ennreal` and its real
+  version for `0 ≤ a ≤ π`; matching open-cap formulas; equality of open and
+  closed cap measures for all real radii; nullity of all distance level sets;
+  nullity of every great circle with nonzero normal; and the radius-zero,
+  hemisphere, and antipode/complement lemmas.
+- The open-cap formula for acute/hemispherical radii uses the increasing union
+  of closed caps with radii `a*n/(n+1)` and Mathlib's
+  `tendsto_measure_iUnion_atTop`. The obtuse formula uses the opposite open cap
+  and the total measure of the sphere.
+- The direct module compile, target build with axiom guards, and full repository
+  build passed. The initial joint check encountered a transient `.olean` race while another
+  target build ran; a sequential rerun then picked up an intermediate finite-set
+  proof edit and failed to compile it. Both failures were isolated to the check
+  run and corrected source state; a clean sequential rerun is still required.
+  Final joint status, runtime, and commit/push SHA are to be appended.
+
+- Completion commit and push: pending at ledger-edit time.

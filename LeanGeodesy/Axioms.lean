@@ -3390,3 +3390,59 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_singleton_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_singleton_zero
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_openCap_acute_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_openCap_acute_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_half_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_half_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_openCap_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_openCap_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_openCap_eq_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_openCap_eq_closedCap
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_geoDist_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_geoDist_eq_zero
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_greatCircle_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_greatCircle_zero
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_openCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_openCap
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi_div_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi_div_three
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi_div_two
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_two_pi_div_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_two_pi_div_three
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_pi
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_finite_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_finite_zero
