@@ -1699,6 +1699,14 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.isCovering_iff_inner_support
 
+/-- info: 'Geodesy.Spherical.configSupport_eq_cos_distToConfig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.configSupport_eq_cos_distToConfig
+
+/-- info: 'Geodesy.Spherical.cos_coveringRadius_eq_configMinimumSupport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.cos_coveringRadius_eq_configMinimumSupport
+
 /-- info: 'Geodesy.Spherical.hullOf_subset_halfSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.hullOf_subset_halfSpace

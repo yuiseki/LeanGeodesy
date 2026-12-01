@@ -6,6 +6,7 @@ Mathlib and the three standard axioms; nothing is assumed.
 
 Files: `Spherical/Topology.lean` (existing: `coveringRadius`,
 `exists_optimal_covering`), `Spherical/Covering.lean` (equivalences),
+`Spherical/CoveringSupport.lean` (exact minimum-support identity),
 `Spherical/CoveringCert.lean` (checker and its soundness),
 `Spherical/CoveringBenchmarks.lean` (octahedron and tetrahedron),
 `Spherical/CoveringLowerBound.lean` (bounds for every configuration, global
@@ -41,6 +42,7 @@ For a configuration `p : Fin n → UnitSphere` and `0 ≤ r ≤ π`:
 | --- | --- |
 | `x ∈ closedCap c r ↔ cos r ≤ ⟪c, x⟫` | `mem_closedCap_iff` |
 | `IsCovering p r ↔ ∀ u, ∃ i, cos r ≤ ⟪p i, u⟫` (the support function of the hull, `max_i ⟪p i, u⟫`, is at least `cos r` in every direction) | `isCovering_iff_inner_support`, `hullOf_subset_halfSpace` |
+| `cos (coveringRadius p) = min_u max_i ⟪p i, u⟫`, with both extrema attained | `configSupport_eq_cos_distToConfig`, `cos_coveringRadius_eq_configMinimumSupport` |
 | for `r ≤ π/2`: `IsCovering p r ↔ closedBall 0 (cos r) ⊆ convexHull (range p)` | `isCovering_iff_closedBall_subset_hullOf`, `coveringRadius_le_iff_closedBall_subset_hullOf` |
 | a supporting plane `⟪p i, u⟫ ≤ c` for all `i` forces `cos r ≤ c` (a hole of depth `arccos c`) | `cos_le_of_supportPlane`, `arccos_le_coveringRadius_of_hole` |
 | the Voronoi cell of `p i` is the sphere cut by `⟪p j - p i, x⟫ ≤ 0`; covering holds iff every cell lies in its own cap | `mem_voronoiCell_iff`, `isCovering_iff_voronoiCell_subset` |

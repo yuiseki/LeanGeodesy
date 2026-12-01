@@ -48,6 +48,7 @@ import LeanGeodesy.Spherical.BachocVallentinCert6
 import LeanGeodesy.Spherical.Legendre16
 import LeanGeodesy.Spherical.BachocVallentinCert8
 import LeanGeodesy.Spherical.Covering
+import LeanGeodesy.Spherical.CoveringSupport
 import LeanGeodesy.Spherical.CoveringCert
 import LeanGeodesy.Spherical.CoveringBenchmarks
 import LeanGeodesy.Spherical.CoveringLowerBound
