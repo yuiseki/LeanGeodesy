@@ -53,5 +53,5 @@ lemmas.
   LeanGeodesy.Spherical.SurfaceMeasure LeanGeodesy.Axioms` passed (3897 jobs);
   `lake build` passed (3898 jobs); the 4-repository joint check passed (9362
   jobs). Axioms are guarded to the standard three.
-- A5 commit: to be recorded after this increment is committed.
+- A5 commit: `3f539a3676f92b38d58fc068857925b8d5133d41`.
 - No cap-area identity or general covering lower bound is claimed by A1.
