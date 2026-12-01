@@ -3554,3 +3554,55 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_complementary_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_complementary_sum
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_hemisphereTripleIntersection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_hemisphereTripleIntersection
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_hemisphereTripleIntersection_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_hemisphereTripleIntersection_ennreal
+
+/-- info: 'Geodesy.Spherical.geoDist_sum_le_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.geoDist_sum_le_two_pi
+
+/-- info: 'Geodesy.Spherical.sphericalInteriorAngle_eq_pi_sub_normalGeoDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sphericalInteriorAngle_eq_pi_sub_normalGeoDist
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_vertexSphericalTriangle_girard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_vertexSphericalTriangle_girard
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_vertexSphericalTriangle_girard_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_vertexSphericalTriangle_girard_ennreal
+
+/-- info: 'Geodesy.Spherical.vertexSphericalTriangle_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.vertexSphericalTriangle_vertices
+
+/-- info: 'Geodesy.Spherical.exists_mem_open_vertexSphericalTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_mem_open_vertexSphericalTriangle
+
+/-- info: 'Geodesy.Spherical.octant_isPositiveSphericalTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.octant_isPositiveSphericalTriangle
+
+/-- info: 'Geodesy.Spherical.vertexInteriorAngleA_octant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.vertexInteriorAngleA_octant
+
+/-- info: 'Geodesy.Spherical.vertexInteriorAngleB_octant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.vertexInteriorAngleB_octant
+
+/-- info: 'Geodesy.Spherical.vertexInteriorAngleC_octant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.vertexInteriorAngleC_octant
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_octant_girard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_octant_girard

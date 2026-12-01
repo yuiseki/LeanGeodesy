@@ -4,6 +4,17 @@ Written 2026-11-28. "Proved" below means proved in this repository and checked
 by Lean (`docs/COVERING.md`); literature claims carry the labels of the surveys
 in this folder (`COVERING_LITERATURE.md`, `COVERING_N9_WIMMER_NACO.md`).
 
+### Spherical triangle area update (2026-12-02)
+
+The prior “missing” item in step 4 is now proved in
+`LeanGeodesy/Spherical/TriangleAngle.lean`: the actual surface measure of
+a positively oriented, nondegenerate vertex triangle equals the sum of its
+tangent-defined interior angles minus `π`. The proof uses the triple-hemisphere
+measure theorem and the supplementary relation between tangent angles and
+inward-normal distances. This closes only the spherical-area ingredient; the
+facet structure, spherical triangulation, Euler count, and fixed-circumradius
+triangle-area inequality in steps 2, 3, and 5 remain open.
+
 ## 1. Proved here
 
 | `N` | Statement | Theorem | Method |
@@ -31,7 +42,7 @@ The classical proof, step by step, with what Lean and Mathlib have:
 | 1 | Holes bound the radius: the circumcentre direction of each hull facet is a hole, so `r ≥` its angular circumradius | have it (`cos_le_of_supportPlane`) |
 | 2 | Hull facets of `N` points in convex position, containing the origin in the interior, project radially to a triangulation of `S²` (non-triangular facets triangulated) | missing: no facet structure of 3-dimensional convex hulls in Mathlib (only exposed faces in general, `Analysis/Convex/Exposed.lean`) |
 | 3 | The triangulation has `2N − 4` triangles | missing: Euler's formula for polytopes or sphere triangulations (Mathlib's Euler characteristics are homological) |
-| 4 | Areas of the triangles sum to `4π` | missing: spherical triangle area and Girard's theorem (area = excess), or a measure proof that cones over facets partition space up to null sets. Mathlib has `Measure.toSphere`, and the repository proves total mass `4π` (`Spherical.surfaceAreaMeasure_univ`) plus the coordinate-integral cap formula (`Projection.capArea_eq`); neither currently supplies a spherical-triangle measure formula or the required facet-cone partition argument |
+| 4 | Areas of the triangles sum to `4π` | Girard's theorem is now proved for each positively oriented vertex triangle (`surfaceAreaMeasure_vertexSphericalTriangle_girard`); summing over a facet triangulation still requires the missing partition/additivity argument |
 | 5 | A spherical triangle of circumradius `≤ r` has area `≤` that of the equilateral one of circumradius `r`, which is increasing in `r` | missing: a trigonometric inequality; elementary once areas exist |
 | 6 | Degenerate configurations: points in a hemisphere (radius `≥ π/2`, done: `pi_div_two_le_of_hemisphere`), coincident points (done: `isCovering_comp_of_range_eq`), non-triangular facets (step 2) | partly done |
 

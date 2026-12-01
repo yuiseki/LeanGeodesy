@@ -88,3 +88,5 @@ import LeanGeodesy.Spherical.CapArea
 
 import LeanGeodesy.Spherical.CapAreaAll
 import LeanGeodesy.Spherical.Lune
+import LeanGeodesy.Spherical.HemisphereIntersection
+import LeanGeodesy.Spherical.TriangleAngle
