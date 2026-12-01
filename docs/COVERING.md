@@ -5,6 +5,7 @@ certificate is, and what it does not show. All of it is checked by Lean from
 Mathlib and the three standard axioms; nothing is assumed.
 
 Files: `Spherical/Topology.lean` (existing: `coveringRadius`,
+`exists_farthestPoint`,
 `exists_optimal_covering`), `Spherical/Covering.lean` (equivalences),
 `Spherical/CoveringSupport.lean` (exact minimum-support identity),
 `Spherical/CoveringCert.lean` (checker and its soundness),

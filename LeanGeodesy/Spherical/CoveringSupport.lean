@@ -71,34 +71,11 @@ theorem cos_coveringRadius_eq_configMinimumSupport {n : ℕ} (hn : 1 ≤ n)
     (p : Fin n → UnitSphere) :
     cos (coveringRadius hn p) = configMinimumSupport hn p := by
   let d : UnitSphere → ℝ := distToConfig hn p
-  have hdcont : Continuous d := by
-    let f : (Fin n → UnitSphere) × UnitSphere → ℝ :=
-      fun px => distToConfig hn px.1 px.2
-    let g : UnitSphere → (Fin n → UnitSphere) × UnitSphere := fun u => (p, u)
-    have hf : Continuous f := continuous_distToConfig hn
-    have hg : Continuous g := by
-      have hp : Continuous (fun _ : UnitSphere => p) := continuous_const
-      exact hp.prodMk continuous_id
-    have hfg : Continuous (fun u => f (g u)) := hf.comp hg
-    have heq : (fun u => f (g u)) = d := by
-      funext u
-      rfl
-    rw [heq] at hfg
-    exact hfg
-  obtain ⟨x, -, hxmax⟩ :=
-    (isCompact_univ : IsCompact (Set.univ : Set UnitSphere)).exists_isMaxOn
-      Set.univ_nonempty hdcont.continuousOn
-  have hmax : d x = coveringRadius hn p := by
-    apply le_antisymm
-    · exact distToConfig_le_coveringRadius hn p x
-    · unfold coveringRadius
-      apply csSup_le (Set.range_nonempty d)
-      rintro _ ⟨y, rfl⟩
-      exact hxmax (Set.mem_univ y)
+  obtain ⟨x, hmax⟩ := exists_farthestPoint hn p
   have hmax' : distToConfig hn p x = coveringRadius hn p := hmax
   have hR0 : 0 ≤ coveringRadius hn p := by
     rw [← hmax]
-    unfold d distToConfig
+    unfold distToConfig
     apply Finset.le_inf'
     intro i hi
     exact geoDist_nonneg _ _

@@ -200,6 +200,37 @@ theorem distToConfig_le_coveringRadius {n : ℕ} (hn : 1 ≤ n) (p : Fin n → U
       (Finset.mem_univ (⟨0, by omega⟩ : Fin n))).trans (geoDist_le_pi _ _)
   exact le_csSup hbdd ⟨x, rfl⟩
 
+/-- Every finite configuration has a farthest point on the sphere: the
+supremum defining its covering radius is attained. -/
+theorem exists_farthestPoint {n : ℕ} (hn : 1 ≤ n) (p : Fin n → UnitSphere) :
+    ∃ x : UnitSphere, distToConfig hn p x = coveringRadius hn p := by
+  let d : UnitSphere → ℝ := distToConfig hn p
+  have hdcont : Continuous d := by
+    let f : (Fin n → UnitSphere) × UnitSphere → ℝ :=
+      fun px => distToConfig hn px.1 px.2
+    let g : UnitSphere → (Fin n → UnitSphere) × UnitSphere := fun x => (p, x)
+    have hf : Continuous f := continuous_distToConfig hn
+    have hg : Continuous g := by
+      have hp : Continuous (fun _ : UnitSphere => p) := continuous_const
+      exact hp.prodMk continuous_id
+    have hfg : Continuous (fun x => f (g x)) := hf.comp hg
+    have heq : (fun x => f (g x)) = d := by
+      funext x
+      rfl
+    rw [heq] at hfg
+    exact hfg
+  obtain ⟨x, -, hxmax⟩ :=
+    (isCompact_univ : IsCompact (Set.univ : Set UnitSphere)).exists_isMaxOn
+      Set.univ_nonempty hdcont.continuousOn
+  have hmax : d x = coveringRadius hn p := by
+    apply le_antisymm
+    · exact distToConfig_le_coveringRadius hn p x
+    · unfold coveringRadius
+      apply csSup_le (Set.range_nonempty d)
+      rintro _ ⟨y, rfl⟩
+      exact hxmax (Set.mem_univ y)
+  exact ⟨x, hmax⟩
+
 theorem isCovering_coveringRadius {n : ℕ} (hn : 1 ≤ n) (p : Fin n → UnitSphere) :
     IsCovering p (coveringRadius hn p) := by
   intro x
