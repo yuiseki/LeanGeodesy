@@ -4,6 +4,7 @@ import LeanGeodesy.Spherical.Topology
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
 /-!
 # Surface measure on the unit sphere
@@ -323,5 +324,53 @@ theorem surfaceAreaMeasure_mapUnitSphere (Q : E3 ≃ₗᵢ[ℝ] E3) :
         (metricSphereMap_continuous Q).measurable]
     _ = Measure.map SphereEllipsoid.unitSphereHomeomorph.symm volume.toSphere := by
       rw [volume_toSphere_map_metricSphereMap]
+
+/-- Every pair of points on the unit sphere is related by an orthogonal
+linear isometry. This uses Mathlib's reflection in the orthogonal complement
+of the span of their difference. -/
+noncomputable def isometryBetweenUnitSphere (c d : UnitSphere) : E3 ≃ₗᵢ[ℝ] E3 :=
+  Submodule.reflection (ℝ ∙ (c.1 - d.1))ᗮ
+
+theorem isometryBetweenUnitSphere_apply (c d : UnitSphere) :
+    isometryBetweenUnitSphere c d c.1 = d.1 := by
+  apply Submodule.reflection_sub
+  rw [c.2, d.2]
+
+/-- An orthogonal map sends the cap about its image center back to the
+original cap under inverse image. -/
+theorem preimage_closedCap_mapUnitSphere (Q : E3 ≃ₗᵢ[ℝ] E3)
+    (c : UnitSphere) (r : ℝ) :
+    (mapUnitSphere Q) ⁻¹' closedCap (mapUnitSphere Q c) r = closedCap c r := by
+  ext x
+  change geoDist (mapUnitSphere Q c) (mapUnitSphere Q x) ≤ r ↔ geoDist c x ≤ r
+  rw [geoDist_mapUnitSphere]
+
+/-- Surface measure is unchanged when a cap and its center are both mapped by
+an orthogonal linear isometry. -/
+theorem surfaceAreaMeasure_closedCap_mapUnitSphere (Q : E3 ≃ₗᵢ[ℝ] E3)
+    (c : UnitSphere) (r : ℝ) :
+    surfaceAreaMeasure (closedCap (mapUnitSphere Q c) r) =
+      surfaceAreaMeasure (closedCap c r) := by
+  calc
+    surfaceAreaMeasure (closedCap (mapUnitSphere Q c) r) =
+        (Measure.map (mapUnitSphere Q) surfaceAreaMeasure)
+          (closedCap (mapUnitSphere Q c) r) := by
+            rw [surfaceAreaMeasure_mapUnitSphere]
+    _ = surfaceAreaMeasure ((mapUnitSphere Q) ⁻¹'
+        closedCap (mapUnitSphere Q c) r) :=
+      Measure.map_apply (mapUnitSphere_continuous Q).measurable
+        (measurableSet_closedCap (mapUnitSphere Q c) r)
+    _ = surfaceAreaMeasure (closedCap c r) := by
+      rw [preimage_closedCap_mapUnitSphere]
+
+/-- The measure of a spherical cap does not depend on its center. -/
+theorem surfaceAreaMeasure_closedCap_center_independent (c d : UnitSphere) (r : ℝ) :
+    surfaceAreaMeasure (closedCap c r) = surfaceAreaMeasure (closedCap d r) := by
+  let Q := isometryBetweenUnitSphere c d
+  have hQ : mapUnitSphere Q c = d := by
+    apply Subtype.ext
+    exact isometryBetweenUnitSphere_apply c d
+  rw [← hQ]
+  exact (surfaceAreaMeasure_closedCap_mapUnitSphere Q c r).symm
 
 end Geodesy.Spherical

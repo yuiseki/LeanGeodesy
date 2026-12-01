@@ -13,13 +13,14 @@ recorded here.
 | A1 | Complete | The sphere's `ENNReal` surface measure is `ENNReal.ofReal (4 * π)`; the measure is finite, and every subset has finite measure bounded by the total | `surfaceAreaMeasure_univ_ennreal`, `surfaceAreaMeasure_isFinite`, `surfaceAreaMeasure_apply_le_univ`, `surfaceAreaMeasure_apply_lt_top`; proof reduces to `Measure.toSphere_apply_univ` and the exact 3D ball-volume formula | Cap measure is not yet computed |
 | A2 | Complete | Closed caps are closed, compact, and measurable; open caps are open and measurable; distance level sets are measurable (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`, `isOpen_openCap`, `measurableSet_openCap`, `measurableSet_geoDist_eq`) | Reuse `continuous_geoDist` from `Topology.lean`; axioms are guarded in `Axioms.lean` | Does not yet prove boundary measure zero |
 | A3 | Complete | Closed/open caps and distance levels have their weak/strict inner-product descriptions (`closedCap_eq_inner`, `openCap_eq_inner`, `geoDist_eq_set_inner`); center reversal negates the inner product (`inner_antipode_center`) | Reuse `mem_closedCap_iff`, `geoDist_eq_arccos_inner`, and strict monotonicity of cosine on `[0, π]`; axioms guarded in `Axioms.lean` | The descriptions require radii in `[0, π]` as stated |
-| A4 | Not started | Cap area independent of its center | Reuse `surfaceAreaMeasure_mapUnitSphere` and construct an orthogonal map | — |
+| A4 | Complete | `surfaceAreaMeasure_closedCap_center_independent`: for any two centers and any real radius, the closed caps have equal `surfaceAreaMeasure` | `isometryBetweenUnitSphere` uses Mathlib `Submodule.reflection_sub` to map one unit vector to the other; `geoDist_mapUnitSphere`, inverse-image equality, and `surfaceAreaMeasure_mapUnitSphere` give the measure equality. Four new declarations are guarded in `Axioms.lean` and use only `[propext, Classical.choice, Quot.sound]`. Target build passed (3897 jobs, 1.86 s); full build passed (3898 jobs, 1.87 s); direct `#print axioms` passed (2.77 s). Logs are in `/Workspaces/tmp/spherical-covering-foundations/a4/`. | No area formula is claimed yet; A6–A12 remain necessary for computing cap area |
 | A5 | Complete | For measurable `A ⊆ UnitSphere`, its radial cone is measurable, lies in the open unit ball, excludes the origin, and `μ(A) = 3 · vol(K(A))` in `ENNReal` (`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`, `zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`) | Reuse Mathlib `Measure.toSphere_apply'`; applies to arbitrary measurable sphere subsets | Real-valued conversion can be added when needed |
 | A6–A18 | Not started | Cap radial-cone geometry, area, boundaries, all radii | See mission plan | Horizontal cross-section volume calculation remains |
 
 A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
-independent of moving a cap center by an orthogonal map; A4 is still needed to
-extend a north-pole cap-area calculation to arbitrary centers.
+independent of moving a cap center by an orthogonal map. A4 now supplies the
+center-independence needed to extend a north-pole cap-area calculation to any
+center.
 
 ## Phase B: area lower bound
 
@@ -58,4 +59,5 @@ lemmas.
   `lake build` passed (3898 jobs); the 4-repository joint check passed (9362
   jobs). Axioms are guarded to the standard three.
 - A5 commit: `3f539a3676f92b38d58fc068857925b8d5133d41`.
+- A4 was completed after A5 using Mathlib's `Submodule.reflection_sub`; no hand-written Householder proof was needed. The generalized center-independence result holds for every real radius because it is purely a consequence of isometry invariance. Source build and direct axiom audit passed with only the standard three axioms. A4 commit: pending.
 - No cap-area identity or general covering lower bound is claimed by A1.

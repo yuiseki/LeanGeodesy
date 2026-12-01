@@ -3238,3 +3238,19 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_apply_eq_three_mul_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_apply_eq_three_mul_volume
+
+/-- info: 'Geodesy.Spherical.isometryBetweenUnitSphere_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isometryBetweenUnitSphere_apply
+
+/-- info: 'Geodesy.Spherical.preimage_closedCap_mapUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.preimage_closedCap_mapUnitSphere
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_mapUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_mapUnitSphere
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_center_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_center_independent
