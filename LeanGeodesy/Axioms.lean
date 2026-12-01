@@ -3254,3 +3254,59 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_center_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_center_independent
+
+/-- info: 'Geodesy.Spherical.unitSphereRadialCone_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.unitSphereRadialCone_mem_iff
+
+/-- info: 'Geodesy.Spherical.norm_smul_unitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.norm_smul_unitSphere
+
+/-- info: 'Geodesy.Spherical.smul_unitSphere_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.smul_unitSphere_ne_zero
+
+/-- info: 'Geodesy.Spherical.unitSphere_eq_norm_inv_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.unitSphere_eq_norm_inv_smul
+
+/-- info: 'Geodesy.Spherical.norm_normalizeUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.norm_normalizeUnitSphere
+
+/-- info: 'Geodesy.Spherical.inner_normalized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.inner_normalized
+
+/-- info: 'Geodesy.Spherical.normalized_inner_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.normalized_inner_iff
+
+/-- info: 'Geodesy.Spherical.unitSphereRadialCone_closedCap_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.unitSphereRadialCone_closedCap_eq
+
+/-- info: 'Geodesy.Spherical.coveringNorthPole_coords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.coveringNorthPole_coords
+
+/-- info: 'Geodesy.Spherical.inner_coveringNorthPole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.inner_coveringNorthPole
+
+/-- info: 'Geodesy.Spherical.unitSphereRadialCone_northPole_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.unitSphereRadialCone_northPole_eq
+
+/-- info: 'Geodesy.Spherical.unitSphereRadialCone_subset_openBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.unitSphereRadialCone_subset_openBall
+
+/-- info: 'Geodesy.Spherical.zero_not_mem_unitSphereRadialCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.zero_not_mem_unitSphereRadialCone
+
+/-- info: 'Geodesy.Spherical.not_mem_unitSphereRadialCone_of_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.not_mem_unitSphereRadialCone_of_norm_eq_one

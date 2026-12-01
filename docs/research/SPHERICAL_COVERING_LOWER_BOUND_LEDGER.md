@@ -15,12 +15,20 @@ recorded here.
 | A3 | Complete | Closed/open caps and distance levels have their weak/strict inner-product descriptions (`closedCap_eq_inner`, `openCap_eq_inner`, `geoDist_eq_set_inner`); center reversal negates the inner product (`inner_antipode_center`) | Reuse `mem_closedCap_iff`, `geoDist_eq_arccos_inner`, and strict monotonicity of cosine on `[0, π]`; axioms guarded in `Axioms.lean` | The descriptions require radii in `[0, π]` as stated |
 | A4 | Complete | `surfaceAreaMeasure_closedCap_center_independent`: for any two centers and any real radius, the closed caps have equal `surfaceAreaMeasure` | `isometryBetweenUnitSphere` uses Mathlib `Submodule.reflection_sub` to map one unit vector to the other; `geoDist_mapUnitSphere`, inverse-image equality, and `surfaceAreaMeasure_mapUnitSphere` give the measure equality. Four new declarations are guarded in `Axioms.lean` and use only `[propext, Classical.choice, Quot.sound]`. Target build passed (3897 jobs, 1.86 s); full build passed (3898 jobs, 1.87 s); direct `#print axioms` passed (2.77 s); four-repository joint check passed (9362 jobs, 171.17 s), including `JointWorld` and its axiom audit. Logs are in `/Workspaces/tmp/spherical-covering-foundations/a4/`. | No area formula is claimed yet; A6–A12 remain necessary for computing cap area |
 | A5 | Complete | For measurable `A ⊆ UnitSphere`, its radial cone is measurable, lies in the open unit ball, excludes the origin, and `μ(A) = 3 · vol(K(A))` in `ENNReal` (`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`, `zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`) | Reuse Mathlib `Measure.toSphere_apply'`; applies to arbitrary measurable sphere subsets | Real-valued conversion can be added when needed |
-| A6–A18 | Not started | Cap radial-cone geometry, area, boundaries, all radii | See mission plan | Horizontal cross-section volume calculation remains |
+| A6 | Complete | `unitSphereRadialCone_mem_iff`, scaling/normalization lemmas, `unitSphereRadialCone_closedCap_eq`, and `unitSphereRadialCone_northPole_eq`; also origin and unit-radius exclusion | Uses existing `unitSphereHomeomorph`, `radialCone`, `poles2`, `mem_closedCap_iff`, and Mathlib `norm_smul_inv_norm`. Fourteen declarations pass direct `#print axioms`, each with only the standard three axioms. Target build/Axioms passed (3898 jobs, 1.65 s); full build passed (3899 jobs, 1.66 s). Logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/`. | None for the requested A6 results |
+| A7 | In progress | Cartesian coordinate measure decomposition and horizontal sections | Mathlib API inspection confirms `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp`, `PiLp.volume_preserving_toLp`, `volume_preserving_piFinSuccAbove`, `Measure.prod_apply`, and `lintegral_prod`; testing path B via finite Pi coordinates | Need construct/verify the composed measurable equivalence and product-measure preservation |
+| A8–A18 | Not started | Cap-specific horizontal sections, cross-section areas, cap area, boundary measure, all radii | See mission plan | Depends on A6/A7 |
 
 A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
 independent of moving a cap center by an orthogonal map. A4 now supplies the
 center-independence needed to extend a north-pole cap-area calculation to any
 center.
+
+A6 uses the existing homeomorphism `unitSphereHomeomorph` to expose the
+`UnitSphere` image in `unitSphereRadialCone`; no duplicate normalizing map was
+needed for the existential characterization. The helper `normalizeUnitSphere`
+is used only when converting a homogeneous inner-product inequality back to a
+cap membership. The north pole reuses `poles2 0` from `Packing.lean`.
 
 ## Phase B: area lower bound
 
