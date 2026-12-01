@@ -3214,3 +3214,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.inner_antipode_center' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.inner_antipode_center
+
+/-- info: 'Geodesy.Spherical.radialCone_subset_openBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.radialCone_subset_openBall
+
+/-- info: 'Geodesy.Spherical.zero_not_mem_radialCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.zero_not_mem_radialCone
+
+/-- info: 'Geodesy.Spherical.volume_toSphere_apply_radialCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.volume_toSphere_apply_radialCone
+
+/-- info: 'Geodesy.Spherical.measurableSet_radialCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_radialCone
+
+/-- info: 'Geodesy.Spherical.measurableSet_unitSphereRadialCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_unitSphereRadialCone
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_apply_eq_three_mul_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_apply_eq_three_mul_volume

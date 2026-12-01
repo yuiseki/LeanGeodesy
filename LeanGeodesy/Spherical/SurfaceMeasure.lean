@@ -124,8 +124,55 @@ private noncomputable def metricSphereMap (Q : E3 ≃ₗᵢ[ℝ] E3) :
     apply (Metric.mem_sphere).2
     simp [dist_eq_norm, Q.norm_map, hx]⟩
 
-private def radialCone (s : Set (Metric.sphere (0 : E3) 1)) : Set E3 :=
+/-- The radial cone inside the open unit ball over a subset of the metric unit
+sphere. -/
+def radialCone (s : Set (Metric.sphere (0 : E3) 1)) : Set E3 :=
   Set.Ioo (0 : ℝ) 1 • ((↑) : Metric.sphere (0 : E3) 1 → E3) '' s
+
+/-- Every radial cone over the metric unit sphere lies in the open unit ball. -/
+theorem radialCone_subset_openBall (s : Set (Metric.sphere (0 : E3) 1)) :
+    radialCone s ⊆ Metric.ball (0 : E3) 1 := by
+  intro x hx
+  rcases Set.mem_smul.mp hx with ⟨r, hr, y, hy, hxy⟩
+  rcases (Set.mem_image _ _ _).mp hy with ⟨z, hz, rfl⟩
+  have hz_norm : ‖z.1‖ = 1 := by
+    have hz' := z.2
+    change dist z.1 0 = 1 at hz'
+    rw [dist_eq_norm] at hz'
+    simpa only [sub_zero] using hz'
+  rw [Metric.mem_ball, dist_eq_norm, sub_zero, ← hxy, norm_smul,
+    Real.norm_eq_abs, abs_of_pos hr.1, hz_norm]
+  simpa using hr.2
+
+/-- The radial cone omits the origin because its radial parameter is positive. -/
+theorem zero_not_mem_radialCone (s : Set (Metric.sphere (0 : E3) 1)) :
+    (0 : E3) ∉ radialCone s := by
+  intro hx
+  rcases Set.mem_smul.mp hx with ⟨r, hr, y, hy, hxy⟩
+  rcases (Set.mem_image _ _ _).mp hy with ⟨z, hz, rfl⟩
+  have hz_norm : ‖z.1‖ = 1 := by
+    have hz' := z.2
+    change dist z.1 0 = 1 at hz'
+    rw [dist_eq_norm] at hz'
+    simpa only [sub_zero] using hz'
+  have hnorm : ‖r • z.1‖ = r := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr.1, hz_norm, mul_one]
+  rw [hxy] at hnorm
+  simp at hnorm
+  exact (ne_of_gt hr.1) hnorm.symm
+
+/-- Mathlib's polar surface measure of a measurable subset of the metric unit
+sphere is three times the volume of its radial cone. -/
+theorem volume_toSphere_apply_radialCone (s : Set (Metric.sphere (0 : E3) 1))
+    (hs : MeasurableSet s) :
+    volume.toSphere s = (3 : ENNReal) * volume (radialCone s) := by
+  rw [Measure.toSphere_apply' volume hs]
+  rw [show Module.finrank ℝ E3 = 3 by exact finrank_euclideanSpace_fin]
+  simp [radialCone]
+
+/-- The radial cone over a subset of the library's `UnitSphere`. -/
+noncomputable def unitSphereRadialCone (s : Set UnitSphere) : Set E3 :=
+  radialCone (SphereEllipsoid.unitSphereHomeomorph '' s)
 
 private theorem radialCone_preimage (Q : E3 ≃ₗᵢ[ℝ] E3)
     (s : Set (Metric.sphere (0 : E3) 1)) :
@@ -162,7 +209,9 @@ private theorem metricSphereMap_continuous (Q : E3 ≃ₗᵢ[ℝ] E3) :
     Continuous (metricSphereMap Q) :=
   Continuous.subtype_mk (Q.continuous.comp continuous_subtype_val) _
 
-private theorem radialCone_measurable (s : Set (Metric.sphere (0 : E3) 1))
+/-- The radial cone of a measurable subset of the metric sphere is measurable
+in `E3`. -/
+theorem measurableSet_radialCone (s : Set (Metric.sphere (0 : E3) 1))
     (hs : MeasurableSet s) : MeasurableSet (radialCone s) := by
   let H := homeomorphUnitSphereProd E3
   let pol : (Metric.sphere (0 : E3) 1 × Ioi (0 : ℝ)) → E3 := Subtype.val ∘ H.symm
@@ -191,6 +240,34 @@ private theorem radialCone_measurable (s : Set (Metric.sphere (0 : E3) 1))
   rw [heq]
   exact hpol.measurableSet_image' hp
 
+/-- The radial cone over a measurable subset of `UnitSphere` is measurable. -/
+theorem measurableSet_unitSphereRadialCone (s : Set UnitSphere) (hs : MeasurableSet s) :
+    MeasurableSet (unitSphereRadialCone s) := by
+  apply measurableSet_radialCone
+  exact SphereEllipsoid.unitSphereHomeomorph.measurableEmbedding.measurableSet_image' hs
+
+/-- The transported surface measure of a measurable set in `UnitSphere` is
+three times the volume of its radial cone. -/
+theorem surfaceAreaMeasure_apply_eq_three_mul_volume (s : Set UnitSphere)
+    (hs : MeasurableSet s) :
+    surfaceAreaMeasure s = (3 : ENNReal) * volume (unitSphereRadialCone s) := by
+  rw [surfaceAreaMeasure]
+  rw [Measure.map_apply SphereEllipsoid.unitSphereHomeomorph.symm.measurable hs]
+  have hpre : SphereEllipsoid.unitSphereHomeomorph.symm ⁻¹' s =
+      SphereEllipsoid.unitSphereHomeomorph '' s := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨SphereEllipsoid.unitSphereHomeomorph.symm x, hx,
+        SphereEllipsoid.unitSphereHomeomorph.apply_symm_apply x⟩
+    · rintro ⟨y, hy, hxy⟩
+      rw [← hxy]
+      simpa using hy
+  rw [hpre]
+  rw [volume_toSphere_apply_radialCone _
+    (SphereEllipsoid.unitSphereHomeomorph.measurableEmbedding.measurableSet_image' hs)]
+  rfl
+
 private theorem radialCone_volume_invariant (Q : E3 ≃ₗᵢ[ℝ] E3)
     (s : Set (Metric.sphere (0 : E3) 1)) (hs : MeasurableSet s) :
     volume (radialCone (metricSphereMap Q ⁻¹' s)) = volume (radialCone s) := by
@@ -199,7 +276,7 @@ private theorem radialCone_volume_invariant (Q : E3 ≃ₗᵢ[ℝ] E3)
     volume (radialCone (metricSphereMap Q ⁻¹' s)) = volume (Q ⁻¹' radialCone s) := by
       rw [radialCone_preimage]
     _ = (Measure.map Q volume) (radialCone s) := by
-      rw [Measure.map_apply Q.continuous.measurable (radialCone_measurable s hs)]
+      rw [Measure.map_apply Q.continuous.measurable (measurableSet_radialCone s hs)]
     _ = volume (radialCone s) := by rw [hQ.map_eq]
 
 private theorem volume_toSphere_map_metricSphereMap (Q : E3 ≃ₗᵢ[ℝ] E3) :

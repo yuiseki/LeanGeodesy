@@ -14,7 +14,8 @@ recorded here.
 | A2 | Complete | Closed caps are closed, compact, and measurable; open caps are open and measurable; distance level sets are measurable (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`, `isOpen_openCap`, `measurableSet_openCap`, `measurableSet_geoDist_eq`) | Reuse `continuous_geoDist` from `Topology.lean`; axioms are guarded in `Axioms.lean` | Does not yet prove boundary measure zero |
 | A3 | Complete | Closed/open caps and distance levels have their weak/strict inner-product descriptions (`closedCap_eq_inner`, `openCap_eq_inner`, `geoDist_eq_set_inner`); center reversal negates the inner product (`inner_antipode_center`) | Reuse `mem_closedCap_iff`, `geoDist_eq_arccos_inner`, and strict monotonicity of cosine on `[0, π]`; axioms guarded in `Axioms.lean` | The descriptions require radii in `[0, π]` as stated |
 | A4 | Not started | Cap area independent of its center | Reuse `surfaceAreaMeasure_mapUnitSphere` and construct an orthogonal map | — |
-| A5–A18 | Not started | Radial-cone measure, cap area, boundaries, all radii | See mission plan | Main mathematical work |
+| A5 | Complete | For measurable `A ⊆ UnitSphere`, its radial cone is measurable, lies in the open unit ball, excludes the origin, and `μ(A) = 3 · vol(K(A))` in `ENNReal` (`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`, `zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`) | Reuse Mathlib `Measure.toSphere_apply'`; applies to arbitrary measurable sphere subsets | Real-valued conversion can be added when needed |
+| A6–A18 | Not started | Cap radial-cone geometry, area, boundaries, all radii | See mission plan | Horizontal cross-section volume calculation remains |
 
 ## Phase B: area lower bound
 
@@ -48,4 +49,9 @@ lemmas.
   LeanGeodesy.Axioms` passed (3897 jobs), including five new axiom guards;
   `lake build` passed (3898 jobs), without warnings.
 - A3 commit: `fd9730aa5ee5188ab8f935f8f773a16107467fa2`.
+- A5 validation: direct source check passed; `lake build
+  LeanGeodesy.Spherical.SurfaceMeasure LeanGeodesy.Axioms` passed (3897 jobs);
+  `lake build` passed (3898 jobs); the 4-repository joint check passed (9362
+  jobs). Axioms are guarded to the standard three.
+- A5 commit: to be recorded after this increment is committed.
 - No cap-area identity or general covering lower bound is claimed by A1.

@@ -210,3 +210,8 @@ inner-product equality description (`geoDist_eq_set_inner`). Reversing the
 center negates the inner product (`inner_antipode_center`). Distance level
 sets are measurable (`measurableSet_geoDist_eq`), but their surface measure
 has not yet been shown to vanish.
+For measurable `A ⊆ UnitSphere`, the radial cone `unitSphereRadialCone A` is
+measurable, lies inside the open unit ball, omits the origin, and satisfies
+`surfaceAreaMeasure A = 3 * volume (unitSphereRadialCone A)` in `ENNReal`
+(`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`,
+`zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`).
