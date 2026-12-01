@@ -7,8 +7,9 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 Transport Mathlib's polar surface measure on the metric sphere in `E3` to the
 library's `UnitSphere`. Its total mass is the familiar surface area `4π`.
-This is a measure-theoretic foundation; it does not yet prove the area formula
-for individual spherical caps.
+This is a measure-theoretic foundation. The coordinate-integral cap-area formula
+is already proved in `Geodesy.Projection.capArea_eq`; identifying that formula
+with the value of this measure on a spherical cap remains open.
 -/
 
 namespace Geodesy.Spherical
