@@ -137,7 +137,14 @@ lemmas.
   target build ran; a sequential rerun then picked up an intermediate finite-set
   proof edit and failed to compile it. Both failures were isolated to the check
   run and corrected source state; a clean sequential rerun is still required.
-  Final joint status, runtime, and commit/push SHA are to be appended.
+  Final joint status was checked against `joint-check-final3.log`: the
+  sequential run completed successfully (9366 jobs, exit 0; the log contains
+  the successful `Joint.Axioms`, `JointWorld.Axioms`, `Joint`, and `JointWorld`
+  targets and the four-library completion messages). This resolves the stale
+  rerun note above. The run log does not itself record wall-clock duration, so
+  no runtime is claimed here. The cap-area implementation was subsequently
+  committed and pushed as `4c5e03d2b270ecd371c2637a4377387be7885f68`; the
+  ledger-only provenance commit is `381b8dbcdb92e2d1c8847163316337d396f53120`.
 
 - Implementation commit and push: `4c5e03d2b270ecd371c2637a4377387be7885f68`.
   The commit is on `main` and was pushed to `origin/main`.

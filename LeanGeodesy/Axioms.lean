@@ -3446,3 +3446,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_finite_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_finite_zero
+
+/-- info: 'Geodesy.Spherical.closedHemisphere_eq_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.closedHemisphere_eq_closedCap
+
+/-- info: 'Geodesy.Spherical.measurableSet_sphericalLune' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_sphericalLune
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_boundary_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_boundary_zero
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_eq_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_eq_open
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_self
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_antipode
