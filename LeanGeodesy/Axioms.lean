@@ -3470,3 +3470,87 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_antipode
+
+/-- info: 'Geodesy.Spherical.hemisphereDisagreement_eq_openSphericalLune' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.hemisphereDisagreement_eq_openSphericalLune
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement_mapUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement_mapUnitSphere
+
+/-- info: 'Geodesy.Spherical.exists_mapUnitSphere_eq_of_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_mapUnitSphere_eq_of_inner_eq
+
+/-- info: 'Geodesy.Spherical.hemisphereDisagreementArea_eq_of_geoDist_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.hemisphereDisagreementArea_eq_of_geoDist_eq
+
+/-- info: 'Geodesy.Spherical.luneArc_positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.luneArc_positive_combination
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_luneArcBoundary_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_luneArcBoundary_zero
+
+/-- info: 'Geodesy.Spherical.mem_hemisphereDisagreement_luneArc_partition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.mem_hemisphereDisagreement_luneArc_partition
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement_luneArc_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement_luneArc_add
+
+/-- info: 'Geodesy.Spherical.luneArcArea_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.luneArcArea_add
+
+/-- info: 'Geodesy.Spherical.luneArcArea_eq_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.luneArcArea_eq_two_mul
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_hemisphereDisagreement
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_zero_width' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_zero_width
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi_div_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi_div_three
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi_div_two
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_two_pi_div_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_two_pi_div_three
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_width_pi
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_comm
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_mapUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_mapUnitSphere
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_complementary_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_sphericalLune_complementary_sum
