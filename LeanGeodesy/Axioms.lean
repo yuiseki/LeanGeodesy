@@ -3310,3 +3310,39 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.not_mem_unitSphereRadialCone_of_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.not_mem_unitSphereRadialCone_of_norm_eq_one
+
+/-- info: 'Geodesy.Spherical.continuous_splitE3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.continuous_splitE3
+
+/-- info: 'Geodesy.Spherical.continuous_splitE3_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.continuous_splitE3_symm
+
+/-- info: 'Geodesy.Spherical.splitE3_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.splitE3_norm_sq
+
+/-- info: 'Geodesy.Spherical.measurePreserving_splitE3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurePreserving_splitE3
+
+/-- info: 'Geodesy.Spherical.measurableSet_unitCoordinateCubeE3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_unitCoordinateCubeE3
+
+/-- info: 'Geodesy.Spherical.volume_unitCoordinateCubeE3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.volume_unitCoordinateCubeE3
+
+/-- info: 'Geodesy.Spherical.measurableSet_horizontalSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_horizontalSection
+
+/-- info: 'Geodesy.Spherical.volume_eq_lintegral_horizontalSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.volume_eq_lintegral_horizontalSection
+
+/-- info: 'Geodesy.Spherical.horizontalSection_unitBall_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.horizontalSection_unitBall_eq

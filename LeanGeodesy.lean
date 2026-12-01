@@ -83,3 +83,4 @@ import LeanGeodesy.SphereSampling
 import LeanGeodesy.LocalApproximation
 import LeanGeodesy.Spherical.SurfaceMeasure
 import LeanGeodesy.Spherical.RadialCone
+import LeanGeodesy.Spherical.CartesianVolume
