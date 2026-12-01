@@ -17,7 +17,9 @@ reduction),
 
 `Spherical/Topology.lean` also proves the exact stability estimate
 `|ρ(p) - ρ(q)| ≤ δ` whenever corresponding centres of two configurations are
-at geodesic distance at most `δ`. Repeated points are permitted.
+at geodesic distance at most `δ`, and that including more centres cannot
+increase the radius (`coveringRadius_le_of_range_subset`). Repeated points are
+permitted.
 
 `Topology.lean` also proves an exact perturbation bound: if two labelled
 configurations are pointwise within geodesic distance `δ`, their covering

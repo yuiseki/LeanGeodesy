@@ -20,6 +20,8 @@ This module supplies the topological foundations for extremal problems on `S²`:
   an `n`-point configuration on `S²` minimizing the covering radius.
 - `abs_coveringRadius_sub_le_of_pointwise_geoDist`: moving every labelled
   centre by at most `δ` changes the covering radius by at most `δ`.
+- `coveringRadius_le_of_range_subset`: adding centres cannot increase the
+  covering radius.
 -/
 
 namespace Geodesy.Spherical
@@ -216,6 +218,19 @@ theorem coveringRadius_le_iff {n : ℕ} (hn : 1 ≤ n) (p : Fin n → UnitSphere
     rintro _ ⟨x, rfl⟩
     obtain ⟨i, hi⟩ := h x
     exact (Finset.inf'_le (f := fun j : Fin n => geoDist (p j) x) (Finset.mem_univ i)).trans hi
+
+/-- Adding centres cannot increase the covering radius. The configurations
+may have different finite index types and may contain repeated points; it is
+enough that every centre of `p` occurs among the centres of `q`. -/
+theorem coveringRadius_le_of_range_subset {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+    (p : Fin n → UnitSphere) (q : Fin m → UnitSphere)
+    (hrange : Set.range p ⊆ Set.range q) :
+    coveringRadius hm q ≤ coveringRadius hn p := by
+  rw [coveringRadius_le_iff]
+  intro x
+  obtain ⟨i, hi⟩ := isCovering_coveringRadius hn p x
+  obtain ⟨j, hj⟩ := hrange ⟨i, rfl⟩
+  exact ⟨j, by rw [hj]; exact hi⟩
 
 /-- Moving every labelled centre by at most `δ` in geodesic distance changes
 the covering radius by at most `δ`. The configurations may contain repeated
