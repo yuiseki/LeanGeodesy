@@ -37,5 +37,5 @@ lemmas.
   four-repository `scripts/joint_check.sh` passed (9362 jobs). The four new
   A1 declarations are guarded in `LeanGeodesy/Axioms.lean` and depend only on
   `[propext, Classical.choice, Quot.sound]`.
-- A1 commit: to be filled after the proof increment is committed.
+- A1 commit: `1f72cdb17395453193051a63cbff312937a0ac22`.
 - No cap-area identity or general covering lower bound is claimed by A1.
