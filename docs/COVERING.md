@@ -187,3 +187,11 @@ local optimality without symmetry is verified exactly outside Lean
   `research/COVERING_LITERATURE.md` has the status of every `N`.
 * `exists_optimal_covering` (existence of a minimizer) is old; nothing here
   locates or characterizes minimizers.
+
+## Surface measure
+
+`Spherical/SurfaceMeasure.lean` transports Mathlib's polar surface measure on
+the metric sphere to the existing `UnitSphere` type. The total mass is exactly
+`4π` (`surfaceAreaMeasure_univ`). The area formula for an individual spherical
+cap, and the resulting area-based general lower bound, are not established by
+this result.

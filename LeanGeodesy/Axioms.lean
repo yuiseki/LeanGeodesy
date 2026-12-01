@@ -3146,3 +3146,7 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.H3.h3Index_example' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.H3.h3Index_example
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_univ

@@ -81,3 +81,4 @@ import LeanGeodesy.LocalFrameTransform
 import LeanGeodesy.GaussianDirection
 import LeanGeodesy.SphereSampling
 import LeanGeodesy.LocalApproximation
+import LeanGeodesy.Spherical.SurfaceMeasure
