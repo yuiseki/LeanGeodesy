@@ -139,6 +139,31 @@ theorem sphericalTangent_isosceles_apex_right (R t : ℝ) :
   fin_cases i <;>
     simp [isoscelesNorth, isoscelesBaseRight, vec3]
 
+theorem sphericalTangent_isosceles_left_to_apex (R : ℝ) :
+    sphericalTangent (isoscelesBaseLeft R) isoscelesNorth =
+      vec3 (-cos R * sin R) 0 (sin R ^ 2) := by
+  rw [sphericalTangent, real_inner_comm, inner_isoscelesNorth_baseLeft]
+  ext i
+  fin_cases i
+  · simp [isoscelesNorth, isoscelesBaseLeft, vec3]
+  · simp [isoscelesNorth, isoscelesBaseLeft, vec3]
+  · simp [isoscelesNorth, isoscelesBaseLeft, vec3]
+    ring_nf
+    nlinarith [sin_sq_add_cos_sq R]
+
+theorem sphericalTangent_isosceles_left_to_right (R t : ℝ) :
+    sphericalTangent (isoscelesBaseLeft R) (isoscelesBaseRight R t) =
+      vec3 (sin R * cos R ^ 2 * (cos t - 1))
+        (sin R * sin t) (cos R * sin R ^ 2 * (1 - cos t)) := by
+  rw [sphericalTangent, inner_isoscelesBaseLeft_baseRight]
+  have hsum := sin_sq_add_cos_sq R
+  have hmul₁ := congrArg (fun x : ℝ => sin R * cos t * x) hsum
+  have hmul₂ := congrArg (fun x : ℝ => cos R * x) hsum
+  ext i
+  fin_cases i <;>
+    simp [isoscelesBaseLeft, isoscelesBaseRight, vec3] <;>
+    ring_nf <;> nlinarith [hmul₁, hmul₂]
+
 theorem isoscelesStandard_apexAngle {R t : ℝ}
     (hR : 0 < R) (hRhalf : R < Real.pi / 2)
     (ht0 : 0 < t) (htπ : t < Real.pi) :

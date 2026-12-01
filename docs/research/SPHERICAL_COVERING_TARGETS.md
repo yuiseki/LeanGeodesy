@@ -171,13 +171,15 @@ Baseline: `48f216c0478ad962b486e8e97ee8cf08637ad2bf`.
   `(0,0,1)`, `(sin R,0,cos R)`, and
   `(sin R*cos t,sin R*sin t,cos R)` as `UnitSphere` values.
 - Proved their relevant inner products, the oriented base cross product,
-  positivity/nondegeneracy for `0 < R < π/2` and `0 < t < π`, and both apex
-  tangent coordinate formulas.
+  positivity/nondegeneracy for `0 < R < π/2` and `0 < t < π`, and the apex
+  and left-base tangent coordinate formulas.
 - Proved the apex interior angle is exactly `t`, and both equal circumradius
   identities `geoDist north base = R` for `0 ≤ R ≤ π`.
 - The new module is imported by `LeanGeodesy`; the public declarations above
   have axiom guards and use only `[propext, Classical.choice, Quot.sound]`.
 - `lake build LeanGeodesy` passed (3911 jobs), including `LeanGeodesy.Axioms`.
+- The four-library `scripts/joint_check.sh` passed (9372 jobs); the shared
+  geometry interfaces and `JointWorld` build succeeded.
 
 This increment does **not** prove either base-angle formula, the Girard area
 specialization, or equality with `isoscelesAreaFunction`. The requested

@@ -3678,3 +3678,11 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.isoscelesStandard_apexAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.isoscelesStandard_apexAngle
+
+/-- info: 'Geodesy.Spherical.sphericalTangent_isosceles_left_to_apex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sphericalTangent_isosceles_left_to_apex
+
+/-- info: 'Geodesy.Spherical.sphericalTangent_isosceles_left_to_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sphericalTangent_isosceles_left_to_right

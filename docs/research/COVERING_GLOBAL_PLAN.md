@@ -156,8 +156,9 @@ non-sharp lower bounds, not of `N = 9` optimality.
 ## Isosceles spherical triangle geometry increment (2026-12-02)
 
 `Spherical/IsoscelesGeometry.lean` now formalizes the standard-coordinate
-isosceles configuration, its positivity/nondegeneracy, apex tangents, apex
-angle, and equal circumradius. The connection from the geometric triangle's
+isosceles configuration, its positivity/nondegeneracy, tangent-coordinate
+identities at the apex and one base vertex, apex angle, and equal circumradius.
+The connection from the geometric triangle's
 surface measure to `isoscelesAreaFunction` is still open: the two base angles,
 their Girard specialization, and the half-angle transformation remain to be
 proved. Do not use the analytic function as a definition of the geometric
