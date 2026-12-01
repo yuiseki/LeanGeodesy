@@ -20,7 +20,8 @@ recorded here.
 | A8 | Complete | `capRadialRegion` sections are empty outside `0 < z < 1`, closed disks for `0 < z < k`, and open disks for `k ≤ z < 1`; `mem_horizontalSection_capRadialRegion_iff` records the exact membership conditions | Uses `splitE3_symm_norm_sq`, `splitE3_symm_height`, and exact squared-cone equivalences; standalone compilation passed | None for acute-cap sections |
 | A9–A11 | Complete | `volume_capRadialRegion`: for `0 < k < 1`, volume is `ENNReal.ofReal ((2π/3) * (1-k))`; disk areas use Mathlib `volume_ball_fin_two`; indicator lintegrals are evaluated exactly | Explicitly handles the closed/open switch at `z=k`; target and full builds pass | No claim for degenerate thresholds `k=0` or `k=1` |
 | A12 | Complete | `surfaceAreaMeasure_closedCap_acute_ennreal` and `_acute`: for every center and `0<a<π/2`, cap area is `2π(1-cos a)` | Center invariance + radial-cone volume relation + exact volume integral. Standard three axioms only | Other cap radii remain outside this theorem |
-| A13–A18 | Not started | Degenerate, hemispherical, and obtuse cap area cases; boundary measure | Deferred as permitted by the mission | No all-radii area formula |
+| A13 | Partial | Radius monotonicity, cap boundary set difference, `closedCap_zero_eq_singleton`, and `surfaceAreaMeasure_closedCap_zero` / `surfaceAreaMeasure_singleton_zero` | Acute cap formula and squeeze by radii tending to zero; direct source check passed | General finite-set nullity not yet added |
+| A14–A18 | Not started | Open-cap continuity, hemisphere/great-circle nullity, obtuse and endpoint cases, all-radii formulas | New work begins in `CapAreaAll.lean` with antipode and complement set identities | Need complete measure-continuity and complement arguments |
 
 A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
 independent of moving a cap center by an orthogonal map. A4 now supplies the
@@ -92,3 +93,19 @@ lemmas.
 - Direct `#print axioms` for the two A12 theorems and four B lower-bound theorems reports only `[propext, Classical.choice, Quot.sound]`; `Axioms.lean` guards the core public theorems.
 - Reproduction logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/`.
 - A8–A12 and B1–B7 are implemented. Four-repository compatibility: `scripts/joint_check.sh` passed with LeanGeospatial, LeanComputationalGeometry, and LeanSpatialStatistics; 9365 jobs; exit 0; elapsed 182.60 s after the source-level A8.13 correction. Both `Joint.Axioms` and `JointWorld.Axioms` built, and the deliberate false statement was rejected. Log: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/joint-check-final.log`.
+
+
+## Verification record: A13 foundation (partial)
+
+- Base commit: `27500850d011acdf9bc3db85ee547df3714ebf8d`.
+- New module: `LeanGeodesy/Spherical/CapAreaAll.lean`.
+- Implemented monotonicity/inclusion lemmas, radius-zero cap singleton equality,
+  radius-zero cap and singleton measure zero, antipode distance identity, and
+  complementary-cap set identities.
+- Direct `lake env lean LeanGeodesy/Spherical/CapAreaAll.lean` passed after
+  corrections (exit 0); API and failed-attempt logs are in
+  `/Workspaces/tmp/spherical-covering-radial-cartesian/a13-a18/logs/`.
+- The module is exported by `LeanGeodesy.lean`; axioms guards added for the two
+  zero-measure results. Full target/full builds and joint check are pending.
+- A13–A18 are not complete: open-cap area continuity, all-radius cap formulas,
+  level-set nullity, and great-circle nullity have not been established.

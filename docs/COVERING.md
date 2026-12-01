@@ -200,7 +200,12 @@ sections of the cap radial cone. Finite subadditivity yields
 `areaLowerBound_le_coveringRadius` and
 `areaLowerBound_le_optimalCoveringRadius`, namely
 `arccos(1-2/n) ≤ r(n)` for every `n ≥ 1`; the `n=1` case uses an antipode.
-The measure identity for all cap radii remains open.
+Radius monotonicity, the antipode distance identity, and the complementary-cap
+set identities are recorded in `Spherical/CapAreaAll.lean`. The radius-zero
+closed cap is a singleton and has measure zero, proved by squeezing acute cap
+areas as their radii tend to zero (`surfaceAreaMeasure_closedCap_zero` and
+`surfaceAreaMeasure_singleton_zero`). The full all-radii formula and nullity of
+all distance level sets remain open.
 The geodesic definition of caps also gives closedness, compactness and
 measurability of closed caps, and openness/measurability of open caps
 (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`,
