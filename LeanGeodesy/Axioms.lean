@@ -1915,6 +1915,26 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.covering_2_optimal
 
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_two
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_three
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_four_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_four_exact
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_upper_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_upper_two
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_upper_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_upper_three
+
 /-- info: 'Geodesy.Spherical.jucovicQuartic_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.jucovicQuartic_strictMonoOn

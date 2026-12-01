@@ -29,6 +29,13 @@ all `n`-centre configurations is attained and is nonincreasing in `n`
 configurations are pointwise within geodesic distance `δ`, their covering
 radii differ by at most `δ`. Repeated points are permitted.
 
+`Spherical/LeapsInBounds.lean` unfolds the external Leaps in Bounds degree-based
+statements and proves the exact 90° lower and upper bounds for `n = 2, 3`, plus
+the exact degree-valued lower bound `(180 / π) * arccos (1 / 3)` for `n = 4`.
+These are formalizations of known results, not external Leaps certificates;
+the `n = 4` theorem does not yet prove the site's rounded decimal value. See
+`docs/research/SPHERICAL_COVERING_TARGETS.md` for the dated target snapshot.
+
 All six Lean files belong to the routine target `LeanGeodesy`, not to
 `LeanGeodesyResearch` (ADR-001): the first two are foundations and a reusable
 verifier, and the benchmark certificates are small (they build in seconds).
@@ -216,8 +223,8 @@ open caps are respectively upper weak and strict inner-product level sets
 (`closedCap_eq_inner`, `openCap_eq_inner`), and distance level sets have an
 inner-product equality description (`geoDist_eq_set_inner`). Reversing the
 center negates the inner product (`inner_antipode_center`). Distance level
-sets are measurable (`measurableSet_geoDist_eq`), but their surface measure
-has not yet been shown to vanish.
+sets are measurable (`measurableSet_geoDist_eq`) and have surface measure zero
+(`surfaceAreaMeasure_geoDist_eq_zero`).
 For measurable `A ⊆ UnitSphere`, the radial cone `unitSphereRadialCone A` is
 measurable, lies inside the open unit ball, omits the origin, and satisfies
 `surfaceAreaMeasure A = 3 * volume (unitSphereRadialCone A)` in `ENNReal`

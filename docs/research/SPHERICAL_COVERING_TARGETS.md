@@ -1,0 +1,94 @@
+# Spherical-covering target ledger
+
+Snapshot date: 2026-12-02 (Asia/Tokyo). External source: daniel-munro/leaps-in-bounds main at 335b3ebf201c34582742cc4c317a2f9d61fa85e7.
+
+Sources reviewed: the live [open target feed](https://leapsinbounds.org/data/open_targets.json), [unverified bounds feed](https://leapsinbounds.org/data/unverified_bounds.json), [formal spherical-covering statement](https://github.com/daniel-munro/leaps-in-bounds/blob/335b3ebf201c34582742cc4c317a2f9d61fa85e7/formal/LeapsInBounds/Statements/SphericalCovering.lean), certificate inventory at that commit, and [certificate instructions](https://github.com/daniel-munro/leaps-in-bounds/blob/335b3ebf201c34582742cc4c317a2f9d61fa85e7/certificates/README.md).
+
+The live feed has 19 open spherical-covering IDs: 9, 11, 13, and 15–30. The other ten IDs from 2–30 are absent from open_targets.json, whose documented scope is constants not yet known exactly. This records the site's classification; it does not mean LeanGeodesy has proved their exact values. For every row here, the current lower-bound evidence is literature and an upper witness certificate is verified. The lower decimals are display approximations, not exact values. Upper values below are read from the verified certificate filenames.
+
+## Current bounds
+
+| n | Lower (°; display) | Lower evidence | Upper (°; verified certificate) | Open target? | LeanGeodesy state |
+|---:|---:|---|---:|:---:|---|
+| 2 | 90 | literature: trivial | 90 | no | Existing global optimality; new external statement bridge |
+| 3 | 90 | literature: trivial | 90 | no | Existing global optimality; new external statement bridge |
+| 4 | ≈70.5287793655 | literature: Fejes Tóth 1943 | 70.52877937 | no | Existing exact global optimality; new exact degree bridge |
+| 5 | ≈63.4349488229 | literature: Schütte 1955 | 63.43494885 | no | No new proof |
+| 6 | ≈54.735610 | literature: Fejes Tóth 1943 | 54.73561034 | no | Existing exact configuration radius; no new proof |
+| 7 | ≈51.026552 | literature: Schütte 1955 | 51.02655269 | no | No new proof |
+| 8 | ≈48.139529 | literature: Wimmer 2017 | 48.13952912 | no | No new proof |
+| 9 | ≈43.6164083650 | literature: Fejes Tóth 1943 | 45.87888785 | yes | Existing exact radius within Jucovič symmetric family only |
+| 10 | ≈42.307826 | literature: Fejes Tóth 1969 | 42.30782664 | no | No new proof |
+| 11 | ≈39.1481618138 | literature: Fejes Tóth 1943 | 41.42719598 | yes | No new proof |
+| 12 | ≈37.377368 | literature: Fejes Tóth 1943 | 37.37736816 | no | No new proof |
+| 13 | ≈35.8282790058 | literature: Fejes Tóth 1943 | 37.06854273 | yes | No new proof |
+| 14 | ≈34.937926 | literature: Fejes Tóth 1969 | 34.93792695 | no | No new proof |
+| 15 | ≈33.2343102811 | literature: Fejes Tóth 1943 | 34.03990015 | yes | No new proof |
+| 16 | ≈32.1328279456 | literature: Fejes Tóth 1943 | 32.89881280 | yes | No new proof |
+| 17 | ≈31.1343814827 | literature: Fejes Tóth 1943 | 32.09293282 | yes | No new proof |
+| 18 | ≈30.2238044183 | literature: Fejes Tóth 1943 | 31.01317181 | yes | No new proof |
+| 19 | ≈29.3888903937 | literature: Fejes Tóth 1943 | 30.36867482 | yes | No new proof |
+| 20 | ≈28.6196876710 | literature: Fejes Tóth 1943 | 29.62309582 | yes | No new proof |
+| 21 | ≈27.9079893150 | literature: Fejes Tóth 1943 | 28.82447681 | yes | No new proof |
+| 22 | ≈27.2469578398 | literature: Fejes Tóth 1943 | 27.81005880 | yes | No new proof |
+| 23 | ≈26.6308442382 | literature: Fejes Tóth 1943 | 27.48186868 | yes | No new proof |
+| 24 | ≈26.0547745202 | literature: Fejes Tóth 1943 | 26.81263637 | yes | No new proof |
+| 25 | ≈25.5145853599 | literature: Fejes Tóth 1943 | 26.32878548 | yes | No new proof |
+| 26 | ≈25.0066960166 | literature: Fejes Tóth 1943 | 25.84492227 | yes | No new proof |
+| 27 | ≈24.5280074182 | literature: Fejes Tóth 1943 | 25.25095486 | yes | No new proof |
+| 28 | ≈24.0758218444 | literature: Fejes Tóth 1943 | 24.65894895 | yes | No new proof |
+| 29 | ≈23.6477784123 | literature: Fejes Tóth 1943 | 24.36839864 | yes | No new proof |
+| 30 | ≈23.2418008119 | literature: Fejes Tóth 1943 | 23.87875798 | yes | No new proof |
+
+## Formal statement and certificate semantics
+
+The external statement defines Space := EuclideanSpace ℝ (Fin 3). Covers a x requires every center to have norm 1 and every unit vector y to have some center with InnerProductGeometry.angle (x i) y ≤ a * π / 180. Here a is in degrees and the angle is in radians. LowerBound n a quantifies over every radius b and configuration x, concluding a ≤ b; UpperBound supplies an explicit configuration. The statement file is trusted and was not modified.
+
+The current official formal project pins Mathlib v4.36.0. LeanGeodesy and its three sibling libraries pin Mathlib v4.35.0. The compatibility results below were checked only in LeanGeodesy's pinned environment. They are suitable as evidence for an external-library attestation draft, not as a claim that the official Leaps checker accepted them.
+
+## Track A — formalized known bounds
+
+Added LeanGeodesy/Spherical/LeapsInBounds.lean with fully unfolded external propositions:
+
+- leaps_sphericalCovering_lower_two and leaps_sphericalCovering_lower_three: LowerBound 2 90 and LowerBound 3 90.
+- leaps_sphericalCovering_lower_four_exact: the exact degree expression (180 / π) * arccos (1/3) is a lower bound for four caps.
+- leaps_sphericalCovering_upper_two and leaps_sphericalCovering_upper_three: explicit 90° configurations.
+
+The compatibility lemma proves that the external angle condition is exactly LeanGeodesy's IsCovering condition after converting unit vectors to UnitSphere; no unit-norm condition is dropped. These are formalizations of established results, not new mathematical bounds. The source theorems are global configuration results (covering_2_optimal, covering_3_optimal, covering_4_optimal), not just estimates for the exhibited configurations.
+
+The 2- and 3-point statements match the existing exact 90° lower bounds. Their lower bounds currently have literature evidence in Leaps; no certificate was submitted, and independent external attestation has not occurred. The n=4 exact expression cannot be encoded directly by the family's radical value language. A rigorously rounded decimal lower bound still requires exact trig estimates. The 2- and 3-point upper bounds duplicate already verified witness certificates.
+
+## Track B — fixed circumradius extremum
+
+No extremal theorem has been formalized in this increment. A useful analytic target is the isosceles sector formula
+
+f_R(t) = 2 * arctan (q * sin t / (1 + q * cos t)), with q = tan²(R/2) and 0 < q < 1.
+
+Formal differentiation would give
+
+f'_R(t) = 2q(cos t + q)/(1 + 2q cos t + q²)
+
+and
+
+f''_R(t) = -2q(1-q²)sin t/(1 + 2q cos t + q²)².
+
+The denominator is positive and the second derivative is nonpositive on [0, π], which supports Jensen's inequality once the spherical area identity and the separate center-inside/center-outside cases are established. Neither the identity nor the extremum is yet a Lean theorem.
+
+A modern survey reproduces Fejes Tóth's covering-density bound, but this is secondary evidence for the overall motivation, not the exact fixed-circumradius triangle inequality sought here ([survey](https://www.renyi.hu/~dezso/panorama/barany.pdf)). A later spherical triangle paper has an isosceles extremizer under a different fixed-edge/volume condition; its hypotheses cannot be substituted without proof ([Horváth et al.](https://files.ele-math.com/articles/jmi-10-41.pdf)). The primary source and equality hypotheses for the intended extremal statement still need to be pinned.
+
+## Track C — new upper bounds
+
+The official checker was run unchanged on `spherical-covering-18-upper-31p01317181.yml` and accepted the witness (1 witness, 0 Lean proofs). A bounded floating-point local probe is implemented in `scripts/research/spherical_covering_local_search.py`; with seed 1802026 and 1,200 evaluations under an 8 GiB / 400% CPU resource scope it found no strict improvement. The baseline support margin was 0.8570488752186649, corresponding to 31.013171808048° in this calculation. This is only a local negative result and does not establish local or global optimality. No new upper-bound claim is made. The current n=18 baseline is sourced to Tarnai–Gáspár (1991) through the Hardin–Sloane–Smith library. Current open-target data reports lower display ≈30.2238044183°, verified upper 31.01317181°, and gap ≈0.78937°; it marks the lower side as Lean-improvable and the upper side as witness-improvable.
+
+The probe's output is floating-point exploratory evidence only. A candidate becomes an improvement only after rationalization and acceptance by the unmodified exact checker; no candidate was produced here.
+
+## Repository and architecture snapshot
+
+Commits checked: LeanGeodesy a1d5b0a9950c9eed1c7fa27769cb206d4cb8298f; LeanGeospatial 87a8489624ea0c28fdf7ea65a410383bc885a215; LeanComputationalGeometry 813ef8810fd5283317712ac834e33778409aa5cc; LeanSpatialStatistics 8b20c34a3e2205d4c52beaecc1c95ccf0150faa4. No sibling repository was changed. No dependency direction, shared geometry type, or Mathlib pin was changed.
+
+## Next smallest research tasks
+
+1. Prove a safe rational decimal lower bound for n=4 with exact trigonometric estimates; check the statement in the external project version before preparing a certificate.
+2. Verify the n=18 baseline certificate and run a short bounded local search; preserve a negative result if no strict improvement survives exact verification.
+3. Formalize the two-equal-sides spherical triangle area identity first. Do not claim the general extremum before proving the distinct center-location cases.
+4. Refresh the external data snapshot before any future submission.
