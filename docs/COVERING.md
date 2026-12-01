@@ -192,8 +192,10 @@ local optimality without symmetry is verified exactly outside Lean
 
 `Spherical/SurfaceMeasure.lean` transports Mathlib's polar surface measure on
 the metric sphere to the existing `UnitSphere` type. The total mass is exactly
-`4π` (`surfaceAreaMeasure_univ`). The coordinate-integral formula for the area
-of a spherical cap is already proved as `Projection.capArea_eq`; it has not yet
-been identified with the value of `surfaceAreaMeasure` on that cap. The
+`4π` (`surfaceAreaMeasure_univ`) and is invariant under every orthogonal
+transformation (`surfaceAreaMeasure_mapUnitSphere`). The coordinate-integral
+formula for the area of a spherical cap is already proved as
+`Projection.capArea_eq`; it has not yet been identified with the value of
+`surfaceAreaMeasure` on that cap. The
 measure-theoretic covering lower bound from finite subadditivity also remains
 open.
