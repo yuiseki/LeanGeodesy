@@ -3378,3 +3378,7 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.areaLowerBoundAngle_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.areaLowerBoundAngle_four
+
+/-- info: 'Geodesy.Spherical.horizontalSection_capRadialRegion_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.horizontalSection_capRadialRegion_cases

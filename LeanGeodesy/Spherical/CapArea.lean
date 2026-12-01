@@ -213,7 +213,8 @@ theorem horizontalSection_capRadialRegion_eq_empty_of_height {k z : ℝ}
 /-- Complete pointwise case split for the horizontal sections. -/
 theorem horizontalSection_capRadialRegion_cases {k z : ℝ}
     (hk0 : 0 < k) (hk1 : k < 1) :
-    (z ≤ 0 ∨ 1 ≤ z ∧ horizontalSection (capRadialRegion k) z = ∅) ∨
+    (z ≤ 0 ∧ horizontalSection (capRadialRegion k) z = ∅ ∨
+      1 ≤ z ∧ horizontalSection (capRadialRegion k) z = ∅) ∨
       (0 < z ∧ z < k ∧
         horizontalSection (capRadialRegion k) z =
           Metric.closedBall (0 : E2) (Real.sqrt (((1 - k ^ 2) / k ^ 2) * z ^ 2))) ∨
@@ -221,7 +222,8 @@ theorem horizontalSection_capRadialRegion_cases {k z : ℝ}
         horizontalSection (capRadialRegion k) z =
           Metric.ball (0 : E2) (Real.sqrt (1 - z ^ 2))) := by
   by_cases hz0 : z ≤ 0
-  · exact Or.inl (Or.inl hz0)
+  · exact Or.inl (Or.inl ⟨hz0,
+      horizontalSection_capRadialRegion_eq_empty_of_height hk0 hk1 (Or.inl hz0)⟩)
   by_cases hz1 : 1 ≤ z
   · exact Or.inl (Or.inr ⟨hz1, horizontalSection_capRadialRegion_eq_empty_of_height
       hk0 hk1 (Or.inr hz1)⟩)

@@ -91,4 +91,4 @@ lemmas.
 - Full build: `lake build`, exit 0; 3901 jobs (cached; 1.99 s).
 - Direct `#print axioms` for the two A12 theorems and four B lower-bound theorems reports only `[propext, Classical.choice, Quot.sound]`; `Axioms.lean` guards the core public theorems.
 - Reproduction logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/`.
-- A8–A12 and B1–B7 are implemented. Four-repository compatibility: `scripts/joint_check.sh` passed with LeanGeospatial, LeanComputationalGeometry, and LeanSpatialStatistics; 9365 jobs; exit 0; elapsed 345.87 s. Both `Joint.Axioms` and `JointWorld.Axioms` built, and the deliberate false statement was rejected. Log: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/joint-check.log`.
+- A8–A12 and B1–B7 are implemented. Four-repository compatibility: `scripts/joint_check.sh` passed with LeanGeospatial, LeanComputationalGeometry, and LeanSpatialStatistics; 9365 jobs; exit 0; elapsed 182.60 s after the source-level A8.13 correction. Both `Joint.Axioms` and `JointWorld.Axioms` built, and the deliberate false statement was rejected. Log: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/joint-check-final.log`.
