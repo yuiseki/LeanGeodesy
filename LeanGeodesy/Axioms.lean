@@ -3194,3 +3194,23 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.measurableSet_geoDist_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.measurableSet_geoDist_eq
+
+/-- info: 'Geodesy.Spherical.mem_openCap_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.mem_openCap_iff
+
+/-- info: 'Geodesy.Spherical.closedCap_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.closedCap_eq_inner
+
+/-- info: 'Geodesy.Spherical.openCap_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.openCap_eq_inner
+
+/-- info: 'Geodesy.Spherical.geoDist_eq_set_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.geoDist_eq_set_inner
+
+/-- info: 'Geodesy.Spherical.inner_antipode_center' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.inner_antipode_center

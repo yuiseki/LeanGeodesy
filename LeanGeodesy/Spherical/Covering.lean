@@ -57,6 +57,54 @@ theorem mem_closedCap_iff {r : ℝ} (h0 : 0 ≤ r) (hπ : r ≤ π) (c x : UnitS
     rw [geoDist_eq_arccos_inner, ← arccos_cos h0 hπ]
     exact arccos_le_arccos_of_le h
 
+/-- A point lies in an open spherical cap exactly when its inner product with
+the center is strictly greater than the cosine of the radius. -/
+theorem mem_openCap_iff {r : ℝ} (h0 : 0 ≤ r) (hπ : r ≤ π) (c x : UnitSphere) :
+    x ∈ openCap c r ↔ cos r < inner ℝ c.1 x.1 := by
+  change geoDist c x < r ↔ _
+  rw [← cos_geoDist c x]
+  constructor
+  · intro h
+    exact strictAntiOn_cos ⟨geoDist_nonneg c x, geoDist_le_pi c x⟩ ⟨h0, hπ⟩ h
+  · intro h
+    by_contra hnot
+    have hle : r ≤ geoDist c x := le_of_not_gt hnot
+    have hcos := antitoneOn_cos ⟨h0, hπ⟩ ⟨geoDist_nonneg c x, geoDist_le_pi c x⟩ hle
+    exact (not_le_of_gt h) hcos
+
+/-- A closed cap is the upper inner-product level set when its radius is in
+`[0, π]`. -/
+theorem closedCap_eq_inner {r : ℝ} (h0 : 0 ≤ r) (hπ : r ≤ π) (c : UnitSphere) :
+    closedCap c r = {x : UnitSphere | cos r ≤ inner ℝ c.1 x.1} := by
+  ext x
+  exact mem_closedCap_iff h0 hπ c x
+
+/-- An open cap is the strict upper inner-product level set when its radius is
+in `[0, π]`. -/
+theorem openCap_eq_inner {r : ℝ} (h0 : 0 ≤ r) (hπ : r ≤ π) (c : UnitSphere) :
+    openCap c r = {x : UnitSphere | cos r < inner ℝ c.1 x.1} := by
+  ext x
+  exact mem_openCap_iff h0 hπ c x
+
+/-- The geodesic distance level set is equivalently an inner-product level
+set. -/
+theorem geoDist_eq_set_inner {r : ℝ} (h0 : 0 ≤ r) (hπ : r ≤ π) (c : UnitSphere) :
+    {x : UnitSphere | geoDist c x = r} = {x | inner ℝ c.1 x.1 = cos r} := by
+  ext x
+  change geoDist c x = r ↔ inner ℝ c.1 x.1 = cos r
+  rw [← cos_geoDist c x]
+  constructor
+  · intro h
+    simp [h]
+  · intro h
+    exact strictAntiOn_cos.injOn
+      ⟨geoDist_nonneg c x, geoDist_le_pi c x⟩ ⟨h0, hπ⟩ h
+
+/-- Reversing the center negates its inner product with a point. -/
+theorem inner_antipode_center (c x : UnitSphere) :
+    inner ℝ (-c.1) x.1 = -inner ℝ c.1 x.1 := by
+  simp
+
 /-- The covering condition as an inner-product condition. -/
 theorem isCovering_iff_inner {n : ℕ} (p : Fin n → UnitSphere) {r : ℝ} (h0 : 0 ≤ r)
     (hπ : r ≤ π) :

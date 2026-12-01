@@ -203,6 +203,10 @@ covering lower bound from finite subadditivity remains open.
 The geodesic definition of caps also gives closedness, compactness and
 measurability of closed caps, and openness/measurability of open caps
 (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`,
-`isOpen_openCap`, `measurableSet_openCap`). Distance level sets are measurable
-as well (`measurableSet_geoDist_eq`); their surface measure has not yet been
-shown to vanish.
+`isOpen_openCap`, `measurableSet_openCap`). For radii in `[0, π]`, closed and
+open caps are respectively upper weak and strict inner-product level sets
+(`closedCap_eq_inner`, `openCap_eq_inner`), and distance level sets have an
+inner-product equality description (`geoDist_eq_set_inner`). Reversing the
+center negates the inner product (`inner_antipode_center`). Distance level
+sets are measurable (`measurableSet_geoDist_eq`), but their surface measure
+has not yet been shown to vanish.
