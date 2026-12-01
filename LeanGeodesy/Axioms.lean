@@ -3658,3 +3658,23 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.isoscelesAreaFunction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.isoscelesAreaFunction_nonneg
+
+/-- info: 'Geodesy.Spherical.isoscelesNorth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesNorth
+
+/-- info: 'Geodesy.Spherical.isoscelesBaseLeft' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesBaseLeft
+
+/-- info: 'Geodesy.Spherical.isoscelesBaseRight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesBaseRight
+
+/-- info: 'Geodesy.Spherical.isoscelesStandard_isPositive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesStandard_isPositive
+
+/-- info: 'Geodesy.Spherical.isoscelesStandard_apexAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesStandard_apexAngle

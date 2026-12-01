@@ -92,3 +92,4 @@ import LeanGeodesy.Spherical.HemisphereIntersection
 import LeanGeodesy.Spherical.TriangleAngle
 import LeanGeodesy.Spherical.LeapsInBounds
 import LeanGeodesy.Spherical.IsoscelesArea
+import LeanGeodesy.Spherical.IsoscelesGeometry

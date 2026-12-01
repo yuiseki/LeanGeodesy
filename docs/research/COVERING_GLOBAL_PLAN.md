@@ -152,3 +152,13 @@ Hoehner–Ledford and interval arithmetic once (a) shows the structure; (c) read
 Wimmer 2017 to state step (1) exactly, then decide whether to formalize it or
 keep it a hypothesis. NACO 2025 (moment hierarchy) remains a possible source of
 non-sharp lower bounds, not of `N = 9` optimality.
+
+## Isosceles spherical triangle geometry increment (2026-12-02)
+
+`Spherical/IsoscelesGeometry.lean` now formalizes the standard-coordinate
+isosceles configuration, its positivity/nondegeneracy, apex tangents, apex
+angle, and equal circumradius. The connection from the geometric triangle's
+surface measure to `isoscelesAreaFunction` is still open: the two base angles,
+their Girard specialization, and the half-angle transformation remain to be
+proved. Do not use the analytic function as a definition of the geometric
+area; prove their equality through the existing Girard theorem.

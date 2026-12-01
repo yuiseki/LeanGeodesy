@@ -160,3 +160,28 @@ Baseline: `256589ba0a8f0cf73fa991ca17b9ea44ff4bd955`.
 2. Verify the n=18 baseline certificate and run a short bounded local search; preserve a negative result if no strict improvement survives exact verification.
 3. Formalize the two-equal-sides spherical triangle area identity first. Do not claim the general extremum before proving the distinct center-location cases.
 4. Refresh the external data snapshot before any future submission.
+
+## Increment: standard isosceles spherical triangle coordinates (2026-12-02)
+
+Baseline: `48f216c0478ad962b486e8e97ee8cf08637ad2bf`.
+
+- Added `LeanGeodesy/Spherical/IsoscelesGeometry.lean`, importing the existing
+  tangent-angle/Girard theory and the analytic area function.
+- Defined the standard north-pole/apex/base vertices at coordinates
+  `(0,0,1)`, `(sin R,0,cos R)`, and
+  `(sin R*cos t,sin R*sin t,cos R)` as `UnitSphere` values.
+- Proved their relevant inner products, the oriented base cross product,
+  positivity/nondegeneracy for `0 < R < π/2` and `0 < t < π`, and both apex
+  tangent coordinate formulas.
+- Proved the apex interior angle is exactly `t`, and both equal circumradius
+  identities `geoDist north base = R` for `0 ≤ R ≤ π`.
+- The new module is imported by `LeanGeodesy`; the public declarations above
+  have axiom guards and use only `[propext, Classical.choice, Quot.sound]`.
+- `lake build LeanGeodesy` passed (3911 jobs), including `LeanGeodesy.Axioms`.
+
+This increment does **not** prove either base-angle formula, the Girard area
+specialization, or equality with `isoscelesAreaFunction`. The requested
+geometric-to-analytic connection remains incomplete. The immediate next step
+is to prove the two base-angle identities from tangent coordinates, then use
+the existing Girard theorem before performing the half-angle/arctangent
+algebra.
