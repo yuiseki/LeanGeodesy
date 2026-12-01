@@ -18,6 +18,7 @@ This module supplies the topological foundations for extremal problems on `S²`:
   distance;
 - `coveringRadius`, `exists_optimal_covering`: for every `n ≥ 1`, there exists
   an `n`-point configuration on `S²` minimizing the covering radius.
+- `optimalCoveringRadius_succ_le`: the minimum is nonincreasing in `n`.
 - `abs_coveringRadius_sub_le_of_pointwise_geoDist`: moving every labelled
   centre by at most `δ` changes the covering radius by at most `δ`.
 - `coveringRadius_le_of_range_subset`: adding centres cannot increase the
@@ -368,5 +369,36 @@ theorem exists_optimal_covering {n : ℕ} (hn : 1 ≤ n) :
   have hne : (Set.univ : Set (Fin n → UnitSphere)).Nonempty := Set.univ_nonempty
   obtain ⟨p, -, hp⟩ := hcomp.exists_isMinOn hne (continuous_coveringRadius hn).continuousOn
   exact ⟨p, fun q => hp (Set.mem_univ q)⟩
+
+/-- A chosen minimizing configuration for the spherical covering problem with
+`n` centres. -/
+noncomputable def optimalCoveringConfig (n : ℕ) (hn : 1 ≤ n) : Fin n → UnitSphere :=
+  Classical.choose (exists_optimal_covering hn)
+
+/-- The minimum covering radius among configurations with `n` centres. -/
+noncomputable def optimalCoveringRadius (n : ℕ) (hn : 1 ≤ n) : ℝ :=
+  coveringRadius hn (optimalCoveringConfig n hn)
+
+/-- The chosen configuration realizes the minimum in `optimalCoveringRadius`. -/
+theorem optimalCoveringRadius_le {n : ℕ} (hn : 1 ≤ n) (p : Fin n → UnitSphere) :
+    optimalCoveringRadius n hn ≤ coveringRadius hn p :=
+  (Classical.choose_spec (exists_optimal_covering hn)) p
+
+/-- The optimal covering radius is nonincreasing as the allowed number of
+centres increases. The extra centre may repeat an existing one. -/
+theorem optimalCoveringRadius_succ_le {n : ℕ} (hn : 1 ≤ n) :
+    optimalCoveringRadius (n + 1) (by omega) ≤ optimalCoveringRadius n hn := by
+  let p := optimalCoveringConfig n hn
+  let q : Fin (n + 1) → UnitSphere := fun i =>
+    if h : i.val < n then p ⟨i.val, h⟩ else p ⟨0, hn⟩
+  have hsubset : Set.range p ⊆ Set.range q := by
+    rintro x ⟨i, rfl⟩
+    refine ⟨⟨i.val, by omega⟩, ?_⟩
+    simp [q, i.isLt]
+  calc
+    optimalCoveringRadius (n + 1) (by omega) ≤
+        coveringRadius (by omega : 1 ≤ n + 1) q := optimalCoveringRadius_le _ q
+    _ ≤ coveringRadius hn p := coveringRadius_le_of_range_subset hn (by omega) p q hsubset
+    _ = optimalCoveringRadius n hn := rfl
 
 end Geodesy.Spherical

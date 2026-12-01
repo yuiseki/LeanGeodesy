@@ -1623,6 +1623,10 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.coveringRadius_mapUnitSphere
 
+/-- info: 'Geodesy.Spherical.optimalCoveringRadius_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.optimalCoveringRadius_succ_le
+
 /-- info: 'Geodesy.Spherical.sum_legendreP_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.sum_legendreP_nonneg
