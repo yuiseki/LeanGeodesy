@@ -59,5 +59,5 @@ lemmas.
   `lake build` passed (3898 jobs); the 4-repository joint check passed (9362
   jobs). Axioms are guarded to the standard three.
 - A5 commit: `3f539a3676f92b38d58fc068857925b8d5133d41`.
-- A4 was completed after A5 using Mathlib's `Submodule.reflection_sub`; no hand-written Householder proof was needed. The generalized center-independence result holds for every real radius because it is purely a consequence of isometry invariance. Source build and direct axiom audit passed with only the standard three axioms. A4 commit: pending.
+- A4 was completed after A5 using Mathlib's `Submodule.reflection_sub`; no hand-written Householder proof was needed. The generalized center-independence result holds for every real radius because it is purely a consequence of isometry invariance. Source build and direct axiom audit passed with only the standard three axioms. A4 commit: `a0ab3b1`.
 - No cap-area identity or general covering lower bound is claimed by A1.
