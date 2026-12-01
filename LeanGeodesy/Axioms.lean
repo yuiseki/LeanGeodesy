@@ -3154,3 +3154,19 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_mapUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_mapUnitSphere
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_univ_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_univ_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isFinite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_isFinite
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_apply_le_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_apply_le_univ
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_apply_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_apply_lt_top

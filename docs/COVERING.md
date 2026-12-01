@@ -196,6 +196,7 @@ the metric sphere to the existing `UnitSphere` type. The total mass is exactly
 transformation (`surfaceAreaMeasure_mapUnitSphere`). The coordinate-integral
 formula for the area of a spherical cap is already proved as
 `Projection.capArea_eq`; it has not yet been identified with the value of
-`surfaceAreaMeasure` on that cap. The
-measure-theoretic covering lower bound from finite subadditivity also remains
-open.
+`surfaceAreaMeasure` on that cap. Its ENNReal total mass is `ENNReal.ofReal
+(4 * π)` (`surfaceAreaMeasure_univ_ennreal`), so the measure is finite and
+every subset has measure at most `4π` and finite measure. The measure-theoretic
+covering lower bound from finite subadditivity remains open.

@@ -47,6 +47,39 @@ theorem surfaceAreaMeasure_univ :
   simpa only [Set.preimage_univ, Measure.real] using
     volume_unitSphere_toSphere_real_univ
 
+/-- The total surface measure as an `ENNReal`, before converting to real
+values. -/
+theorem surfaceAreaMeasure_univ_ennreal :
+    surfaceAreaMeasure Set.univ = ENNReal.ofReal (4 * Real.pi) := by
+  rw [surfaceAreaMeasure, Measure.map_apply SphereEllipsoid.unitSphereHomeomorph.symm.measurable
+    MeasurableSet.univ, Set.preimage_univ]
+  rw [Measure.toSphere_apply_univ]
+  rw [show Module.finrank ℝ E3 = 3 by exact finrank_euclideanSpace_fin]
+  rw [EuclideanSpace.volume_ball_fin_three (0 : E3) 1]
+  simp only [ENNReal.ofReal_one, one_pow, one_mul]
+  have h3 : (↑(3 : ℕ) : ENNReal) = ENNReal.ofReal (3 : ℝ) := by norm_num
+  rw [h3]
+  rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ (3 : ℝ))]
+  congr 1
+  ring
+
+/-- The transported polar surface measure is finite, since its total mass is
+finite. -/
+theorem surfaceAreaMeasure_isFinite : IsFiniteMeasure surfaceAreaMeasure := by
+  rw [isFiniteMeasure_iff, surfaceAreaMeasure_univ_ennreal]
+  exact ENNReal.ofReal_lt_top
+
+/-- Every subset has measure at most the total surface area. -/
+theorem surfaceAreaMeasure_apply_le_univ (s : Set UnitSphere) :
+    surfaceAreaMeasure s ≤ surfaceAreaMeasure Set.univ :=
+  measure_mono (Set.subset_univ s)
+
+/-- Every subset of the unit sphere has finite surface measure. -/
+theorem surfaceAreaMeasure_apply_lt_top (s : Set UnitSphere) :
+    surfaceAreaMeasure s < ⊤ := by
+  let hfinite : IsFiniteMeasure surfaceAreaMeasure := surfaceAreaMeasure_isFinite
+  exact lt_of_le_of_lt (measure_mono (Set.subset_univ s)) hfinite.measure_univ_lt_top
+
 private noncomputable def metricSphereMap (Q : E3 ≃ₗᵢ[ℝ] E3) :
     Metric.sphere (0 : E3) 1 → Metric.sphere (0 : E3) 1 := fun x =>
   ⟨Q x.1, by

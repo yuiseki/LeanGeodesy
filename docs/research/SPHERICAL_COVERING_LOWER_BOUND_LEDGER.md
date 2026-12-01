@@ -1,0 +1,41 @@
+# Spherical covering lower-bound research ledger
+
+This ledger tracks the formalization of general lower bounds for covering
+`S²` by equal geodesic caps. Angles in LeanGeodesy are radians. A result is
+marked complete only after its exact Lean statement and verification are
+recorded here.
+
+## Phase A: surface measure of spherical caps
+
+| Step | Status | Statement / Lean result | Dependencies and verification | Blockers |
+| --- | --- | --- | --- | --- |
+| A0 | Complete (local baseline) | Audit existing definitions, toolchains, builds, and axioms | All four local `main` branches match `origin/main`; Lean `v4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; Geodesy full build and Axioms target pass; 4-way `joint_check.sh` passes. Relevant definitions inspected in `Packing.lean`, `Covering.lean`, `Topology.lean`, `SurfaceMeasure.lean`, and `Projection/Buffer.lean`. | External PR/reference audit remains separate from this local baseline |
+| A1 | Complete | The sphere's `ENNReal` surface measure is `ENNReal.ofReal (4 * π)`; the measure is finite, and every subset has finite measure bounded by the total | `surfaceAreaMeasure_univ_ennreal`, `surfaceAreaMeasure_isFinite`, `surfaceAreaMeasure_apply_le_univ`, `surfaceAreaMeasure_apply_lt_top`; proof reduces to `Measure.toSphere_apply_univ` and the exact 3D ball-volume formula | Cap measure is not yet computed |
+| A2 | Not started | Closed and open spherical caps are measurable | Reuse `continuous_geoDist` | — |
+| A3 | Not started | Cap membership as inner-product inequalities/equalities | Reuse `mem_closedCap_iff` | — |
+| A4 | Not started | Cap area independent of its center | Reuse `surfaceAreaMeasure_mapUnitSphere` and construct an orthogonal map | — |
+| A5–A18 | Not started | Radial-cone measure, cap area, boundaries, all radii | See mission plan | Main mathematical work |
+
+## Phase B: area lower bound
+
+| Step | Status | Result | Blockers |
+| --- | --- | --- | --- |
+| B1–B8 | Not started | Derive `arccos (1 - 2 / n) ≤ optimalCoveringRadius n` | Requires the complete cap-area theorem and finite subadditivity argument |
+| B9 | Not started | Translate the general bound to the Leaps in Bounds degree convention | Requires B1–B8 and a checked statement-level correspondence |
+
+## Phase C: Fejes Tóth lower bound
+
+Not started. The existing dependency analysis in `COVERING_GLOBAL_PLAN.md` remains
+the current map of missing spherical triangulation, Euler, and triangle-area
+lemmas.
+
+## Verification and provenance
+
+- Starting LeanGeodesy commit: `0f7ec1fe76e08335aebc4ac92302832a62445ac5`.
+- A1 validation: `lake build LeanGeodesy.Spherical.SurfaceMeasure
+  LeanGeodesy.Axioms` passed (3897 jobs); `lake build` passed (3898 jobs);
+  four-repository `scripts/joint_check.sh` passed (9362 jobs). The four new
+  A1 declarations are guarded in `LeanGeodesy/Axioms.lean` and depend only on
+  `[propext, Classical.choice, Quot.sound]`.
+- A1 commit: to be filled after the proof increment is committed.
+- No cap-area identity or general covering lower bound is claimed by A1.
