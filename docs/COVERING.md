@@ -200,3 +200,9 @@ formula for the area of a spherical cap is already proved as
 (4 * π)` (`surfaceAreaMeasure_univ_ennreal`), so the measure is finite and
 every subset has measure at most `4π` and finite measure. The measure-theoretic
 covering lower bound from finite subadditivity remains open.
+The geodesic definition of caps also gives closedness, compactness and
+measurability of closed caps, and openness/measurability of open caps
+(`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`,
+`isOpen_openCap`, `measurableSet_openCap`). Distance level sets are measurable
+as well (`measurableSet_geoDist_eq`); their surface measure has not yet been
+shown to vanish.

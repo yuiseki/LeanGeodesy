@@ -1,5 +1,6 @@
 import LeanGeodesy.SphereEllipsoid
 import LeanGeodesy.Spherical.Packing
+import LeanGeodesy.Spherical.Topology
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -79,6 +80,38 @@ theorem surfaceAreaMeasure_apply_lt_top (s : Set UnitSphere) :
     surfaceAreaMeasure s < ⊤ := by
   let hfinite : IsFiniteMeasure surfaceAreaMeasure := surfaceAreaMeasure_isFinite
   exact lt_of_le_of_lt (measure_mono (Set.subset_univ s)) hfinite.measure_univ_lt_top
+
+private theorem continuous_geoDist_from (c : UnitSphere) :
+    Continuous (fun x : UnitSphere => geoDist c x) := by
+  convert continuous_geoDist.comp (continuous_const.prodMk continuous_id) using 1
+  ext x
+  rfl
+
+/-- A closed spherical cap is closed in `UnitSphere`. -/
+theorem isClosed_closedCap (c : UnitSphere) (r : ℝ) : IsClosed (closedCap c r) := by
+  exact isClosed_Iic.preimage (continuous_geoDist_from c)
+
+/-- A closed spherical cap is compact because the unit sphere is compact. -/
+theorem isCompact_closedCap (c : UnitSphere) (r : ℝ) : IsCompact (closedCap c r) := by
+  exact isCompact_univ.of_isClosed_subset (isClosed_closedCap c r) (Set.subset_univ _)
+
+/-- A closed spherical cap is measurable. -/
+theorem measurableSet_closedCap (c : UnitSphere) (r : ℝ) :
+    MeasurableSet (closedCap c r) :=
+  (isClosed_closedCap c r).measurableSet
+
+/-- An open spherical cap is open in `UnitSphere`. -/
+theorem isOpen_openCap (c : UnitSphere) (r : ℝ) : IsOpen (openCap c r) := by
+  exact isOpen_Iio.preimage (continuous_geoDist_from c)
+
+/-- An open spherical cap is measurable. -/
+theorem measurableSet_openCap (c : UnitSphere) (r : ℝ) : MeasurableSet (openCap c r) :=
+  (isOpen_openCap c r).measurableSet
+
+/-- The distance level set forming the boundary of a cap is measurable. -/
+theorem measurableSet_geoDist_eq (c : UnitSphere) (r : ℝ) :
+    MeasurableSet {x : UnitSphere | geoDist c x = r} := by
+  exact (continuous_geoDist_from c).measurable (measurableSet_singleton r)
 
 private noncomputable def metricSphereMap (Q : E3 ≃ₗᵢ[ℝ] E3) :
     Metric.sphere (0 : E3) 1 → Metric.sphere (0 : E3) 1 := fun x =>

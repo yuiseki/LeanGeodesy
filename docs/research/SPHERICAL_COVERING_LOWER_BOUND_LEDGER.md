@@ -11,7 +11,7 @@ recorded here.
 | --- | --- | --- | --- | --- |
 | A0 | Complete (local baseline) | Audit existing definitions, toolchains, builds, and axioms | All four local `main` branches match `origin/main`; Lean `v4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; Geodesy full build and Axioms target pass; 4-way `joint_check.sh` passes. Relevant definitions inspected in `Packing.lean`, `Covering.lean`, `Topology.lean`, `SurfaceMeasure.lean`, and `Projection/Buffer.lean`. | External PR/reference audit remains separate from this local baseline |
 | A1 | Complete | The sphere's `ENNReal` surface measure is `ENNReal.ofReal (4 * π)`; the measure is finite, and every subset has finite measure bounded by the total | `surfaceAreaMeasure_univ_ennreal`, `surfaceAreaMeasure_isFinite`, `surfaceAreaMeasure_apply_le_univ`, `surfaceAreaMeasure_apply_lt_top`; proof reduces to `Measure.toSphere_apply_univ` and the exact 3D ball-volume formula | Cap measure is not yet computed |
-| A2 | Not started | Closed and open spherical caps are measurable | Reuse `continuous_geoDist` | — |
+| A2 | Complete | Closed caps are closed, compact, and measurable; open caps are open and measurable; distance level sets are measurable (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`, `isOpen_openCap`, `measurableSet_openCap`, `measurableSet_geoDist_eq`) | Reuse `continuous_geoDist` from `Topology.lean`; axioms are guarded in `Axioms.lean` | Does not yet prove boundary measure zero |
 | A3 | Not started | Cap membership as inner-product inequalities/equalities | Reuse `mem_closedCap_iff` | — |
 | A4 | Not started | Cap area independent of its center | Reuse `surfaceAreaMeasure_mapUnitSphere` and construct an orthogonal map | — |
 | A5–A18 | Not started | Radial-cone measure, cap area, boundaries, all radii | See mission plan | Main mathematical work |
@@ -38,4 +38,6 @@ lemmas.
   A1 declarations are guarded in `LeanGeodesy/Axioms.lean` and depend only on
   `[propext, Classical.choice, Quot.sound]`.
 - A1 commit: `1f72cdb17395453193051a63cbff312937a0ac22`.
+- A2 changes are being verified as an independent increment; no cap-area
+  identity is claimed.
 - No cap-area identity or general covering lower bound is claimed by A1.

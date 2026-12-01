@@ -3170,3 +3170,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_apply_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_apply_lt_top
+
+/-- info: 'Geodesy.Spherical.isClosed_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isClosed_closedCap
+
+/-- info: 'Geodesy.Spherical.isCompact_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isCompact_closedCap
+
+/-- info: 'Geodesy.Spherical.measurableSet_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_closedCap
+
+/-- info: 'Geodesy.Spherical.isOpen_openCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isOpen_openCap
+
+/-- info: 'Geodesy.Spherical.measurableSet_openCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_openCap
+
+/-- info: 'Geodesy.Spherical.measurableSet_geoDist_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.measurableSet_geoDist_eq
