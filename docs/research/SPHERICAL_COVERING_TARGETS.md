@@ -86,6 +86,74 @@ The probe's output is floating-point exploratory evidence only. A candidate beco
 
 Commits checked: LeanGeodesy a1d5b0a9950c9eed1c7fa27769cb206d4cb8298f; LeanGeospatial 87a8489624ea0c28fdf7ea65a410383bc885a215; LeanComputationalGeometry 813ef8810fd5283317712ac834e33778409aa5cc; LeanSpatialStatistics 8b20c34a3e2205d4c52beaecc1c95ccf0150faa4. No sibling repository was changed. No dependency direction, shared geometry type, or Mathlib pin was changed.
 
+## Increment: first certificates and analytic isosceles function (2026-12-02)
+
+Baseline: `256589ba0a8f0cf73fa991ca17b9ea44ff4bd955`.
+
+### Track A
+
+- Added `sphericalCovering_four_lower_70_le_exact_angle` in
+  `LeanGeodesy/Spherical/LeapsInBounds.lean`. It proves the exact rational
+  statement `70 ≤ 180 / π * arccos (1/3)`, using Mathlib's strict π bounds
+  `3.14 < π < 3.15` and `sin_gt_sub_cube`, followed by inverse-cosine
+  monotonicity. This is a coarse rational lower certificate value, not a new
+  mathematical bound and not the desired `70.52877936` decimal.
+- Existing exact external-statement bridges for n=2,3 and n=4 remain unchanged.
+  They depend on the existing LeanGeodesy global optimality results. No
+  self-contained Mathlib-only proof for n=2 or n=3 was produced in this
+  increment.
+- No official Leaps checker accepted these additions. The external checkout
+  uses Lean 4.36 / Mathlib 4.36 while this theorem was checked under Lean 4.35 /
+  Mathlib 4.35. Therefore no certificate is called Verified or Attested.
+  Lower-bound YAML submissions and independent attestation remain outstanding.
+- The n=4 70° value is valid but weaker than the literature's known exact
+  value and is intended only as a proof-path regression milestone. It does
+  not update the known bound.
+
+### Track B
+
+- Added `LeanGeodesy/Spherical/IsoscelesArea.lean`, defining the analytic
+  function `isoscelesAreaFunction q t = 2 * arctan (q * sin t / (1 + q * cos t))`.
+- Kernel-checked results: first derivative, second derivative, endpoint
+  values at 0 and π, nonnegativity on `[0,π]`, concavity on `[0,π]`, and the
+  three-angle Jensen inequality when all angles lie in `[0,π]` and sum to
+  `2π`. Their guarded axiom output is the standard three axioms.
+- This does **not** yet identify the function with the surface measure of the
+  geometrically defined isosceles spherical triangle. The requested
+  geometric area formula and the center-outside extremal argument remain
+  unproved. Thus Track B's geometric milestone is incomplete.
+
+### Verification record
+
+- `lake env lean LeanGeodesy/Spherical/IsoscelesArea.lean`: exit 0, no
+  warnings.
+- `lake env lean LeanGeodesy/Spherical/LeapsInBounds.lean`: exit 0, no
+  warnings after cleanup.
+- `lake build`: exit 0, 3910 jobs. The run also built `LeanGeodesy.Axioms`,
+  including `#guard_msgs` checks for the new declarations.
+- The 4-library `scripts/joint_check.sh` is being run against the local
+  LeanGeodesy, LeanGeospatial, LeanComputationalGeometry, and
+  LeanSpatialStatistics checkouts. It passed with exit code 0 and 9371 jobs;
+  the output confirmed the shared plane/space/sphere and successful
+  `JointWorld` build. The exact command was:
+  `env LEAN_SPATIAL_STATISTICS=<LeanSpatialStatistics> bash scripts/joint_check.sh <LeanGeodesy> <LeanGeospatial> <LeanComputationalGeometry> /home/yuiseki/Workspaces/tmp/spherical-covering-first-certificates/joint-check`,
+  run under `MemoryMax=8G`, `MemorySwapMax=0`, `CPUQuota=400%`.
+- Track C numerical search remained paused; no search was run in this
+  increment.
+
+### Remaining minimal tasks
+
+1. Port the n=2 and n=3 lower proofs into the official Lean 4.36 project or
+   prepare an external-library attestation package with an independent
+   verifier; the current local bridge alone is not an external certificate.
+2. Strengthen n=4 from 70° toward the registered-precision lower value using
+   exact rational trigonometric estimates.
+3. Prove the geometric isosceles triangle identity from `Girard` and the
+   tangent-angle definitions, then connect that identity to the analytic
+   function proved here.
+4. Only after these steps, use concavity and Jensen to establish the required
+   fixed-circumradius extremal result.
+
 ## Next smallest research tasks
 
 1. Prove a safe rational decimal lower bound for n=4 with exact trigonometric estimates; check the statement in the external project version before preparing a certificate.

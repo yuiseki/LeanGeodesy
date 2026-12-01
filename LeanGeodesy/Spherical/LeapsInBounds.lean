@@ -1,5 +1,7 @@
 import LeanGeodesy.Spherical.CoveringLowerBound
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Compatibility with Leaps in Bounds spherical-covering statements
@@ -110,6 +112,45 @@ theorem leaps_sphericalCovering_lower_four_exact :
     _ ≤ (a * Real.pi / 180) * (180 / Real.pi) :=
         mul_le_mul_of_nonneg_right hr hscale
     _ = a := by field_simp [Real.pi_ne_zero]
+
+/-- A coarse rational degree lower bound for four caps. This is a rigorous
+fallback certificate value; it is not the sharper decimal bound in the site's
+current upper certificate. -/
+theorem sphericalCovering_four_lower_70_le_exact_angle :
+    (70 : ℝ) ≤ 180 / Real.pi * Real.arccos (1 / 3) := by
+  let x : ℝ := Real.pi / 9
+  have hxlo : (157 / 450 : ℝ) < x := by
+    dsimp [x]
+    nlinarith [Real.pi_gt_d2]
+  have hxhi : x < (7 / 20 : ℝ) := by
+    dsimp [x]
+    nlinarith [Real.pi_lt_d2]
+  have hxpos : 0 < x := by linarith
+  have hcub : x ^ 3 ≤ (7 / 20 : ℝ) ^ 3 := by
+    gcongr
+  have hsin := Real.sin_gt_sub_cube hxpos
+  have hsinlower : (1 / 3 : ℝ) < Real.sin x := by
+    have hrat : (1 / 3 : ℝ) < 157 / 450 - (7 / 20 : ℝ) ^ 3 / 6 := by norm_num
+    linarith
+  have hcos : (1 / 3 : ℝ) < Real.cos (70 * Real.pi / 180) := by
+    rw [show 70 * Real.pi / 180 = Real.pi / 2 - x by dsimp [x]; ring,
+      Real.cos_pi_div_two_sub]
+    exact hsinlower
+  have hangle_nonneg : 0 ≤ 70 * Real.pi / 180 := by positivity
+  have hangle_le_pi : 70 * Real.pi / 180 ≤ Real.pi := by
+    nlinarith [Real.pi_pos]
+  have harccos : 70 * Real.pi / 180 ≤ Real.arccos (1 / 3) := by
+    calc
+      70 * Real.pi / 180 = Real.arccos (Real.cos (70 * Real.pi / 180)) := by
+        symm
+        exact Real.arccos_cos hangle_nonneg hangle_le_pi
+      _ ≤ Real.arccos (1 / 3) := Real.arccos_le_arccos hcos.le
+  have hscale : 0 < 180 / Real.pi := by positivity
+  have := mul_le_mul_of_nonneg_left harccos hscale.le
+  calc
+    70 = 180 / Real.pi * (70 * Real.pi / 180) := by
+      field_simp [Real.pi_ne_zero]
+    _ ≤ 180 / Real.pi * Real.arccos (1 / 3) := this
 
 /-- Leaps in Bounds' `UpperBound 2 90`, with its `Covers` definition unfolded. -/
 theorem leaps_sphericalCovering_upper_two :

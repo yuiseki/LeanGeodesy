@@ -3626,3 +3626,35 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_octant_girard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_octant_girard
+
+/-- info: 'Geodesy.Spherical.hasDerivAt_isoscelesAreaFunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.hasDerivAt_isoscelesAreaFunction
+
+/-- info: 'Geodesy.Spherical.hasDerivAt_deriv_isoscelesAreaFunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.hasDerivAt_deriv_isoscelesAreaFunction
+
+/-- info: 'Geodesy.Spherical.concaveOn_isoscelesAreaFunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.concaveOn_isoscelesAreaFunction
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_three_angle_jensen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_three_angle_jensen
+
+/-- info: 'Geodesy.Spherical.sphericalCovering_four_lower_70_le_exact_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sphericalCovering_four_lower_70_le_exact_angle
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_zero
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_pi
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_nonneg
