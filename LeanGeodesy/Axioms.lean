@@ -2846,3 +2846,271 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.HEALPix.card_rings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.HEALPix.card_rings
+
+/-- info: 'Geodesy.Tiles.morton_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton_lt
+
+/-- info: 'Geodesy.Tiles.morton_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton_mono
+
+/-- info: 'Geodesy.Tiles.morton_mem_box_range' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton_mem_box_range
+
+/-- info: 'Geodesy.Tiles.morton_box_range_not_exact' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton_box_range_not_exact
+
+/-- info: 'Geodesy.Tiles.morton_lt_two_pow_64' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton_lt_two_pow_64
+
+/-- info: 'Geodesy.Tiles.morton3_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_lt
+
+/-- info: 'Geodesy.Tiles.morton3_div_eight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_div_eight
+
+/-- info: 'Geodesy.Tiles.morton3_mod_eight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_mod_eight
+
+/-- info: 'Geodesy.Tiles.morton3Decode_morton3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3Decode_morton3
+
+/-- info: 'Geodesy.Tiles.morton3_morton3Decode' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_morton3Decode
+
+/-- info: 'Geodesy.Tiles.card_cell3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.card_cell3
+
+/-- info: 'Geodesy.Tiles.morton3_div_eight_pow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_div_eight_pow
+
+/-- info: 'Geodesy.Tiles.morton3_descends_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_descends_iff
+
+/-- info: 'Geodesy.Tiles.morton3_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_mono
+
+/-- info: 'Geodesy.Tiles.morton3_mem_box_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_mem_box_range
+
+/-- info: 'Geodesy.Tiles.morton3_box_range_not_exact' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_box_range_not_exact
+
+/-- info: 'Geodesy.Tiles.morton3_eq_interleave' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_eq_interleave
+
+/-- info: 'Geodesy.Tiles.morton3_lt_two_pow_63' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.morton3_lt_two_pow_63
+
+/-- info: 'Geodesy.S2.axis_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.axis_spec
+
+/-- info: 'Geodesy.S2.coord_axis_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.coord_axis_ne_zero
+
+/-- info: 'Geodesy.S2.face_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.face_lt
+
+/-- info: 'Geodesy.S2.fromUV_toUV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.fromUV_toUV
+
+/-- info: 'Geodesy.S2.abs_toUV_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.abs_toUV_le
+
+/-- info: 'Geodesy.S2.toUV_fromUV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.toUV_fromUV
+
+/-- info: 'Geodesy.S2.eq_of_toUV_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.eq_of_toUV_eq
+
+/-- info: 'Geodesy.S2.stToUV_uvToST' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.stToUV_uvToST
+
+/-- info: 'Geodesy.S2.uvToST_stToUV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.uvToST_stToUV
+
+/-- info: 'Geodesy.S2.stToUV_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.stToUV_strictMono
+
+/-- info: 'Geodesy.S2.uvToST_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.uvToST_strictMono
+
+/-- info: 'Geodesy.S2.uvToST_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.uvToST_mem_Icc
+
+/-- info: 'Geodesy.S2.ijOfST_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.ijOfST_lt
+
+/-- info: 'Geodesy.S2.ijOfST_succ_div_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.ijOfST_succ_div_two
+
+/-- info: 'Geodesy.S2.two_pow_61' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.two_pow_61
+
+/-- info: 'Geodesy.S2.cellId_lt_two_pow_64' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.cellId_lt_two_pow_64
+
+/-- info: 'Geodesy.S2.cellId_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.cellId_inj
+
+/-- info: 'Geodesy.S2.parentId_cellId' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.parentId_cellId
+
+/-- info: 'Geodesy.S2.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.block_iff
+
+/-- info: 'Geodesy.S2.mem_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.mem_range_iff
+
+/-- info: 'Geodesy.S2.cellIdOf_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.cellIdOf_injective
+
+/-- info: 'Geodesy.S2.card_cells' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.card_cells
+
+/-- info: 'Geodesy.S2.parentId_cellIdOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.parentId_cellIdOf
+
+/-- info: 'Geodesy.S2.cellIdOf_succ_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.cellIdOf_succ_adjacent
+
+/-- info: 'Geodesy.S2.parent_tileOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.parent_tileOfPoint
+
+/-- info: 'Geodesy.S2.parentId_cellOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.parentId_cellOfPoint
+
+/-- info: 'Geodesy.S2.cellOfPoint_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.S2.cellOfPoint_mem_range
+
+/-- info: 'Geodesy.H3.Eis.norm_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.Eis.norm_mul
+
+/-- info: 'Geodesy.H3.norm_unit' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.norm_unit
+
+/-- info: 'Geodesy.H3.Aperture7.decompose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.Aperture7.decompose
+
+/-- info: 'Geodesy.H3.Aperture7.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.Aperture7.unique
+
+/-- info: 'Geodesy.H3.Aperture7.children' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.Aperture7.children
+
+/-- info: 'Geodesy.H3.norm_g_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.norm_g_cw
+
+/-- info: 'Geodesy.H3.norm_g_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.norm_g_ccw
+
+/-- info: 'Geodesy.H3.cw_mul_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.cw_mul_ccw
+
+/-- info: 'Geodesy.H3.res_cw_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.res_cw_unit
+
+/-- info: 'Geodesy.H3.address_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.address_apply
+
+/-- info: 'Geodesy.H3.twelve_pentagons' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.twelve_pentagons
+
+/-- info: 'Geodesy.H3.pentCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.pentCount_succ
+
+/-- info: 'Geodesy.H3.six_mul_pentCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.six_mul_pentCount
+
+/-- info: 'Geodesy.H3.cellCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.cellCount_eq
+
+/-- info: 'Geodesy.H3.cellCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.cellCount_zero
+
+/-- info: 'Geodesy.H3.cellCount_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.cellCount_fifteen
+
+/-- info: 'Geodesy.H3.cellCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.cellCount_succ
+
+/-- info: 'Geodesy.H3.digitCode_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.digitCode_lt
+
+/-- info: 'Geodesy.H3.digitCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.digitCode_injective
+
+/-- info: 'Geodesy.H3.h3Index_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.h3Index_lt
+
+/-- info: 'Geodesy.H3.h3Index_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.h3Index_inj
+
+/-- info: 'Geodesy.H3.h3Index_example' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.H3.h3Index_example

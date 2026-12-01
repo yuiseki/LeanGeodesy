@@ -726,6 +726,77 @@ the equal spacing of pixel centres in longitude along a ring, and the
 algorithms (`ang2pix`, `pix2ang`) beyond the definitions here. The poles,
 a set of area zero, belong to no pixel.
 
+### Morton range queries and 3D Morton
+
+`Tiles.Morton3D` adds what range scans over Morton keys rely on, in 2D and
+3D (the `morton2d` and `morton3d` key designs of study-cng-spatial-index).
+
+- 2D: the Morton code is monotone in each coordinate (`morton_mono`), so the
+  tiles of a box have codes between the codes of its two corners
+  (`morton_mem_box_range`); the range is not exact
+  (`morton_box_range_not_exact`), so a scan needs a filter. Up to zoom 32 the
+  code fits 64 bits (`morton_lt_two_pow_64`).
+- 3D: `morton3` interleaves column, row and height bin
+  (`morton3_eq_interleave`), is a bijection `Fin (2^z)³ ≃ Fin (8^z)`
+  (`morton3Equiv`, with `morton3Decode`), divides by 8 to the parent
+  (`morton3_div_eight`, `morton3_div_eight_pow`), maps every octree subtree
+  onto one interval (`morton3_descends_iff`), is monotone
+  (`morton3_mono`, `morton3_mem_box_range`) and fits 64 bits up to level 21
+  (`morton3_lt_two_pow_63`).
+
+### S2
+
+- Cube projection (`S2.Cube`). The face of a point is its largest absolute
+  coordinate, ties to the later axis, as in `S2::GetFace` (`axis`, `face`);
+  `toUV` and `fromUV` are `ValidFaceXYZtoUV` and `FaceUVtoXYZ`. The face
+  point of `p` is `p / |p_axis|`, on the same ray (`fromUV_toUV`), with
+  `u, v ∈ [-1, 1]` (`abs_toUV_le`); on open faces the projection is inverted
+  exactly (`toUV_fromUV`), and two points of the unit sphere with the same
+  face and `(u, v)` are equal (`eq_of_toUV_eq`).
+- Quadratic transform. `uvToST` and `stToUV` are mutually inverse on `ℝ`
+  (`stToUV_uvToST`, `uvToST_stToUV`), strictly increasing, and carry
+  `[-1, 1]` onto `[0, 1]` (`uvToST_mem_Icc`). Grid columns `ijOfST` are below
+  `2^k` and halve to the column one level up (`ijOfST_succ_div_two`).
+- Cell ids (`S2.CellId`). `cellId f k pos = f · 2^61 + pos · 2^(61 - 2k) +
+  2^(60 - 2k)` fits 64 bits (`cellId_lt_two_pow_64`) and determines face,
+  level and position (`cellId_inj`); S2's parent operation gives position
+  `pos / 4` (`parentId_cellId`); the descendants at every finer level are
+  exactly the ids in `[id - lsb + 1, id + lsb - 1]` (`mem_range_iff`). With
+  positions along the Hilbert curve of `Tiles.Hilbert` (`cellIdOf`): ids are
+  injective (`cellIdOf_injective`), there are `6 · 4^k` cells per level
+  (`card_cells`), parents follow the quadtree (`parentId_cellIdOf`), and
+  consecutive ids on a face are edge-adjacent cells (`cellIdOf_succ_adjacent`).
+  Every point has one cell per level (`cellOfPoint`), one level up is the
+  parent (`parentId_cellOfPoint`), and finer cells lie in the range of coarser
+  ones (`cellOfPoint_mem_range`).
+- Not covered: S2's per-face orientation of the Hilbert curve (every face
+  uses the curve of `Tiles.Hilbert` here), cell areas, and coverings.
+
+### H3
+
+- Aperture 7 (`H3.Aperture7`). Hexagon centres are Eisenstein integers
+  (`Eis`, with multiplicative `norm`, `norm_mul`). An aperture-7 refinement
+  (`Aperture7`) has a generator `g`, a residue map onto `ZMod 7` and exact
+  division; `cw` (generator `3 + ω`) and `ccw` (`2 - ω`) are the two
+  rotations, both of norm 7 (`norm_g_cw`, `norm_g_ccw`). Every fine cell is
+  `unit d + g q` for exactly one digit and one coarse cell
+  (`Aperture7.equiv`, `Aperture7.children`): seven children per cell, the
+  digits a complete residue system. For any sequence of refinements, such as
+  H3's alternation `h3Seq`, every cell `r` levels down has exactly one
+  address of `r` digits and a coarse cell (`address`, `address_apply`). H3's
+  digit numbering is the residue `2d mod 7` (`res_cw_unit`).
+- Counts and index (`H3.Index`). Euler's formula forces exactly 12 pentagons
+  in any trivalent map of pentagons and hexagons on the sphere
+  (`twelve_pentagons`). With the deleted `K` sub-sequence under pentagons
+  (`pentOK`, `six_mul_pentCount`), H3 has `2 + 120 · 7^r` cells at
+  resolution `r` (`cellCount_eq`, `cellCount_zero`, `cellCount_fifteen`,
+  `cellCount_succ`). The 64-bit index (`h3Index`) is below `2^63`
+  (`h3Index_lt`) and determines resolution, base cell and digits
+  (`h3Index_inj`, `digitCode_injective`); `h3Index_example` decodes a real
+  index.
+- Not covered: the icosahedral gnomonic projection, face-to-face
+  transitions, the base cell table, and the exact cell boundaries.
+
 ### Projection.TransverseMercator
 
 Turning the sphere so that a chosen meridian plays the role of the equator
@@ -941,6 +1012,11 @@ other file refers to the labels.
 | `LeanGeodesy/HEALPix/Basic.lean` | The HEALPix projection (equatorial Lambert, polar Collignon) on the cylinder `|z| < 1`, its seam, its inverse, its image (the twelve-square staircase), periodicity and hemisphere symmetry |
 | `LeanGeodesy/HEALPix/EqualArea.lean` | Archimedes' hat-box theorem in `(λ, z)`; the HEALPix Jacobian is `3π/8` everywhere, so the projection multiplies the area of every measurable set by `3π/8` (`volume_image_proj`) |
 | `LeanGeodesy/HEALPix/Pixel.lean` | Cells and pixels: every pixel has area `4π/(12N²)` (`volume_pixel`, `volume_spix`); the `12N²` pixels partition the sphere without its poles; the hierarchy and the NESTED index through Morton codes; pixel centres on `4N - 1` rings of latitude |
+| `LeanGeodesy/Tiles/Morton3D.lean` | Morton range queries (monotone codes, box ranges, 64-bit bound) and the 3D Morton code: bijection onto `Fin (8^z)`, octree parents and subtree intervals, monotonicity |
+| `LeanGeodesy/S2/Cube.lean` | S2's cube projection (central, inverted on open faces, injective on the unit sphere) and the quadratic `uv ↔ st` transform |
+| `LeanGeodesy/S2/CellId.lean` | S2 cell ids: 64-bit layout, injectivity, parents, descendants as one id range, Hilbert ordering with adjacency, nested cells of every point |
+| `LeanGeodesy/H3/Aperture7.lean` | H3's aperture-7 hierarchy on the Eisenstein lattice: unique parent and digit, seven children, unique multi-resolution addresses, both rotations |
+| `LeanGeodesy/H3/Index.lean` | Twelve pentagons from Euler's formula, `2 + 120 · 7^r` cells per resolution, the 64-bit index layout |
 | `LeanGeodesy/Spherical/Covering.lean` | Covering by caps as inner products (`mem_closedCap_iff`), as the support function of the convex hull (`isCovering_iff_inner_support`), as containment of the ball of radius `cos r` in the hull (`isCovering_iff_closedBall_subset_hullOf`), supporting-plane lower bound (`cos_le_of_supportPlane`), spherical Voronoi cells as half-space intersections, repeated and degenerate configurations; see `docs/COVERING.md` |
 | `LeanGeodesy/Spherical/CoveringCert.lean` | Exact rational covering-radius checkers: `CoverTree` subdivisions of the six cube faces, box test `checkCover` and vertex (convex cone) test `checkCoverV` that rejects zero directions, `ratConfig`, soundness theorems; no hull or facet list needed |
 | `LeanGeodesy/Spherical/CoveringBenchmarks.lean` | Octahedron (`coveringRadius_octahedron6`) and tetrahedron (`coveringRadius_tetrahedron4`, through the octahedron scaled into its edge midpoints) exact covering radii, hole lower bounds, `*_rejects_above`, vertex-test and zero-vector tests |

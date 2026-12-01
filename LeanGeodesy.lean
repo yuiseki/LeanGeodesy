@@ -61,6 +61,11 @@ import LeanGeodesy.Spherical.Certificate
 import LeanGeodesy.HEALPix.Basic
 import LeanGeodesy.HEALPix.EqualArea
 import LeanGeodesy.HEALPix.Pixel
+import LeanGeodesy.Tiles.Morton3D
+import LeanGeodesy.S2.Cube
+import LeanGeodesy.S2.CellId
+import LeanGeodesy.H3.Aperture7
+import LeanGeodesy.H3.Index
 import LeanGeodesy.CRS.Basic
 import LeanGeodesy.CRS.WGS84
 import LeanGeodesy.CRS.WebMercator

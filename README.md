@@ -104,6 +104,7 @@ A selection; [docs/REFERENCE.md](docs/REFERENCE.md) lists everything.
 | Web Mercator tiles at zoom `z`, quadtree paths of length `z` and Morton codes below `4^z` are in bijection | `tile_path_morton_bijective`, `mortonEquiv_eq_trans` |
 | Morton and Hilbert are spatial orders: every quadtree subtree is one interval of indices; only Hilbert keeps consecutive tiles adjacent, with a computable, choice-free encoder | `SpatialOrder.subtree_eq_symm_interval`, `hilbertOrder_isAdjacentOrder`, `mortonOrder_not_isAdjacentOrder` |
 | HEALPix is equal-area: the projection scales every measurable area by `3π/8`, and the `12 N²` pixels partition the sphere, each of area `4π/(12 N²)`, with the NESTED index dividing by 4 to the parent | `volume_image_proj`, `volume_spix`, `iUnion_spix`, `nest_succ_div_four` |
+| S2, H3 and Morton keys: S2 cell ids are injective and every cell's descendants form one id range; H3 refines by aperture 7 with unique addresses, has 12 pentagons and `2 + 120 · 7^r` cells; 2D and 3D Morton codes turn box queries into one key range | `mem_range_iff`, `Aperture7.equiv`, `cellCount_eq`, `morton3_mem_box_range` |
 
 ## What map projections keep and distort
 
