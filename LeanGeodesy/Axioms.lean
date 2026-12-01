@@ -3686,3 +3686,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.sphericalTangent_isosceles_left_to_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.sphericalTangent_isosceles_left_to_right
+
+/-- info: 'Geodesy.Spherical.isoscelesStandard_leftBaseAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesStandard_leftBaseAngle
+
+/-- info: 'Geodesy.Spherical.isoscelesStandard_rightBaseAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesStandard_rightBaseAngle
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_baseAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_baseAngle
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_halfAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_halfAngle
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal

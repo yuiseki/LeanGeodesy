@@ -153,13 +153,16 @@ Wimmer 2017 to state step (1) exactly, then decide whether to formalize it or
 keep it a hypothesis. NACO 2025 (moment hierarchy) remains a possible source of
 non-sharp lower bounds, not of `N = 9` optimality.
 
-## Isosceles spherical triangle geometry increment (2026-12-02)
+## Isosceles spherical triangle area identity (2026-12-02)
 
-`Spherical/IsoscelesGeometry.lean` now formalizes the standard-coordinate
-isosceles configuration, its positivity/nondegeneracy, tangent-coordinate
-identities at the apex and one base vertex, apex angle, and equal circumradius.
-The connection from the geometric triangle's
-surface measure to `isoscelesAreaFunction` is still open: the two base angles,
-their Girard specialization, and the half-angle transformation remain to be
-proved. Do not use the analytic function as a definition of the geometric
-area; prove their equality through the existing Girard theorem.
+`Spherical/IsoscelesGeometry.lean` proves the standard-coordinate geometry to
+analysis bridge. From the stored tangent coordinates, the left and right base
+angles are each `π / 2 - arctan (cos R * (1 - cos t) / sin t)`. The existing
+Girard theorem then gives the geometric triangle's actual `surfaceAreaMeasure`
+as `t - 2 * arctan (cos R * (1 - cos t) / sin t)`, and the half-angle and
+arctangent identities prove equality with `isoscelesAreaFunction` at
+`q = (1 - cos R) / (1 + cos R)` for `0 < R < π/2` and `0 < t < π`.
+
+The real and ENNReal statements are public and axiom-guarded. Arbitrary
+isosceles triangles and the fixed-circumradius extremal theorem remain open;
+the latter must handle triangles whose circumcenter is outside the triangle.

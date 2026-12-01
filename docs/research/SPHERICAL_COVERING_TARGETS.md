@@ -118,10 +118,15 @@ Baseline: `256589ba0a8f0cf73fa991ca17b9ea44ff4bd955`.
   values at 0 and π, nonnegativity on `[0,π]`, concavity on `[0,π]`, and the
   three-angle Jensen inequality when all angles lie in `[0,π]` and sum to
   `2π`. Their guarded axiom output is the standard three axioms.
-- This does **not** yet identify the function with the surface measure of the
-  geometrically defined isosceles spherical triangle. The requested
-  geometric area formula and the center-outside extremal argument remain
-  unproved. Thus Track B's geometric milestone is incomplete.
+- The geometric identification is now proved for the standard coordinate
+  triangle: under `0 < R < π/2` and `0 < t < π`, its actual surface measure
+  (converted with `ENNReal.toReal`) equals
+  `isoscelesAreaFunction ((1 - cos R) / (1 + cos R)) t`. The proof derives
+  both base angles from the existing tangent coordinates, applies the existing
+  Girard theorem, and performs the half-angle/arctangent transformation.
+- The area-function identity has both real and ENNReal theorems. It is limited
+  to the standard coordinate configuration; arbitrary isosceles triangles and
+  the center-outside extremal argument remain open.
 
 ### Verification record
 
@@ -148,11 +153,42 @@ Baseline: `256589ba0a8f0cf73fa991ca17b9ea44ff4bd955`.
    verifier; the current local bridge alone is not an external certificate.
 2. Strengthen n=4 from 70° toward the registered-precision lower value using
    exact rational trigonometric estimates.
-3. Prove the geometric isosceles triangle identity from `Girard` and the
-   tangent-angle definitions, then connect that identity to the analytic
-   function proved here.
+3. Connect the standard-coordinate area identity to a decomposition of an
+   arbitrary fixed-circumradius spherical triangle, treating the case where
+   the circumcenter is outside the triangle.
 4. Only after these steps, use concavity and Jensen to establish the required
    fixed-circumradius extremal result.
+
+## Increment: geometric isosceles area identity (2026-12-02)
+
+Baseline: `1bcd7685a22b06fa5f4cef3bd32fee707aa20150`.
+
+- `isoscelesStandard_leftBaseAngle` and
+  `isoscelesStandard_rightBaseAngle` prove each base angle equals
+  `π / 2 - arctan (cos R * (1 - cos t) / sin t)`; the right angle follows
+  from the tangent inner-product and norm identities for unit vertices.
+- `surfaceAreaMeasure_isoscelesStandard_baseAngle` applies the existing
+  Girard theorem to the actual vertex-defined triangle and proves its area is
+  `t - 2 * arctan (cos R * (1 - cos t) / sin t)`.
+- `surfaceAreaMeasure_isoscelesStandard_halfAngle` gives the equivalent
+  half-angle expression `t - 2 * arctan (cos R * tan (t / 2))`.
+- `surfaceAreaMeasure_isoscelesStandard` and
+  `surfaceAreaMeasure_isoscelesStandard_ennreal` prove the required
+  real-valued and ENNReal-valued identities with `isoscelesAreaFunction`.
+- The new public declarations are guarded in `LeanGeodesy/Axioms.lean` and
+  depend only on `[propext, Classical.choice, Quot.sound]`.
+- Target-module compilation completed without warnings. `lake build
+  LeanGeodesy.Axioms` passed with 3910 jobs, including all new axiom guards;
+  the full `lake build` passed with 3911 jobs.
+- The four-library `scripts/joint_check.sh` passed with 9372 jobs, including
+  `JointWorld` and the shared geometry interfaces. It used the local
+  LeanGeodesy, LeanGeospatial, LeanComputationalGeometry, and
+  LeanSpatialStatistics checkouts and the persistent output directory
+  `/home/yuiseki/Workspaces/tmp/spherical-isosceles-geometry/joint-check`.
+
+This closes the previous minimum Track B geometry-to-analysis milestone. It
+does not establish the identity for arbitrary isosceles spherical triangles,
+nor prove fixed-circumradius area maximality.
 
 ## Next smallest research tasks
 
