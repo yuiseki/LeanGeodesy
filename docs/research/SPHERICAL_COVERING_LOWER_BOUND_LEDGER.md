@@ -17,6 +17,10 @@ recorded here.
 | A5 | Complete | For measurable `A ⊆ UnitSphere`, its radial cone is measurable, lies in the open unit ball, excludes the origin, and `μ(A) = 3 · vol(K(A))` in `ENNReal` (`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`, `zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`) | Reuse Mathlib `Measure.toSphere_apply'`; applies to arbitrary measurable sphere subsets | Real-valued conversion can be added when needed |
 | A6–A18 | Not started | Cap radial-cone geometry, area, boundaries, all radii | See mission plan | Horizontal cross-section volume calculation remains |
 
+A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
+independent of moving a cap center by an orthogonal map; A4 is still needed to
+extend a north-pole cap-area calculation to arbitrary centers.
+
 ## Phase B: area lower bound
 
 | Step | Status | Result | Blockers |
