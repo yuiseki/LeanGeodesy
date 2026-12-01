@@ -139,4 +139,5 @@ lemmas.
   run and corrected source state; a clean sequential rerun is still required.
   Final joint status, runtime, and commit/push SHA are to be appended.
 
-- Completion commit and push: pending at ledger-edit time.
+- Implementation commit and push: `4c5e03d2b270ecd371c2637a4377387be7885f68`.
+  The commit is on `main` and was pushed to `origin/main`.
