@@ -18,6 +18,8 @@ This module supplies the topological foundations for extremal problems on `S²`:
   distance;
 - `coveringRadius`, `exists_optimal_covering`: for every `n ≥ 1`, there exists
   an `n`-point configuration on `S²` minimizing the covering radius.
+- `abs_coveringRadius_sub_le_of_pointwise_geoDist`: moving every labelled
+  centre by at most `δ` changes the covering radius by at most `δ`.
 -/
 
 namespace Geodesy.Spherical
@@ -214,6 +216,43 @@ theorem coveringRadius_le_iff {n : ℕ} (hn : 1 ≤ n) (p : Fin n → UnitSphere
     rintro _ ⟨x, rfl⟩
     obtain ⟨i, hi⟩ := h x
     exact (Finset.inf'_le (f := fun j : Fin n => geoDist (p j) x) (Finset.mem_univ i)).trans hi
+
+/-- Moving every labelled centre by at most `δ` in geodesic distance changes
+the covering radius by at most `δ`. The configurations may contain repeated
+points; only the pointwise correspondence of their labels is used. -/
+theorem coveringRadius_le_of_pointwise_geoDist {n : ℕ} (hn : 1 ≤ n)
+    (p q : Fin n → UnitSphere) {δ : ℝ}
+    (hδ : ∀ i, geoDist (p i) (q i) ≤ δ) :
+    coveringRadius hn p ≤ coveringRadius hn q + δ := by
+  rw [coveringRadius_le_iff]
+  intro x
+  obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf'
+    (Finset.univ_nonempty_iff.mpr ⟨⟨0, by omega⟩⟩) (fun j : Fin n => geoDist (q j) x)
+  refine ⟨i, ?_⟩
+  have hnearest : geoDist (q i) x = distToConfig hn q x := hi.symm
+  calc
+    geoDist (p i) x ≤ geoDist (p i) (q i) + geoDist (q i) x :=
+      geoDist_triangle (p i) (q i) x
+    _ ≤ δ + distToConfig hn q x := add_le_add (hδ i) (le_of_eq hnearest)
+    _ ≤ δ + coveringRadius hn q := add_le_add_right (distToConfig_le_coveringRadius hn q x) δ
+    _ = coveringRadius hn q + δ := by ring
+
+/-- The covering-radius functional is 1-Lipschitz under pointwise geodesic
+perturbations of a finite configuration. -/
+theorem abs_coveringRadius_sub_le_of_pointwise_geoDist {n : ℕ} (hn : 1 ≤ n)
+    (p q : Fin n → UnitSphere) {δ : ℝ}
+    (hpq : ∀ i, geoDist (p i) (q i) ≤ δ) :
+    |coveringRadius hn p - coveringRadius hn q| ≤ δ := by
+  rw [abs_le]
+  constructor
+  · have hqp : ∀ i, geoDist (q i) (p i) ≤ δ := by
+      intro i
+      rw [geoDist_comm]
+      exact hpq i
+    have h := coveringRadius_le_of_pointwise_geoDist hn q p hqp
+    linarith
+  · have h := coveringRadius_le_of_pointwise_geoDist hn p q hpq
+    linarith
 
 theorem continuous_coveringRadius {n : ℕ} (hn : 1 ≤ n) :
     Continuous (coveringRadius hn) := by

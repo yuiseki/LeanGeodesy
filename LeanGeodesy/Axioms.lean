@@ -1607,6 +1607,10 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.exists_optimal_covering
 
+/-- info: 'Geodesy.Spherical.abs_coveringRadius_sub_le_of_pointwise_geoDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.abs_coveringRadius_sub_le_of_pointwise_geoDist
+
 /-- info: 'Geodesy.Spherical.sum_legendreP_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.sum_legendreP_nonneg

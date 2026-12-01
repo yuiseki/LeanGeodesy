@@ -15,6 +15,14 @@ configuration, exact radius, optimality within its symmetric family),
 reduction),
 `scripts/covering_cert/gen_cert.py` (certificate generator).
 
+`Spherical/Topology.lean` also proves the exact stability estimate
+`|ρ(p) - ρ(q)| ≤ δ` whenever corresponding centres of two configurations are
+at geodesic distance at most `δ`. Repeated points are permitted.
+
+`Topology.lean` also proves an exact perturbation bound: if two labelled
+configurations are pointwise within geodesic distance `δ`, their covering
+radii differ by at most `δ`. Repeated points are permitted.
+
 All six Lean files belong to the routine target `LeanGeodesy`, not to
 `LeanGeodesyResearch` (ADR-001): the first two are foundations and a reusable
 verifier, and the benchmark certificates are small (they build in seconds).
