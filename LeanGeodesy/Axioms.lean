@@ -3346,3 +3346,35 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.horizontalSection_unitBall_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.horizontalSection_unitBall_eq
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_acute_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_acute_ennreal
+
+/-- info: 'Geodesy.Spherical.surfaceAreaMeasure_closedCap_acute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.surfaceAreaMeasure_closedCap_acute
+
+/-- info: 'Geodesy.Spherical.areaLowerBound_of_isCovering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBound_of_isCovering
+
+/-- info: 'Geodesy.Spherical.areaLowerBound_le_coveringRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBound_le_coveringRadius
+
+/-- info: 'Geodesy.Spherical.areaLowerBound_le_optimalCoveringRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBound_le_optimalCoveringRadius
+
+/-- info: 'Geodesy.Spherical.areaLowerBoundAngle_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBoundAngle_one
+
+/-- info: 'Geodesy.Spherical.areaLowerBoundAngle_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBoundAngle_two
+
+/-- info: 'Geodesy.Spherical.areaLowerBoundAngle_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.areaLowerBoundAngle_four

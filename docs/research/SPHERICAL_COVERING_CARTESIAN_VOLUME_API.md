@@ -58,3 +58,22 @@ assumption is needed.
 
 The unit-ball integral, disk-area evaluation, and spherical-cap-specific
 section formula remain later steps; this API note does not claim those results.
+
+
+## Acute cap horizontal-section calculation (A8–A12)
+
+`LeanGeodesy/Spherical/CapArea.lean` reuses the split above. The north-pole
+radial cone at threshold `k` (`0 < k < 1`) has exact sections: empty for
+`z ≤ 0` or `1 ≤ z`; the closed disk with squared radius
+`((1-k^2)/k^2) z^2` for `0 < z < k`; and the open disk with squared radius
+`1-z^2` for `k ≤ z < 1`. The switch is intentionally open at the second
+branch because the ambient unit ball constraint is strict.
+
+For `E2 = EuclideanSpace ℝ (Fin 2)`, Mathlib's
+`EuclideanSpace.volume_ball_fin_two` gives the ball volume as
+`ENNReal.ofReal R ^ 2 * ENNReal.ofReal Real.pi`; the same formula applies to
+`closedBall`. Rewriting with `ENNReal.ofReal_mul` and `ENNReal.ofReal_pow`
+produces `ENNReal.ofReal (π * R^2)`. The `Ioc` indicator integrals are then
+evaluated using `integral_pow` and interval-integral linearity. Their exact sum
+is `ENNReal.ofReal ((2π/3) * (1-k))`. Multiplying by three via
+`surfaceAreaMeasure_apply_eq_three_mul_volume` proves the acute cap formula.

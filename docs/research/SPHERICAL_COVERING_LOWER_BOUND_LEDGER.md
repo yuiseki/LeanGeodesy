@@ -17,7 +17,10 @@ recorded here.
 | A5 | Complete | For measurable `A ⊆ UnitSphere`, its radial cone is measurable, lies in the open unit ball, excludes the origin, and `μ(A) = 3 · vol(K(A))` in `ENNReal` (`measurableSet_unitSphereRadialCone`, `radialCone_subset_openBall`, `zero_not_mem_radialCone`, `surfaceAreaMeasure_apply_eq_three_mul_volume`) | Reuse Mathlib `Measure.toSphere_apply'`; applies to arbitrary measurable sphere subsets | Real-valued conversion can be added when needed |
 | A6 | Complete | `unitSphereRadialCone_mem_iff`, scaling/normalization lemmas, `unitSphereRadialCone_closedCap_eq`, and `unitSphereRadialCone_northPole_eq`; also origin and unit-radius exclusion | Uses existing `unitSphereHomeomorph`, `radialCone`, `poles2`, `mem_closedCap_iff`, and Mathlib `norm_smul_inv_norm`. Fourteen declarations pass direct `#print axioms`, each with only the standard three axioms. Target build/Axioms passed (3898 jobs, 1.65 s); full build passed (3899 jobs, 1.66 s). Logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/`. | None for the requested A6 results |
 | A7 | Complete | `volume_eq_lintegral_horizontalSection`: every measurable `K ⊆ E3` has volume equal to the ENNReal integral of its planar horizontal-section volumes; `E3 ≃ E2 × ℝ` and its inverse are continuous and preserve product volume | `splitE3`, `continuous_splitE3`, `continuous_splitE3_symm`, `splitE3_norm_sq`, `measurePreserving_splitE3`, `measurableSet_horizontalSection`, `volume_eq_lintegral_horizontalSection`; coordinate unit cube volume is exactly 1, and `horizontalSection_unitBall_eq` gives the open-ball sections. API details are in `SPHERICAL_COVERING_CARTESIAN_VOLUME_API.md`. Target and full builds passed; direct axiom audit and guards show only `[propext, Classical.choice, Quot.sound]`. Four-repository joint check passed (9364 jobs, 154.58 s), including `Joint` and `JointWorld` axiom audits. Logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/a7-*`. | Unit-ball section formula is recorded, but its one-dimensional integral is not evaluated here; cap-specific sections and area remain A8 onward |
-| A8–A18 | Not started | Cap-specific horizontal sections, cross-section areas, cap area, boundary measure, all radii | See mission plan | Depends on A6/A7 |
+| A8 | Complete | `capRadialRegion` sections are empty outside `0 < z < 1`, closed disks for `0 < z < k`, and open disks for `k ≤ z < 1`; `mem_horizontalSection_capRadialRegion_iff` records the exact membership conditions | Uses `splitE3_symm_norm_sq`, `splitE3_symm_height`, and exact squared-cone equivalences; standalone compilation passed | None for acute-cap sections |
+| A9–A11 | Complete | `volume_capRadialRegion`: for `0 < k < 1`, volume is `ENNReal.ofReal ((2π/3) * (1-k))`; disk areas use Mathlib `volume_ball_fin_two`; indicator lintegrals are evaluated exactly | Explicitly handles the closed/open switch at `z=k`; target and full builds pass | No claim for degenerate thresholds `k=0` or `k=1` |
+| A12 | Complete | `surfaceAreaMeasure_closedCap_acute_ennreal` and `_acute`: for every center and `0<a<π/2`, cap area is `2π(1-cos a)` | Center invariance + radial-cone volume relation + exact volume integral. Standard three axioms only | Other cap radii remain outside this theorem |
+| A13–A18 | Not started | Degenerate, hemispherical, and obtuse cap area cases; boundary measure | Deferred as permitted by the mission | No all-radii area formula |
 
 A5 was completed before A4 because the `Measure.toSphere_apply'` identity is
 independent of moving a cap center by an orthogonal map. A4 now supplies the
@@ -40,8 +43,11 @@ horizontal-section formula after this measure-preserving coordinate change.
 
 | Step | Status | Result | Blockers |
 | --- | --- | --- | --- |
-| B1–B8 | Not started | Derive `arccos (1 - 2 / n) ≤ optimalCoveringRadius n` | Requires the complete cap-area theorem and finite subadditivity argument |
-| B9 | Not started | Translate the general bound to the Leaps in Bounds degree convention | Requires B1–B8 and a checked statement-level correspondence |
+| B1–B4 | Complete | Acute covering area inequality and `areaLowerBound_of_isCovering_acute` | Finite `measure_biUnion_finset_le`; repeated cap areas; `ENNReal.ofReal_le_ofReal_iff`; no disjointness assumption | Exact theorem is restricted to acute radii |
+| B5–B6 | Complete | `areaLowerBoundAngle_bounds` and `areaLowerBound_of_isCovering`: for `n≥2`, arbitrary-radius covers obey `arccos (1-2/n) ≤ a` | For a hypothetical smaller radius, enlarge to the midpoint of `max 0 a` and the bound; use radius monotonicity and the acute result | None for finite configurations |
+| B7 | Complete | `areaLowerBound_of_isCovering_all`, `areaLowerBound_le_coveringRadius`, `areaLowerBound_le_optimalCoveringRadius` for every `n≥1` | `n=1` uses the antipode; `n≥2` uses B5–B6; optimal bound specializes to the existing minimizing configuration | No degree conversion / Leaps in Bounds certificate (B9) |
+| B8 | Partial | `areaLowerBoundAngle_one`, `_two`, and `_four` prove the bound angles are respectively `π`, `π/2`, and `π/3` | Exact Lean equalities are included and axiom-guarded | Asymptotics and monotonicity of the bound function not formalized |
+| B9 | Not started | Translate to Leaps in Bounds degrees | Out of this increment's required scope | Requires checked external statement correspondence |
 
 ## Phase C: Fejes Tóth lower bound
 
@@ -76,3 +82,13 @@ lemmas.
 - A4 was completed after A5 using Mathlib's `Submodule.reflection_sub`; no hand-written Householder proof was needed. The generalized center-independence result holds for every real radius because it is purely a consequence of isometry invariance. Source build and direct axiom audit passed with only the standard three axioms. A4 commit: `a0ab3b1`.
 - Four-repository compatibility was rechecked after A4: `joint_check.sh` passed for all four libraries and the `JointWorld` target (9362 jobs, exit 0, 171.17 s). Log: `/Workspaces/tmp/spherical-covering-foundations/a4/joint-build.log`.
 - No cap-area identity or general covering lower bound is claimed by A1.
+
+## Verification record: exact cap area and general area bound
+
+- Base commit: `1a472794ad8dfc79ec6b9d20be7a2481759829f7`.
+- Implementation: `LeanGeodesy/Spherical/CapArea.lean`.
+- Target build: `lake build LeanGeodesy.Spherical.CapArea LeanGeodesy.Axioms`, exit 0; 3900 jobs (cached; 2.05 s in the logged run).
+- Full build: `lake build`, exit 0; 3901 jobs (cached; 1.99 s).
+- Direct `#print axioms` for the two A12 theorems and four B lower-bound theorems reports only `[propext, Classical.choice, Quot.sound]`; `Axioms.lean` guards the core public theorems.
+- Reproduction logs: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/`.
+- A8–A12 and B1–B7 are implemented. Four-repository compatibility: `scripts/joint_check.sh` passed with LeanGeospatial, LeanComputationalGeometry, and LeanSpatialStatistics; 9365 jobs; exit 0; elapsed 345.87 s. Both `Joint.Axioms` and `JointWorld.Axioms` built, and the deliberate false statement was rejected. Log: `/Workspaces/tmp/spherical-covering-radial-cartesian/logs/joint-check.log`.

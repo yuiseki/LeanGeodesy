@@ -193,13 +193,14 @@ local optimality without symmetry is verified exactly outside Lean
 `Spherical/SurfaceMeasure.lean` transports Mathlib's polar surface measure on
 the metric sphere to the existing `UnitSphere` type. The total mass is exactly
 `4π` (`surfaceAreaMeasure_univ`) and is invariant under every orthogonal
-transformation (`surfaceAreaMeasure_mapUnitSphere`). The coordinate-integral
-formula for the area of a spherical cap is already proved as
-`Projection.capArea_eq`; it has not yet been identified with the value of
-`surfaceAreaMeasure` on that cap. Its ENNReal total mass is `ENNReal.ofReal
-(4 * π)` (`surfaceAreaMeasure_univ_ennreal`), so the measure is finite and
-every subset has measure at most `4π` and finite measure. The measure-theoretic
-covering lower bound from finite subadditivity remains open.
+transformation (`surfaceAreaMeasure_mapUnitSphere`). For acute radii `0 < a < π/2`, the transported measure now has the exact cap
+area `2π(1-cos a)` (`surfaceAreaMeasure_closedCap_acute_ennreal` and
+`surfaceAreaMeasure_closedCap_acute`). The proof integrates the exact horizontal
+sections of the cap radial cone. Finite subadditivity yields
+`areaLowerBound_le_coveringRadius` and
+`areaLowerBound_le_optimalCoveringRadius`, namely
+`arccos(1-2/n) ≤ r(n)` for every `n ≥ 1`; the `n=1` case uses an antipode.
+The measure identity for all cap radii remains open.
 The geodesic definition of caps also gives closedness, compactness and
 measurability of closed caps, and openness/measurability of open caps
 (`isClosed_closedCap`, `isCompact_closedCap`, `measurableSet_closedCap`,
