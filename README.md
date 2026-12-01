@@ -103,6 +103,7 @@ A selection; [docs/REFERENCE.md](docs/REFERENCE.md) lists everything.
 | Mercator is a homeomorphism onto the plane, and Web Mercator one from the globe cut along the antimeridian onto the square; without the cut it is discontinuous | `mercatorHomeomorph`, `webMercatorHomeomorph`, `not_continuousAt_webMercatorX_antimeridian` |
 | Web Mercator tiles at zoom `z`, quadtree paths of length `z` and Morton codes below `4^z` are in bijection | `tile_path_morton_bijective`, `mortonEquiv_eq_trans` |
 | Morton and Hilbert are spatial orders: every quadtree subtree is one interval of indices; only Hilbert keeps consecutive tiles adjacent, with a computable, choice-free encoder | `SpatialOrder.subtree_eq_symm_interval`, `hilbertOrder_isAdjacentOrder`, `mortonOrder_not_isAdjacentOrder` |
+| HEALPix is equal-area: the projection scales every measurable area by `3π/8`, and the `12 N²` pixels partition the sphere, each of area `4π/(12 N²)`, with the NESTED index dividing by 4 to the parent | `volume_image_proj`, `volume_spix`, `iUnion_spix`, `nest_succ_div_four` |
 
 ## What map projections keep and distort
 

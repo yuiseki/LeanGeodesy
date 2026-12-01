@@ -2682,3 +2682,167 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.exists_code_iff_gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.exists_code_iff_gram_rank
+
+/-- info: 'Geodesy.HEALPix.seam_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.seam_x
+
+/-- info: 'Geodesy.HEALPix.seam_y' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.seam_y
+
+/-- info: 'Geodesy.HEALPix.inv_proj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.inv_proj
+
+/-- info: 'Geodesy.HEALPix.injOn_proj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.injOn_proj
+
+/-- info: 'Geodesy.HEALPix.proj_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.proj_inv
+
+/-- info: 'Geodesy.HEALPix.inv_mem_cyl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.inv_mem_cyl
+
+/-- info: 'Geodesy.HEALPix.image_proj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.image_proj
+
+/-- info: 'Geodesy.HEALPix.projX_add_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.projX_add_two_pi
+
+/-- info: 'Geodesy.HEALPix.projY_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.projY_neg
+
+/-- info: 'Geodesy.HEALPix.projX_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.projX_neg
+
+/-- info: 'Geodesy.HEALPix.det_npDeriv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.det_npDeriv
+
+/-- info: 'Geodesy.HEALPix.det_spDeriv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.det_spDeriv
+
+/-- info: 'Geodesy.HEALPix.volume_image_proj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_image_proj
+
+/-- info: 'Geodesy.HEALPix.volume_cyl_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_cyl_preimage
+
+/-- info: 'Geodesy.HEALPix.volume_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_dom
+
+/-- info: 'Geodesy.HEALPix.volume_image_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_image_dom
+
+/-- info: 'Geodesy.HEALPix.sphereArea_eq_volume_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.sphereArea_eq_volume_image
+
+/-- info: 'Geodesy.HEALPix.image_arch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.image_arch
+
+/-- info: 'Geodesy.HEALPix.sphereArea_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.sphereArea_preimage
+
+/-- info: 'Geodesy.HEALPix.mem_stair_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.mem_stair_iff
+
+/-- info: 'Geodesy.HEALPix.valid_idx_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.valid_idx_iff
+
+/-- info: 'Geodesy.HEALPix.volume_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_cell
+
+/-- info: 'Geodesy.HEALPix.volume_pixel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_pixel
+
+/-- info: 'Geodesy.HEALPix.volume_band_inter_iUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_band_inter_iUnion
+
+/-- info: 'Geodesy.HEALPix.canon_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.canon_inj
+
+/-- info: 'Geodesy.HEALPix.exists_canon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.exists_canon
+
+/-- info: 'Geodesy.HEALPix.volume_spix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.volume_spix
+
+/-- info: 'Geodesy.HEALPix.pairwise_disjoint_spix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.pairwise_disjoint_spix
+
+/-- info: 'Geodesy.HEALPix.iUnion_spix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.iUnion_spix
+
+/-- info: 'Geodesy.HEALPix.sum_volume_spix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.sum_volume_spix
+
+/-- info: 'Geodesy.HEALPix.card_mul_pixel_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.card_mul_pixel_area
+
+/-- info: 'Geodesy.HEALPix.card_pixelId' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.card_pixelId
+
+/-- info: 'Geodesy.HEALPix.spix_subset_parent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.spix_subset_parent
+
+/-- info: 'Geodesy.HEALPix.nestEquiv_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.nestEquiv_val
+
+/-- info: 'Geodesy.HEALPix.nest_succ_div_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.nest_succ_div_four
+
+/-- info: 'Geodesy.HEALPix.spix_subset_nest_parent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.spix_subset_nest_parent
+
+/-- info: 'Geodesy.HEALPix.inv_cellCenter_mem_pixel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.inv_cellCenter_mem_pixel
+
+/-- info: 'Geodesy.HEALPix.inv_cellCenter_z' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.inv_cellCenter_z
+
+/-- info: 'Geodesy.HEALPix.ring_z_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.ring_z_injective
+
+/-- info: 'Geodesy.HEALPix.exists_valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.exists_valid_iff
+
+/-- info: 'Geodesy.HEALPix.card_rings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.card_rings

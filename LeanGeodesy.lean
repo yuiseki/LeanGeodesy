@@ -58,6 +58,9 @@ import LeanGeodesy.Spherical.NinePointAudit
 import LeanGeodesy.Spherical.NinePointElim
 import LeanGeodesy.Spherical.GramCode
 import LeanGeodesy.Spherical.Certificate
+import LeanGeodesy.HEALPix.Basic
+import LeanGeodesy.HEALPix.EqualArea
+import LeanGeodesy.HEALPix.Pixel
 import LeanGeodesy.CRS.Basic
 import LeanGeodesy.CRS.WGS84
 import LeanGeodesy.CRS.WebMercator

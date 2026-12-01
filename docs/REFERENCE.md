@@ -29,7 +29,7 @@ Projection.Mercator
 Projection.WebMercator        Geodesic
   ↓
 Projection.Distortion ── Projection.Cylindrical ── Projection.TransverseMercator
-  │                       └─ Projection.EqualArea
+  │                       └─ Projection.EqualArea   HEALPix (with Tiles.Morton)
   └─ Projection.Azimuthal (with Geodesic) ── Projection.Buffer
      Projection.Rhumb ── Projection.RhumbVsGreatCircle
   ↓
@@ -671,6 +671,61 @@ zoom `z`. From the pixel coordinates of `Projection.WebMercator`:
   adjacent order and the Morton order is not
   (`hilbertOrder_isAdjacentOrder`, `mortonOrder_not_isAdjacentOrder`).
 
+### HEALPix
+
+HEALPix (Górski et al. 2005) cuts the sphere into `12 N²` pixels of equal
+area, centred on `4N - 1` circles of latitude, numbered so that dividing an
+index by 4 gives the parent pixel. Following Calabretta and Roukema (2007), it
+is treated as a map projection of the coordinates `(λ, z)`, `z = sin φ`.
+
+- Projection (`HEALPix.Basic`). In the equatorial zone `|z| ≤ 2/3`,
+  `x = λ`, `y = 3π z / 8`; on each polar quarter, with `σ = √(3 (1 - |z|))`,
+  `x = c + (λ - c) σ`, `y = ± π (2 - σ) / 4`. The two formulas agree on the
+  circles `|z| = 2/3` (`seam_x`, `seam_y`). On the open cylinder `|z| < 1`
+  (the sphere without its poles) it has an explicit inverse (`inv_proj`,
+  `injOn_proj`), and its image is exactly the staircase `Stair` of twelve
+  squares (`image_proj`, with `proj_inv`, `inv_mem_cyl`). It is periodic in
+  longitude and symmetric between the hemispheres (`projX_add_two_pi`,
+  `projY_neg`, `projX_neg`).
+- Equal area (`HEALPix.EqualArea`). Archimedes' hat-box theorem: the area of
+  a measurable set of longitudes and latitudes, the integral of `cos φ`, is
+  the Lebesgue measure of its image in `(λ, z)` (`sphereArea_eq_volume_image`,
+  `image_arch`, `sphereArea_preimage`). The projection has Jacobian
+  determinant `3π/8` everywhere: linear on the equatorial zone and
+  `σ · 3π/(8σ)` on each Collignon quarter (`det_npDeriv`, `det_spDeriv`).
+  Cutting the cylinder into countably many pieces and applying Mathlib's
+  change of variables on each gives `area(proj '' s) = 3π/8 · area(s)` for
+  every measurable `s` (`volume_image_proj`), equivalently
+  `area(Cyl ∩ proj⁻¹ T) = 8/(3π) · area(T ∩ Stair)` (`volume_cyl_preimage`).
+  One turn has area `4π` and image area `3π²/2` (`volume_dom`,
+  `volume_image_dom`).
+- Pixels (`HEALPix.Pixel`). In the diagonal coordinates `a = 2(x + y)/π`,
+  `b = 2(x - y)/π` the staircase is the union of the unit squares centred at
+  integers `(m, n)` with `|m - n| ≤ 1` (`mem_stair_iff`). Each is cut into
+  `N²` cells of area `π²/(8N²)` (`volume_cell`), so every pixel has area
+  `4π/(12N²)` (`volume_pixel`). On one turn of the sphere the pixels `SPix N x`,
+  `x : Fin 12 × Fin N × Fin N`, each have area `4π/(12N²)` (`volume_spix`,
+  through the fundamental-domain lemma `volume_band_inter_iUnion`), are
+  pairwise disjoint and cover the sphere without its poles
+  (`pairwise_disjoint_spix`, `iUnion_spix`), and their areas add up to `4π`
+  (`sum_volume_spix`).
+- Hierarchy and NESTED numbering. A pixel at resolution `2N` lies in the pixel
+  with the same face and halved indices (`spix_subset_parent`). For `N = 2^k`
+  the NESTED index `face · 4^k + morton(i, j)`, with the Morton code of
+  `Tiles.Morton`, is a bijection onto `Fin (12 · 4^k)` (`nestEquiv`,
+  `nestEquiv_val`), and dividing it by 4 gives the parent
+  (`nest_succ_div_four`, `spix_subset_nest_parent`).
+- Rings. The centre of each pixel is at `z = zOfY (π (I - J) / (4N))`
+  (`inv_cellCenter_mem_pixel`, `inv_cellCenter_z`), distinct values of `I - J`
+  give distinct latitudes (`ring_z_injective`), and `I - J` ranges over the
+  `4N - 1` integers strictly between `-2N` and `2N` (`exists_valid_iff`,
+  `card_rings`).
+
+Not covered: the RING numbering scheme, the number of pixels on each ring,
+the equal spacing of pixel centres in longitude along a ring, and the
+algorithms (`ang2pix`, `pix2ang`) beyond the definitions here. The poles,
+a set of area zero, belong to no pixel.
+
 ### Projection.TransverseMercator
 
 Turning the sphere so that a chosen meridian plays the role of the equator
@@ -883,6 +938,9 @@ other file refers to the labels.
 | `LeanGeodesy/Spherical/Tammes18BV8.lean` | Certified rational degree-8 + `P₁..P₁₆` SDP proof of `A(3, 317/500) ≤ 17`, `T(18) < arccos(317/500) < 50.655°`, and `robinson18_strict_improvement` (strictly improves R. M. Robinson 1961's `50.68095°`) |
 | `LeanGeodesy/Spherical/GramCode.lean` | Spherical codes in every real inner product space (`IsCodeIn`): Gram matrix facts (unit diagonal, entry sum `‖Σ xᵢ‖²`, distances, isometry invariance, `rank ≤ dim`), realization of every PSD matrix as a Gram matrix in `ℝᴺ` (`exists_gram_eq`) and of rank `≤ d` in `ℝᵈ` (`exists_gram_eq_of_rank_le`), so codes in dimension `d` are exactly PSD matrices with unit diagonal and rank `≤ d` (`exists_code_iff_gram_rank`); simplex bound in every dimension and its tight case (regular simplex, `N ≤ d + 1`); positive definite kernels closed under sums, nonnegative multiples and products (Schur), polynomials with nonnegative coefficients, the degree-2 Gegenbauer polynomial in dimension `d` |
 | `LeanGeodesy/Spherical/Certificate.lean` | Common certificate layer: rational `LDLᵀ` PSD certificates (`posSemidef_of_ldlOK`), Gram-matrix SOS (`sos_nonneg`, `sos_nonneg_of_ldlOK`), LP weak duality and Farkas infeasibility with a rational checker (`lpDualOK_sound`), SDP weak duality via `tr(SX) ≥ 0`; the Delsarte LP bound for every positive kernel in every dimension (`delsarte_general`), specializing to the simplex bound, Rankin's `2d` bound for `s = 0`, and the degree-4 Legendre bound of `Delsarte.lean` (`delsarte_bound_of_general`) |
+| `LeanGeodesy/HEALPix/Basic.lean` | The HEALPix projection (equatorial Lambert, polar Collignon) on the cylinder `|z| < 1`, its seam, its inverse, its image (the twelve-square staircase), periodicity and hemisphere symmetry |
+| `LeanGeodesy/HEALPix/EqualArea.lean` | Archimedes' hat-box theorem in `(λ, z)`; the HEALPix Jacobian is `3π/8` everywhere, so the projection multiplies the area of every measurable set by `3π/8` (`volume_image_proj`) |
+| `LeanGeodesy/HEALPix/Pixel.lean` | Cells and pixels: every pixel has area `4π/(12N²)` (`volume_pixel`, `volume_spix`); the `12N²` pixels partition the sphere without its poles; the hierarchy and the NESTED index through Morton codes; pixel centres on `4N - 1` rings of latitude |
 | `LeanGeodesy/Spherical/Covering.lean` | Covering by caps as inner products (`mem_closedCap_iff`), as the support function of the convex hull (`isCovering_iff_inner_support`), as containment of the ball of radius `cos r` in the hull (`isCovering_iff_closedBall_subset_hullOf`), supporting-plane lower bound (`cos_le_of_supportPlane`), spherical Voronoi cells as half-space intersections, repeated and degenerate configurations; see `docs/COVERING.md` |
 | `LeanGeodesy/Spherical/CoveringCert.lean` | Exact rational covering-radius checkers: `CoverTree` subdivisions of the six cube faces, box test `checkCover` and vertex (convex cone) test `checkCoverV` that rejects zero directions, `ratConfig`, soundness theorems; no hull or facet list needed |
 | `LeanGeodesy/Spherical/CoveringBenchmarks.lean` | Octahedron (`coveringRadius_octahedron6`) and tetrahedron (`coveringRadius_tetrahedron4`, through the octahedron scaled into its edge midpoints) exact covering radii, hole lower bounds, `*_rejects_above`, vertex-test and zero-vector tests |
