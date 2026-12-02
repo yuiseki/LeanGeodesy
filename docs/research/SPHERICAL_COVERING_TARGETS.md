@@ -17,7 +17,7 @@ The live feed has 19 open spherical-covering IDs: 9, 11, 13, and 15–30. The ot
 | 6 | ≈54.735610 | literature: Fejes Tóth 1943 | 54.73561034 | no | Existing exact configuration radius; no new proof |
 | 7 | ≈51.026552 | literature: Schütte 1955 | 51.02655269 | no | No new proof |
 | 8 | ≈48.139529 | literature: Wimmer 2017 | 48.13952912 | no | No new proof |
-| 9 | ≈43.6164083650 | literature: Fejes Tóth 1943 | 45.87888785 | yes | Existing exact radius within Jucovič symmetric family only |
+| 9 | ≈43.6164083650 | literature: Fejes Tóth 1943 | 45.87888785 | yes | **Unconditional Lean 4 lower bound `43.9°` proved (`leaps_sphericalCovering_lower_nine_43_9`)** |
 | 10 | ≈42.307826 | literature: Fejes Tóth 1969 | 42.30782664 | no | No new proof |
 | 11 | ≈39.1481618138 | literature: Fejes Tóth 1943 | 41.42719598 | yes | No new proof |
 | 12 | ≈37.377368 | literature: Fejes Tóth 1943 | 37.37736816 | no | No new proof |
@@ -255,3 +255,55 @@ Baseline: `a73ae859790c9a6568bdc87068c9edc46173647e`.
   a `SphericalInscribedTriangulation` from an arbitrary `Covers b x`
   configuration (3D convex hull facet structure and Euler count `F = 2N - 4`)
   remains open, as tracked in `COVERING_GLOBAL_PLAN.md`.
+
+## Increment: unconditional `r(9) ≥ 43.9°` proof for `spherical-covering-9` (2026-12-02)
+
+Baseline: `7fa0a8760f033d102f88ad1239bad75699469fee` (branch `agy`).
+
+All remaining geometric bridges (P1–P7) were formalized and closed with zero
+`sorry`, zero `admit`, zero custom `axiom`, and zero `native_decide`:
+
+- **P1 (`LeanGeodesy/Spherical/IntegerDegreeBound.lean`)**: Proved
+  `isoscelesAreaFunction_sum_eq_girard`, `face_count_eq_two_mul_sub_four`, and
+  `SphericalInscribedTriangulation.mkOfAreaAndAngleSum`, deriving `F = 2N - 4`
+  purely algebraically from the `4π` area sum and `2π` vertex angle sums
+  without a general Euler characteristic library.
+- **P2 (`LeanGeodesy/Spherical/InscribedTriangleGeometry.lean`)**: Proved
+  `cos_sin_signedBaseAngle`, `sphericalInteriorAngle_on_circle`,
+  `exists_inscribed_central_angles`, and `geometric_triangle_two_tangent_bounds`,
+  connecting `signedBaseAngle` and `isoscelesAreaFunction` to geometric interior
+  angles (`vertexInteriorAngleA/B/C`) and actual `surfaceAreaMeasure` uniformly
+  across circumcenter-inside, on-edge, and outside cases.
+- **P3 (`LeanGeodesy/Spherical/GeneralPositionReduction.lean`)**: Proved
+  `exists_generalPosition_perturb`, `closedBall_subset_convexHull_of_acute_covering`,
+  and `exists_generalPosition_covering_nine_lt_arccos`, perturbing any 9-cap
+  covering of radius `≤ 43.9°` into a general-position covering of radius
+  `< arccos(67 / 93)` with `0 ∈ interior (convexHull ℝ (range q))`.
+- **P4–P6.1 (`LeanGeodesy/Spherical/ConvexHullTriangulation.lean`)**: Proved
+  `facet_support_and_height` (`cos r ≤ h < 1`), `facet_unique_of_common_open_point`,
+  `exists_facet_mem_openVertexSphericalTriangle` (a.e. covering of `S²` outside
+  the null set `edgeGreatCircles q`), and
+  `sum_surfaceAreaMeasure_facets_eq_four_pi` (total actual spherical measure
+  equals `4π`).
+- **P6.2–P7 (`LeanGeodesy/Spherical/VertexAngleSum.lean`, `LeanGeodesy/Spherical/LeapsInBounds.lean`)**:
+  Proved `sum_vertexInteriorAngle_eq_two_pi` via 1D Lebesgue measure of
+  disjoint tangent-circle sectors, assembled `SphericalInscribedTriangulation 9 (13 / 80)`,
+  and deduced `covering_nine_lower_43_9` and the unfolded Mathlib-only external
+  theorem `leaps_sphericalCovering_lower_nine_43_9`:
+  `∀ b : ℝ, ∀ x : Fin 9 → EuclideanSpace ℝ (Fin 3), ((∀ i, ‖x i‖ = 1) ∧ ∀ y, ‖y‖ = 1 → ∃ i, angle (x i) y ≤ b * π / 180) → (439 / 10 : ℝ) ≤ b`.
+- **P8 (`docs/research/SPHERICAL_COVERING_9_LOWER_43P9_DRAFT.md`)**: Recorded
+  the novelty/literature audit, English mathematical proof summary, and draft
+  external certificate YAML (held for human review prior to any external
+  submission or Lean `v4.36.0` port).
+
+### Verification record
+
+- `lake build` in `LeanGeodesy.agy`: exit 0, 3917 jobs, 0 errors, 0 warnings.
+- `LeanGeodesy/Axioms.lean`: all new public theorems (including
+  `leaps_sphericalCovering_lower_nine_43_9`) guarded by `#guard_msgs` and
+  depend only on `[propext, Classical.choice, Quot.sound]`.
+- 4-repository `scripts/joint_check.sh` against local `LeanGeodesy.agy`,
+  `LeanGeospatial`, `LeanComputationalGeometry`, and `LeanSpatialStatistics`
+  (workdir `/home/yuiseki/Workspaces/tmp/spherical-covering-9-lower-43p9/joint-check`,
+  under `MemoryMax=8G`, `MemorySwapMax=0`, `CPUQuota=400%`): exit 0, 9377 jobs,
+  `Joint` and `JointWorld` built cleanly.
