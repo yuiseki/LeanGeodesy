@@ -94,3 +94,4 @@ import LeanGeodesy.Spherical.LeapsInBounds
 import LeanGeodesy.Spherical.IsoscelesArea
 import LeanGeodesy.Spherical.IsoscelesGeometry
 import LeanGeodesy.Spherical.IntegerDegreeBound
+import LeanGeodesy.Spherical.InscribedTriangleGeometry

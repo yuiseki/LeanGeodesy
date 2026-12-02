@@ -3742,3 +3742,11 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.face_count_eq_two_mul_sub_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.face_count_eq_two_mul_sub_four
+
+/-- info: 'Geodesy.Spherical.exists_inscribed_central_angles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_inscribed_central_angles
+
+/-- info: 'Geodesy.Spherical.geometric_triangle_two_tangent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.geometric_triangle_two_tangent_bounds
