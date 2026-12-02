@@ -30,11 +30,26 @@ configurations are pointwise within geodesic distance `δ`, their covering
 radii differ by at most `δ`. Repeated points are permitted.
 
 `Spherical/LeapsInBounds.lean` unfolds the external Leaps in Bounds degree-based
-statements and proves the exact 90° lower and upper bounds for `n = 2, 3`, plus
-the exact degree-valued lower bound `(180 / π) * arccos (1 / 3)` for `n = 4`.
-These are formalizations of known results, not external Leaps certificates;
-the `n = 4` theorem does not yet prove the site's rounded decimal value. See
-`docs/research/SPHERICAL_COVERING_TARGETS.md` for the dated target snapshot.
+statements and proves the exact 90° lower and upper bounds for `n = 2, 3`, the
+exact degree-valued lower bound `(180 / π) * arccos (1 / 3)` for `n = 4`, and
+unconditional `LowerBound` and `RadicalLowerBound` lower bounds for `n = 9` at
+both `43.9°` (`leaps_sphericalCovering_lower_nine_43_9`,
+`leaps_sphericalCovering_radicalLower_nine_43_9`) and `43.909°`
+(`leaps_sphericalCovering_lower_nine_43_909`,
+`leaps_sphericalCovering_radicalLower_nine_43_909`).
+
+In addition, the generic triangulation bridge and classical lower-bound pipeline
+(`Spherical/CoveringTriangulationBridge.lean`, `Spherical/IntegerDegreeGeneral.lean`,
+`Spherical/FejesTothBound.lean`) prove:
+- `covering_lower_of_no_triangulation` and `covering_lower_arccos_of_no_triangulation`:
+  transfer any `SphericalInscribedTriangulation N qMax → False` to an unconditional
+  covering radius lower bound for arbitrary `N`.
+- `fejesToth_covering_lower_bound`: L. Fejes Tóth's (1943) classical lower bound
+  for all `N > 2`.
+- `covering_6_optimal`: global optimality of the regular octahedron (`arccos (1 / √3)`)
+  for `N = 6`.
+See `docs/research/SPHERICAL_COVERING_TARGETS.md` and
+`docs/research/INTEGER_DEGREE_COVERING_BOUND.md` for details.
 
 All six Lean files belong to the routine target `LeanGeodesy`, not to
 `LeanGeodesyResearch` (ADR-001): the first two are foundations and a reusable

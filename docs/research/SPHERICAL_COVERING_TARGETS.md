@@ -14,10 +14,10 @@ The live feed has 19 open spherical-covering IDs: 9, 11, 13, and 15–30. The ot
 | 3 | 90 | literature: trivial | 90 | no | Existing global optimality; new external statement bridge |
 | 4 | ≈70.5287793655 | literature: Fejes Tóth 1943 | 70.52877937 | no | Existing exact global optimality; new exact degree bridge |
 | 5 | ≈63.4349488229 | literature: Schütte 1955 | 63.43494885 | no | No new proof |
-| 6 | ≈54.735610 | literature: Fejes Tóth 1943 | 54.73561034 | no | Existing exact configuration radius; no new proof |
-| 7 | ≈51.026552 | literature: Schütte 1955 | 51.02655269 | no | No new proof |
-| 8 | ≈48.139529 | literature: Wimmer 2017 | 48.13952912 | no | No new proof |
-| 9 | ≈43.6164083650 | literature: Fejes Tóth 1943 | 45.87888785 | yes | **Unconditional Lean 4 lower bound `43.9°` proved (`leaps_sphericalCovering_lower_nine_43_9`)** |
+| 6 | ≈54.735610 | literature: Fejes Tóth 1943 | 54.73561034 | no | **Global optimality proved (`covering_6_optimal` via `fejesToth_covering_lower_bound`)** |
+| 7 | ≈51.026552 | literature: Schütte 1955 | 51.02655269 | no | Classical Fejes Tóth lower bound proved (`fejesToth_covering_lower_bound`) |
+| 8 | ≈48.139529 | literature: Wimmer 2017 | 48.13952912 | no | Classical Fejes Tóth lower bound proved (`fejesToth_covering_lower_bound`) |
+| 9 | ≈43.6164083650 | literature: Fejes Tóth 1943 | 45.87888785 | yes | **Unconditional Lean 4 lower bounds proved: `arccos(67/93) ≈ 43.9100°`, `43.909°`, `43.9°`** |
 | 10 | ≈42.307826 | literature: Fejes Tóth 1969 | 42.30782664 | no | No new proof |
 | 11 | ≈39.1481618138 | literature: Fejes Tóth 1943 | 41.42719598 | yes | No new proof |
 | 12 | ≈37.377368 | literature: Fejes Tóth 1943 | 37.37736816 | no | No new proof |
@@ -307,3 +307,23 @@ All remaining geometric bridges (P1–P7) were formalized and closed with zero
   (workdir `/home/yuiseki/Workspaces/tmp/spherical-covering-9-lower-43p9/joint-check`,
   under `MemoryMax=8G`, `MemorySwapMax=0`, `CPUQuota=400%`): exit 0, 9377 jobs,
   `Joint` and `JointWorld` built cleanly.
+
+## Increment: P0 submission package, P1 generic bridge, P2.1 `43.909°`, P3 general framework, and P4 Fejes Tóth bound (2026-12-02)
+
+Baseline: `a121f77361939cc5451ca0bbc969cdd41ef52c5a` (branch `agy`).
+
+- **P0 (Verification & External Submission Package)**:
+  - Added `leaps_sphericalCovering_radicalLower_nine_43_9` (commit `e118f47`) matching `LeapsInBounds.SphericalCovering.RadicalLowerBound 9 [(439, 1)] 10` by `Iff.rfl`.
+  - Ran clean-room clone + build (`2930` jobs) + `Iff.rfl` spec check + Lean kernel replay (`1582` declarations on top of `4540` base modules) + negative tests (false statement and custom axiom `bogusAxiom` rejected).
+  - Finalized `docs/research/SPHERICAL_COVERING_9_LOWER_43P9_DRAFT.md` with formal Leaps YAML schema, audited English proof summary, quantitative comparison against both Fejes Tóth (1943) (`≈ 43.6164°`) and the Voronoi integer-$k$-gon bound (`≈ 43.8003°`), and draft PR text (held for human review / third-party attestation).
+- **P1 (Generic Bridge for Arbitrary `N`)**:
+  - Added `LeanGeodesy/Spherical/CoveringTriangulationBridge.lean` (`exists_generalPosition_covering_lt`, `triangulation_of_generalPosition_covering`, `covering_lower_of_no_triangulation`, `covering_lower_arccos_of_no_triangulation`, plus regression `covering_nine_lower_43_9_via_bridge`).
+- **P2.1 (Sharper `N = 9` Bound from Existing Threshold)**:
+  - Proved `covering_nine_lower_arccos_67_93` (`arccos (67 / 93) ≤ r`, zero margin loss), `leaps_sphericalCovering_lower_nine_43_909`, and `leaps_sphericalCovering_radicalLower_nine_43_909` (`43.909°`).
+- **P3 (General Integer-Degree Framework)**:
+  - Added `LeanGeodesy/Spherical/IntegerDegreeGeneral.lean` (`integer_degree_secant_le`, `no_triangulation_of_two_affine_bounds`, `covering_lower_arccos_of_two_affine_bounds`) for arbitrary `N ≥ 2` and `k : ℕ`, plus numerical exploration table in `docs/research/INTEGER_DEGREE_COVERING_BOUND.md` (clearly distinguishing unproved numerical ceilings from proved Lean theorems).
+- **P4 (Classical L. Fejes Tóth Bound & `N = 6` Optimality)**:
+  - Added `LeanGeodesy/Spherical/FejesTothBound.lean` proving `isoscelesAreaFunction_sum_le_equilateral` (all circumcenter locations), `fejesToth_covering_lower_bound` for all `N > 2`, and `covering_6_optimal` (global optimality of the regular octahedron for `N = 6`).
+- **Verification**:
+  - Full `lake build`: exit 0, `3920` jobs, 0 errors, 0 warnings; all new public theorems guarded in `LeanGeodesy/Axioms.lean` with `[propext, Classical.choice, Quot.sound]` only.
+  - 4-repository `scripts/joint_check.sh` on the final codebase: exit 0, `9380` jobs, `Joint` and `JointWorld` built cleanly.

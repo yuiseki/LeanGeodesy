@@ -4,6 +4,27 @@ Written 2026-11-28. "Proved" below means proved in this repository and checked
 by Lean (`docs/COVERING.md`); literature claims carry the labels of the surveys
 in this folder (`COVERING_LITERATURE.md`, `COVERING_N9_WIMMER_NACO.md`).
 
+### Generic Bridge, Classical Fejes Tóth Bound, and `N = 6` / `N = 9` Update (2026-12-02)
+
+Steps 1–6 in Section 2 are now **completely proved** in Lean 4 with standard axioms
+`[propext, Classical.choice, Quot.sound]` only:
+
+- **Generic bridge for arbitrary `N`** (`CoveringTriangulationBridge.lean`):
+  `exists_generalPosition_covering_lt`, `triangulation_of_generalPosition_covering`,
+  `covering_lower_of_no_triangulation`, `covering_lower_arccos_of_no_triangulation`.
+- **Classical L. Fejes Tóth (1943) general lower bound for all `N > 2`**
+  (`FejesTothBound.lean`): `isoscelesAreaFunction_sum_le_equilateral` (handling
+  circumcenter inside, on-edge, and outside), `fejesToth_covering_lower_bound`,
+  and global optimality of the regular octahedron for `N = 6` (`covering_6_optimal`).
+- **Unconditional `N = 9` lower bounds beyond Fejes Tóth (1943)**
+  (`IntegerDegreeBound.lean`, `VertexAngleSum.lean`, `LeapsInBounds.lean`):
+  `covering_nine_lower_arccos_67_93` (`arccos (67 / 93) ≈ 43.9100°`),
+  `leaps_sphericalCovering_radicalLower_nine_43_9` (`43.9°`), and
+  `leaps_sphericalCovering_radicalLower_nine_43_909` (`43.909°`).
+- **General integer-degree secant contradiction** (`IntegerDegreeGeneral.lean`):
+  `no_triangulation_of_two_affine_bounds` and `covering_lower_arccos_of_two_affine_bounds`
+  for arbitrary `N ≥ 2` and `k : ℕ`.
+
 ### Spherical triangle area update (2026-12-02)
 
 The prior “missing” item in step 4 is now proved in
