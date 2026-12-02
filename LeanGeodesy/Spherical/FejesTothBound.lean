@@ -309,4 +309,290 @@ theorem covering_6_optimal (r : ℝ) :
       rw [coveringRadius_octahedron6]; exact hr
     exact (coveringRadius_le_iff (by norm_num : 1 ≤ 6) octahedron6 r).mp hrad
 
+/-! ## Section 4: Global Optimality of the Regular Icosahedron for `N = 12` (P6) -/
+
+/-- Exact trigonometric identity for the Fejes Tóth `N = 12` threshold:
+`cos (π / 5) / (√3 * sin (π / 5)) = √((5 + 2 √5) / 15)`. -/
+private theorem cos_pi_div_five_div_sqrt3_sin :
+    Real.cos (Real.pi / 5) / (Real.sqrt 3 * Real.sin (Real.pi / 5)) =
+      Real.sqrt ((5 + 2 * Real.sqrt 5) / 15) := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hcos : Real.cos (Real.pi / 5) = (1 + Real.sqrt 5) / 4 := Real.cos_pi_div_five
+  have hsin_pos : 0 < Real.sin (Real.pi / 5) :=
+    Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
+  have hcos_pos : 0 < Real.cos (Real.pi / 5) := by rw [hcos]; positivity
+  have hsin_sq : Real.sin (Real.pi / 5) ^ 2 = (10 - 2 * Real.sqrt 5) / 16 := by
+    have h1 := Real.sin_sq_add_cos_sq (Real.pi / 5)
+    rw [hcos] at h1
+    nlinarith [h5]
+  have hden_pos : 0 < 10 - 2 * Real.sqrt 5 := by nlinarith [h5, Real.sqrt_nonneg 5]
+  have hsq : (Real.cos (Real.pi / 5) / (Real.sqrt 3 * Real.sin (Real.pi / 5))) ^ 2 =
+      (5 + 2 * Real.sqrt 5) / 15 := by
+    rw [div_pow, mul_pow, h3, hsin_sq, hcos, div_eq_div_iff (by positivity) (by norm_num)]
+    linear_combination (27 / 16 : ℝ) * h5
+  have hlhs_nn : 0 ≤ Real.cos (Real.pi / 5) / (Real.sqrt 3 * Real.sin (Real.pi / 5)) := by positivity
+  rw [← Real.sqrt_sq hlhs_nn, hsq]
+
+/-- Free-variable version of `ico_max_cyclic_ge` so `linear_combination` never unfolds `φ, M`. -/
+private theorem ico_max_cyclic_aux {φ M a b c : ℝ}
+    (hφ_pos : 0 < φ) (hφ_sq : φ ^ 2 = φ + 1) (hM_sq : 3 * M ^ 2 = 3 * φ + 2)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hnorm : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+    M ≤ b + φ * c ∨ M ≤ c + φ * a ∨ M ≤ a + φ * b := by
+  have hφne : φ ≠ 0 := hφ_pos.ne'
+  have hinv1 : 1 / φ = φ - 1 := by field_simp [hφne]; linarith [hφ_sq]
+  have hquad_id : ∀ x : ℝ,
+      1 - (x ^ 2 + ((M - x) / φ) ^ 2 + (M - φ * x) ^ 2) =
+        4 * (x - M * (2 - φ)) * (M * (φ - 1) - x) := by
+    intro x
+    have hdiv : (M - x) / φ = (M - x) * (φ - 1) := by rw [div_eq_mul_one_div, hinv1]
+    rw [hdiv]
+    linear_combination (-2 * x ^ 2 + 2 * M * x + 9 - 5 * M ^ 2) * hφ_sq + (3 * φ - 5) * hM_sq
+  have h3x2 : 3 * (M * (2 - φ)) ^ 2 = 1 := by
+    linear_combination (5 - 3 * φ) * hM_sq + (3 * M ^ 2 - 9) * hφ_sq
+  have hcyc : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z → y ≤ x → z ≤ x →
+      x ^ 2 + y ^ 2 + z ^ 2 = 1 →
+      M ≤ y + φ * z ∨ M ≤ z + φ * x ∨ M ≤ x + φ * y := by
+    intro x y z hx hy hz hyx hzx hxyz
+    by_contra hlt
+    push Not at hlt
+    rcases hlt with ⟨h1, h2, h3'⟩
+    have hM1_eq : M / φ = M * (φ - 1) := by rw [div_eq_mul_one_div, hinv1]
+    by_cases hx_lo : x ≤ M * (2 - φ)
+    · have hy2 : y ^ 2 ≤ x ^ 2 := by nlinarith
+      have hz2 : z ^ 2 ≤ x ^ 2 := by nlinarith
+      have hstrict : x ^ 2 + y ^ 2 + z ^ 2 < 1 := by
+        by_cases hxeq : x = M * (2 - φ)
+        · have hz_lt : z < M * (2 - φ) := by
+            have hsub : M - φ * (M * (2 - φ)) = M * (2 - φ) := by linear_combination M * hφ_sq
+            rw [hxeq] at h2
+            linarith
+          have hz2_lt : z ^ 2 < (M * (2 - φ)) ^ 2 := by nlinarith
+          have hx2_eq : x ^ 2 = (M * (2 - φ)) ^ 2 := by rw [hxeq]
+          nlinarith
+        · have hx_lt : x < M * (2 - φ) := lt_of_le_of_ne hx_lo hxeq
+          have hx2_lt : x ^ 2 < (M * (2 - φ)) ^ 2 := by nlinarith
+          nlinarith
+      linarith
+    · push Not at hx_lo
+      have hx_hi : x < M * (φ - 1) := by
+        rw [← hM1_eq, lt_div_iff₀ hφ_pos]; linarith
+      have h1' : 0 < x - M * (2 - φ) := by linarith
+      have h2' : 0 < M * (φ - 1) - x := by linarith
+      have hquad : x ^ 2 + ((M - x) / φ) ^ 2 + (M - φ * x) ^ 2 < 1 := by
+        have hpos : 0 < 4 * (x - M * (2 - φ)) * (M * (φ - 1) - x) := by positivity
+        linarith [hquad_id x]
+      by_cases hyz : z ≤ y
+      · have hz_lt : z < M - φ * x := by linarith
+        have hy_lt : y < (M - x) / φ := by rw [lt_div_iff₀ hφ_pos]; linarith
+        have hz2 : z ^ 2 < (M - φ * x) ^ 2 := by
+          have : 0 < M - φ * x := by linarith
+          exact pow_lt_pow_left₀ hz_lt hz (by decide)
+        have hy2 : y ^ 2 < ((M - x) / φ) ^ 2 := pow_lt_pow_left₀ hy_lt hy (by decide)
+        linarith
+      · push Not at hyz
+        have hz_lt : z < M - φ * x := by linarith
+        have hy_lt : y < M - φ * x := lt_trans hyz hz_lt
+        have hz2 : z ^ 2 < (M - φ * x) ^ 2 := pow_lt_pow_left₀ hz_lt hz (by decide)
+        have hy2 : y ^ 2 < (M - φ * x) ^ 2 := pow_lt_pow_left₀ hy_lt hy (by decide)
+        have hcmp : M - φ * x ≤ (M - x) / φ := by
+          rw [div_eq_mul_one_div, hinv1]
+          have hdiff : (M - x) * (φ - 1) - (M - φ * x) = x - M * (2 - φ) := by ring
+          linarith
+        have h0 : 0 ≤ M - φ * x := by linarith
+        have hsq_cmp : (M - φ * x) ^ 2 ≤ ((M - x) / φ) ^ 2 := pow_le_pow_left₀ h0 hcmp 2
+        linarith
+  by_cases hab : b ≤ a
+  · by_cases hac : c ≤ a
+    · exact hcyc a b c ha hb hc hab hac hnorm
+    · push Not at hac
+      rcases hcyc c a b hc ha hb hac.le (le_trans hab hac.le) (by linarith) with h | h | h
+      · exact Or.inr (Or.inr h)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+  · push Not at hab
+    by_cases hbc : c ≤ b
+    · rcases hcyc b c a hb hc ha hbc hab.le (by linarith) with h | h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+      · exact Or.inl h
+    · push Not at hbc
+      rcases hcyc c a b hc ha hb (le_trans hab.le hbc.le) hbc.le (by linarith) with h | h | h
+      · exact Or.inr (Or.inr h)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+
+/-- Core convex-quadratic inequality for the regular icosahedron covering upper bound:
+for any `a, b, c ≥ 0` with `a² + b² + c² = 1`, at least one of
+`b + φ c`, `c + φ a`, `a + φ b` is `≥ φ² / √3`, where `φ = (1 + √5) / 2`. -/
+private theorem ico_max_cyclic_ge {a b c : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hnorm : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+    let φ := (1 + Real.sqrt 5) / 2
+    let M := φ ^ 2 / Real.sqrt 3
+    M ≤ b + φ * c ∨ M ≤ c + φ * a ∨ M ≤ a + φ * b := by
+  intro φ M
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hφ_pos : 0 < φ := by dsimp [φ]; positivity
+  have hφ_sq : φ ^ 2 = φ + 1 := by dsimp [φ]; linear_combination (1 / 4 : ℝ) * h5
+  have hM_sq : 3 * M ^ 2 = 3 * φ + 2 := by
+    dsimp [M]; rw [div_pow, h3]
+    have h4 : φ ^ 4 = 3 * φ + 2 := by linear_combination (φ ^ 2 + φ + 2) * hφ_sq
+    linarith [show 3 * ((φ ^ 2) ^ 2 / 3) = φ ^ 4 by ring]
+  exact ico_max_cyclic_aux hφ_pos hφ_sq hM_sq ha hb hc hnorm
+
+private noncomputable def icoPhi : ℝ := (1 + Real.sqrt 5) / 2
+private noncomputable def icoRad : ℝ := Real.sqrt (1 + icoPhi ^ 2)
+
+private lemma icoUnit {x y z : ℝ} (h : x ^ 2 + y ^ 2 + z ^ 2 = 1 + icoPhi ^ 2) :
+    ‖vec3 (x / icoRad) (y / icoRad) (z / icoRad)‖ = 1 := by
+  have hr_pos : 0 < icoRad := Real.sqrt_pos.mpr (by positivity)
+  have hr_sq : icoRad ^ 2 = 1 + icoPhi ^ 2 := Real.sq_sqrt (by positivity)
+  have hsq : ‖vec3 (x / icoRad) (y / icoRad) (z / icoRad)‖ ^ 2 = 1 := by
+    rw [norm_vec3_sq]
+    have h1 : (x / icoRad) ^ 2 + (y / icoRad) ^ 2 + (z / icoRad) ^ 2 =
+        (x ^ 2 + y ^ 2 + z ^ 2) / icoRad ^ 2 := by ring
+    rw [h1, h, ← hr_sq, div_self (pow_ne_zero 2 hr_pos.ne')]
+  nlinarith [norm_nonneg (vec3 (x / icoRad) (y / icoRad) (z / icoRad))]
+
+/-- Regular icosahedron vertices on `S²`: cyclic permutations of `(0, ±1, ±φ) / √(1 + φ²)`. -/
+noncomputable def icosahedron12Covering : Fin 12 → UnitSphere
+  | ⟨0, _⟩  => ⟨vec3 (0 / icoRad) (1 / icoRad) (icoPhi / icoRad),        icoUnit (by ring)⟩
+  | ⟨1, _⟩  => ⟨vec3 (0 / icoRad) (1 / icoRad) ((-icoPhi) / icoRad),     icoUnit (by ring)⟩
+  | ⟨2, _⟩  => ⟨vec3 (0 / icoRad) ((-1) / icoRad) (icoPhi / icoRad),     icoUnit (by ring)⟩
+  | ⟨3, _⟩  => ⟨vec3 (0 / icoRad) ((-1) / icoRad) ((-icoPhi) / icoRad),  icoUnit (by ring)⟩
+  | ⟨4, _⟩  => ⟨vec3 (1 / icoRad) (icoPhi / icoRad) (0 / icoRad),        icoUnit (by ring)⟩
+  | ⟨5, _⟩  => ⟨vec3 (1 / icoRad) ((-icoPhi) / icoRad) (0 / icoRad),     icoUnit (by ring)⟩
+  | ⟨6, _⟩  => ⟨vec3 ((-1) / icoRad) (icoPhi / icoRad) (0 / icoRad),     icoUnit (by ring)⟩
+  | ⟨7, _⟩  => ⟨vec3 ((-1) / icoRad) ((-icoPhi) / icoRad) (0 / icoRad),  icoUnit (by ring)⟩
+  | ⟨8, _⟩  => ⟨vec3 (icoPhi / icoRad) (0 / icoRad) (1 / icoRad),        icoUnit (by ring)⟩
+  | ⟨9, _⟩  => ⟨vec3 ((-icoPhi) / icoRad) (0 / icoRad) (1 / icoRad),     icoUnit (by ring)⟩
+  | ⟨10, _⟩ => ⟨vec3 (icoPhi / icoRad) (0 / icoRad) ((-1) / icoRad),     icoUnit (by ring)⟩
+  | ⟨11, _⟩ => ⟨vec3 ((-icoPhi) / icoRad) (0 / icoRad) ((-1) / icoRad),  icoUnit (by ring)⟩
+
+/-- P6: The 12 vertices of the regular icosahedron cover `S²`
+with exact radius `arccos (√((5 + 2 √5) / 15))` (`≈ 37.3774°`). -/
+theorem isCovering_icosahedron12 :
+    IsCovering icosahedron12Covering (Real.arccos (Real.sqrt ((5 + 2 * Real.sqrt 5) / 15))) := by
+  intro y
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hφ_pos : 0 < icoPhi := by unfold icoPhi; positivity
+  have hφ_sq : icoPhi ^ 2 = icoPhi + 1 := by unfold icoPhi; linear_combination (1 / 4 : ℝ) * h5
+  have hr_pos : 0 < icoRad := Real.sqrt_pos.mpr (by positivity)
+  have hr_sq : icoRad ^ 2 = 1 + icoPhi ^ 2 := Real.sq_sqrt (by positivity)
+  have hy_norm : (y.1 0) ^ 2 + (y.1 1) ^ 2 + (y.1 2) ^ 2 = 1 := by
+    have h := y.2
+    have hsq : ‖y.1‖ ^ 2 = 1 := by rw [h]; norm_num
+    rw [EuclideanSpace.norm_sq_eq] at hsq
+    simpa [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs] using hsq
+  have habs_norm : |y.1 0| ^ 2 + |y.1 1| ^ 2 + |y.1 2| ^ 2 = 1 := by
+    simpa [sq_abs] using hy_norm
+  have htarget_eq : (icoPhi ^ 2 / Real.sqrt 3) / icoRad =
+      Real.sqrt ((5 + 2 * Real.sqrt 5) / 15) := by
+    have hlhs_nn : 0 ≤ (icoPhi ^ 2 / Real.sqrt 3) / icoRad := by positivity
+    rw [← Real.sqrt_sq hlhs_nn]
+    congr 1
+    rw [div_pow, div_pow, h3, hr_sq, hφ_sq]
+    have hden : 1 + (icoPhi + 1) ≠ 0 := by positivity
+    field_simp [hden]
+    unfold icoPhi
+    ring_nf
+    rw [h5]
+    ring
+  have hstep : ∀ i : Fin 12,
+      (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ inner ℝ (icosahedron12Covering i).1 y.1 →
+      geoDist (icosahedron12Covering i) y ≤ Real.arccos (Real.sqrt ((5 + 2 * Real.sqrt 5) / 15)) := by
+    intro i hi
+    rw [geoDist_eq_arccos_inner, ← htarget_eq]
+    exact Real.arccos_le_arccos hi
+  have hinner_eq : ∀ u : UnitSphere,
+      inner ℝ u.1 y.1 = u.1 0 * y.1 0 + u.1 1 * y.1 1 + u.1 2 * y.1 2 := by
+    intro u
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp [dotProduct, Fin.sum_univ_three, mul_comm]
+  rcases ico_max_cyclic_ge (abs_nonneg (y.1 0)) (abs_nonneg (y.1 1)) (abs_nonneg (y.1 2)) habs_norm with
+    h0 | h1 | h2
+  · by_cases hy1 : 0 ≤ y.1 1 <;> by_cases hy2 : 0 ≤ y.1 2
+    · refine ⟨⟨0, by decide⟩, hstep ⟨0, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 1 + icoPhi * y.1 2) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy1, abs_of_nonneg hy2] using h0) hr_pos.le
+      linarith [show (0 / icoRad) * y.1 0 + (1 / icoRad) * y.1 1 + (icoPhi / icoRad) * y.1 2 = (y.1 1 + icoPhi * y.1 2) / icoRad by ring]
+    · refine ⟨⟨1, by decide⟩, hstep ⟨1, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 1 + icoPhi * (-y.1 2)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy1, abs_of_neg (lt_of_not_ge hy2)] using h0) hr_pos.le
+      linarith [show (0 / icoRad) * y.1 0 + (1 / icoRad) * y.1 1 + ((-icoPhi) / icoRad) * y.1 2 = (y.1 1 + icoPhi * (-y.1 2)) / icoRad by ring]
+    · refine ⟨⟨2, by decide⟩, hstep ⟨2, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 1 + icoPhi * y.1 2) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy1), abs_of_nonneg hy2] using h0) hr_pos.le
+      linarith [show (0 / icoRad) * y.1 0 + ((-1) / icoRad) * y.1 1 + (icoPhi / icoRad) * y.1 2 = (-y.1 1 + icoPhi * y.1 2) / icoRad by ring]
+    · refine ⟨⟨3, by decide⟩, hstep ⟨3, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 1 + icoPhi * (-y.1 2)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy1), abs_of_neg (lt_of_not_ge hy2)] using h0) hr_pos.le
+      linarith [show (0 / icoRad) * y.1 0 + ((-1) / icoRad) * y.1 1 + ((-icoPhi) / icoRad) * y.1 2 = (-y.1 1 + icoPhi * (-y.1 2)) / icoRad by ring]
+  · by_cases hy0 : 0 ≤ y.1 0 <;> by_cases hy2 : 0 ≤ y.1 2
+    · refine ⟨⟨8, by decide⟩, hstep ⟨8, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 2 + icoPhi * y.1 0) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy0, abs_of_nonneg hy2] using h1) hr_pos.le
+      linarith [show (icoPhi / icoRad) * y.1 0 + (0 / icoRad) * y.1 1 + (1 / icoRad) * y.1 2 = (y.1 2 + icoPhi * y.1 0) / icoRad by ring]
+    · refine ⟨⟨10, by decide⟩, hstep ⟨10, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 2 + icoPhi * y.1 0) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy0, abs_of_neg (lt_of_not_ge hy2)] using h1) hr_pos.le
+      linarith [show (icoPhi / icoRad) * y.1 0 + (0 / icoRad) * y.1 1 + ((-1) / icoRad) * y.1 2 = (-y.1 2 + icoPhi * y.1 0) / icoRad by ring]
+    · refine ⟨⟨9, by decide⟩, hstep ⟨9, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 2 + icoPhi * (-y.1 0)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy0), abs_of_nonneg hy2] using h1) hr_pos.le
+      linarith [show ((-icoPhi) / icoRad) * y.1 0 + (0 / icoRad) * y.1 1 + (1 / icoRad) * y.1 2 = (y.1 2 + icoPhi * (-y.1 0)) / icoRad by ring]
+    · refine ⟨⟨11, by decide⟩, hstep ⟨11, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 2 + icoPhi * (-y.1 0)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy0), abs_of_neg (lt_of_not_ge hy2)] using h1) hr_pos.le
+      linarith [show ((-icoPhi) / icoRad) * y.1 0 + (0 / icoRad) * y.1 1 + ((-1) / icoRad) * y.1 2 = (-y.1 2 + icoPhi * (-y.1 0)) / icoRad by ring]
+  · by_cases hy0 : 0 ≤ y.1 0 <;> by_cases hy1 : 0 ≤ y.1 1
+    · refine ⟨⟨4, by decide⟩, hstep ⟨4, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 0 + icoPhi * y.1 1) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy0, abs_of_nonneg hy1] using h2) hr_pos.le
+      linarith [show (1 / icoRad) * y.1 0 + (icoPhi / icoRad) * y.1 1 + (0 / icoRad) * y.1 2 = (y.1 0 + icoPhi * y.1 1) / icoRad by ring]
+    · refine ⟨⟨5, by decide⟩, hstep ⟨5, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (y.1 0 + icoPhi * (-y.1 1)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_nonneg hy0, abs_of_neg (lt_of_not_ge hy1)] using h2) hr_pos.le
+      linarith [show (1 / icoRad) * y.1 0 + ((-icoPhi) / icoRad) * y.1 1 + (0 / icoRad) * y.1 2 = (y.1 0 + icoPhi * (-y.1 1)) / icoRad by ring]
+    · refine ⟨⟨6, by decide⟩, hstep ⟨6, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 0 + icoPhi * y.1 1) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy0), abs_of_nonneg hy1] using h2) hr_pos.le
+      linarith [show ((-1) / icoRad) * y.1 0 + (icoPhi / icoRad) * y.1 1 + (0 / icoRad) * y.1 2 = (-y.1 0 + icoPhi * y.1 1) / icoRad by ring]
+    · refine ⟨⟨7, by decide⟩, hstep ⟨7, by decide⟩ ?_⟩
+      rw [hinner_eq]; simp only [icosahedron12Covering, vec3_0, vec3_1, vec3_2]
+      have hdiv : (icoPhi ^ 2 / Real.sqrt 3) / icoRad ≤ (-y.1 0 + icoPhi * (-y.1 1)) / icoRad :=
+        div_le_div_of_nonneg_right (by simpa [icoPhi, abs_of_neg (lt_of_not_ge hy0), abs_of_neg (lt_of_not_ge hy1)] using h2) hr_pos.le
+      linarith [show ((-1) / icoRad) * y.1 0 + ((-icoPhi) / icoRad) * y.1 1 + (0 / icoRad) * y.1 2 = (-y.1 0 + icoPhi * (-y.1 1)) / icoRad by ring]
+
+/-- P6: Global optimality of the regular icosahedron for `N = 12` equal spherical caps:
+12 closed caps of radius `r` cover `S²` if and only if
+`arccos (√((5 + 2 √5) / 15)) ≤ r` (`≈ 37.3774°`). -/
+theorem covering_12_optimal (r : ℝ) :
+    (∃ p : Fin 12 → UnitSphere, IsCovering p r) ↔
+      Real.arccos (Real.sqrt ((5 + 2 * Real.sqrt 5) / 15)) ≤ r := by
+  constructor
+  · rintro ⟨p, hcov⟩
+    have h := fejesToth_covering_lower_bound (N := 12) (by omega) hcov
+    have harg : ((12 : ℕ) : ℝ) * Real.pi / (6 * (((12 : ℕ) : ℝ) - 2)) = Real.pi / 5 := by
+      norm_num; ring
+    rw [harg, cos_pi_div_five_div_sqrt3_sin] at h
+    exact h
+  · intro hr
+    refine ⟨icosahedron12Covering, fun y => ?_⟩
+    obtain ⟨i, hi⟩ := isCovering_icosahedron12 y
+    exact ⟨i, le_trans hi hr⟩
+
 end Geodesy.Spherical

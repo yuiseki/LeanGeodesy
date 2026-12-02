@@ -3830,3 +3830,63 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.covering_6_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.covering_6_optimal
+
+/-- info: 'Geodesy.Spherical.covering_12_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_12_optimal
+
+/-- info: 'Geodesy.Spherical.EnvelopeCert.checkEnvelope_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.EnvelopeCert.checkEnvelope_sound
+
+/-- info: 'Geodesy.Spherical.EnvelopeCert.inscribedTriangle_affine_bound_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.EnvelopeCert.inscribedTriangle_affine_bound_of_cert
+
+/-- info: 'Geodesy.Spherical.covering_nine_lower_arccos_67_93_via_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_nine_lower_arccos_67_93_via_cert
+
+/-- info: 'Geodesy.Spherical.covering_nine_lower_arccos_837_1163' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_nine_lower_arccos_837_1163
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_97' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_97
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_97' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_97
+
+/-- info: 'Geodesy.Spherical.covering_eleven_lower_arccos_17457_22543' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_eleven_lower_arccos_17457_22543
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_eleven_39_25' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_eleven_39_25
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_eleven_39_25' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_eleven_39_25
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_thirteen_35_86' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_thirteen_35_86
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_fifteen_33_31' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_fifteen_33_31
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_sixteen_32_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_sixteen_32_23
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_seventeen_31_24' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_seventeen_31_24
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_eighteen_30_33' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_eighteen_30_33
