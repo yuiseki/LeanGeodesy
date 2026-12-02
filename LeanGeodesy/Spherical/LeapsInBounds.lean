@@ -409,4 +409,86 @@ theorem leaps_sphericalCovering_radicalLower_nine_43_909 :
   have h := leaps_sphericalCovering_lower_nine_43_909 b x hc
   simpa [Real.sqrt_one] using h
 
+/-- Reusable 6th-order Taylor degree-conversion helper (P3.4):
+proves `deg < (180 / π) * arccos c` from a rational upper bound `θHi` on `deg * π / 180`
+such that `c < 1 - θHi^2 / 2 + θHi^4 / 24 - θHi^6 / 720`. -/
+theorem arccos_gt_deg_of_taylor {deg c θHi : ℝ}
+    (hdeg0 : 0 ≤ deg) (hdeg180 : deg ≤ 180)
+    (hc_ge : -1 ≤ c)
+    (hθ : deg * 3.14159265358979323847 / 180 ≤ θHi)
+    (hθ_le : θHi ≤ 2)
+    (hpoly : c < 1 - θHi ^ 2 / 2 + θHi ^ 4 / 24 - θHi ^ 6 / 720) :
+    deg < (180 / Real.pi) * Real.arccos c := by
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hpi_hi : Real.pi < (3.14159265358979323847 : ℝ) := Real.pi_lt_d20
+  set θ := deg * Real.pi / 180
+  have hθ_nonneg : 0 ≤ θ := by positivity
+  have hθ_le_pi : θ ≤ Real.pi := by
+    dsimp [θ]
+    nlinarith
+  have hθ_le_hi : θ ≤ θHi := by
+    have h1 : deg * Real.pi / 180 ≤ deg * 3.14159265358979323847 / 180 := by
+      have : deg * Real.pi ≤ deg * 3.14159265358979323847 :=
+        mul_le_mul_of_nonneg_left hpi_hi.le hdeg0
+      linarith
+    exact le_trans h1 hθ
+  have hcos_ge := one_sub_sq_add_pow4_sub_pow6_le_cos hθ_nonneg
+  have hθ2_le : θ ^ 2 ≤ θHi ^ 2 := by nlinarith
+  have hdec : 1 - θHi ^ 2 / 2 + θHi ^ 4 / 24 - θHi ^ 6 / 720 ≤
+      1 - θ ^ 2 / 2 + θ ^ 4 / 24 - θ ^ 6 / 720 := by
+    have hfact : (1 - θ ^ 2 / 2 + θ ^ 4 / 24 - θ ^ 6 / 720) -
+        (1 - θHi ^ 2 / 2 + θHi ^ 4 / 24 - θHi ^ 6 / 720) =
+        (θHi ^ 2 - θ ^ 2) *
+          (1 / 2 - (θHi ^ 2 + θ ^ 2) / 24 + (θHi ^ 4 + θHi ^ 2 * θ ^ 2 + θ ^ 4) / 720) := by
+      ring
+    rw [← sub_nonneg, hfact]
+    apply mul_nonneg (by linarith)
+    nlinarith [sq_nonneg (θ ^ 2), sq_nonneg (θHi ^ 2)]
+  have hcos_gt : c < Real.cos θ := by linarith
+  have hlt : θ < Real.arccos c := by
+    rw [← Real.arccos_cos hθ_nonneg hθ_le_pi]
+    exact Real.arccos_lt_arccos hc_ge hcos_gt (Real.cos_le_one θ)
+  have hmul : deg * Real.pi < 180 * Real.arccos c := by
+    dsimp [θ] at hlt; linarith
+  have hdiv : deg < (180 * Real.arccos c) / Real.pi := by
+    rw [lt_div_iff₀ hpi_pos]; exact hmul
+  simpa [div_mul_eq_mul_div] using hdiv
+
+/-- Generic Leaps in Bounds `LowerBound n deg` transfer from an unconditional `arccos` lower bound. -/
+theorem leaps_sphericalCovering_lower_of_arccos {n : ℕ} {c deg : ℝ}
+    (hcov_arccos : ∀ {p : Fin n → UnitSphere} {r : ℝ}, IsCovering p r → Real.arccos c ≤ r)
+    (hdeg : deg < (180 / Real.pi) * Real.arccos c) :
+    ∀ b : ℝ, ∀ x : Fin n → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      deg ≤ b := by
+  intro b x hc
+  have hcover := (externalCovers_iff_isCovering b x hc.1).mp hc
+  have harc := hcov_arccos hcover
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hmul1 : deg * Real.pi < 180 * Real.arccos c := by
+    have h1 : deg < (180 * Real.arccos c) / Real.pi := by
+      simpa [div_mul_eq_mul_div] using hdeg
+    rwa [lt_div_iff₀ hpi] at h1
+  have hmul2 : Real.pi * deg < Real.pi * b := by linarith
+  exact ((mul_lt_mul_iff_right₀ hpi).mp hmul2).le
+
+/-- Generic Leaps in Bounds `RadicalLowerBound n [(num, 1)] den` transfer. -/
+theorem leaps_sphericalCovering_radicalLower_of_arccos {n : ℕ} {c : ℝ} {num : ℤ} {den : ℕ}
+    (hcov_arccos : ∀ {p : Fin n → UnitSphere} {r : ℝ}, IsCovering p r → Real.arccos c ≤ r)
+    (hdeg : ((num : ℝ) / (den : ℕ)) < (180 / Real.pi) * Real.arccos c) :
+    ∀ b : ℝ, ∀ x : Fin n → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      ((([(num, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (den : ℕ)) ≤ b := by
+  intro b x hc
+  have h := leaps_sphericalCovering_lower_of_arccos hcov_arccos hdeg b x hc
+  simpa [Real.sqrt_one] using h
+
 end Geodesy.Spherical

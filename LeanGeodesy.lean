@@ -101,3 +101,5 @@ import LeanGeodesy.Spherical.VertexAngleSum
 import LeanGeodesy.Spherical.CoveringTriangulationBridge
 import LeanGeodesy.Spherical.IntegerDegreeGeneral
 import LeanGeodesy.Spherical.FejesTothBound
+import LeanGeodesy.Spherical.EnvelopeCertificate
+import LeanGeodesy.Spherical.EnvelopeCertificateSound
