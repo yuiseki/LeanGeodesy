@@ -3782,3 +3782,7 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_9
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_9

@@ -224,4 +224,20 @@ theorem leaps_sphericalCovering_lower_nine_43_9 :
   have hmul : Real.pi * (439 / 10 : ℝ) < Real.pi * b := by linarith
   exact ((mul_lt_mul_iff_right₀ hpi).mp hmul).le
 
+/-- Unconditional Leaps in Bounds `RadicalLowerBound 9 [(439, 1)] 10` for `spherical-covering-9`,
+with `Covers`, `LowerBound`, and `LeapsInBounds.radical` fully unfolded into Mathlib definitions
+so that it matches `LeapsInBounds.SphericalCovering.RadicalLowerBound 9 [(439, 1)] 10` by
+`Iff.rfl`. -/
+theorem leaps_sphericalCovering_radicalLower_nine_43_9 :
+    ∀ b : ℝ, ∀ x : Fin 9 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      ((([(439, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (10 : ℕ)) ≤ b := by
+  intro b x hc
+  have h := leaps_sphericalCovering_lower_nine_43_9 b x hc
+  simpa [Real.sqrt_one] using h
+
 end Geodesy.Spherical
