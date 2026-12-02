@@ -104,3 +104,4 @@ import LeanGeodesy.Spherical.FejesTothBound
 import LeanGeodesy.Spherical.EnvelopeCertificate
 import LeanGeodesy.Spherical.EnvelopeCertificateSound
 import LeanGeodesy.Spherical.CoveringCert9Repro
+import LeanGeodesy.Spherical.CoveringCert9Sharp
