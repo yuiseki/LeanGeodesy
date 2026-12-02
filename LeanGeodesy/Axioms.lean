@@ -3710,3 +3710,31 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_pair_jensen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_pair_jensen
+
+/-- info: 'Geodesy.Spherical.envelopeG_L1_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.envelopeG_L1_le
+
+/-- info: 'Geodesy.Spherical.envelopeG_L2_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.envelopeG_L2_le
+
+/-- info: 'Geodesy.Spherical.inscribedTriangle_L1_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.inscribedTriangle_L1_bound
+
+/-- info: 'Geodesy.Spherical.inscribedTriangle_L2_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.inscribedTriangle_L2_bound
+
+/-- info: 'Geodesy.Spherical.no_triangulation_nine_of_q_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.no_triangulation_nine_of_q_le
+
+/-- info: 'Geodesy.Spherical.arccos_67_div_93_gt_43_9_deg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.arccos_67_div_93_gt_43_9_deg

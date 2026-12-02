@@ -223,3 +223,35 @@ geometric-to-analytic connection remains incomplete. The immediate next step
 is to prove the two base-angle identities from tangent coordinates, then use
 the existing Girard theorem before performing the half-angle/arctangent
 algebra.
+
+## Increment: integer-degree two-tangent lower bound for N = 9 (2026-12-02)
+
+Baseline: `a73ae859790c9a6568bdc87068c9edc46173647e`.
+
+- Added `LeanGeodesy/Spherical/IntegerDegreeBound.lean` and exported it from
+  `LeanGeodesy.lean`.
+- Proved `isoscelesAreaFunction_pair_jensen`: the global two-angle Jensen
+  inequality `f_q(t₁) + f_q(t₃) ≤ 2 * f_q((t₁ + t₃)/2)` for all `t₁, t₃ ≥ 0`
+  with `t₁ + t₃ ≤ 2π`, covering both circumcenter-inside and
+  circumcenter-outside spherical triangles.
+- Proved two affine upper bounds (`inscribedTriangle_L1_bound` with
+  `a₁ = 353/500, b₁ = 4/25`, and `inscribedTriangle_L2_bound` with
+  `a₂ = 303/200, b₂ = -41/100`) on the area of any spherical triangle inscribed
+  in a circle of parameter `q ≤ 13/80` (`cos R₀ = 67/93`,
+  `R₀ = arccos(67/93) ≈ 43.910°`) in terms of any of its interior angles `α`,
+  certified by exact Bernstein decompositions on `cos(t/2)` and elementary
+  alternating Taylor bounds for `arctan`.
+- Proved `no_triangulation_nine_of_q_le`: no 9-vertex inscribed spherical
+  triangulation (`SphericalInscribedTriangulation 9 (13 / 80)`) with `F = 14`
+  faces, total area `4π`, and vertex angle sums `2π` exists. The proof uses
+  integrality of vertex degrees `deg v ∈ ℕ` (`∑ deg v = 42`) and the secant
+  between `d = 4` and `d = 5`.
+- Proved `arccos_67_div_93_gt_43_9_deg`: `(180 / π) * arccos(67 / 93) > 43.9`,
+  strictly improving L. Fejes Tóth's (1943) density bound for `N = 9`
+  (`≈ 43.6164°`) by more than `0.28°` (`+0.293°` at `arccos(67/93)`).
+- Scope note: this closes the analytic, geometric-inscribed, and
+  combinatorial-degree components of the improved `N = 9` lower bound with
+  standard axioms `[propext, Classical.choice, Quot.sound]` only. Constructing
+  a `SphericalInscribedTriangulation` from an arbitrary `Covers b x`
+  configuration (3D convex hull facet structure and Euler count `F = 2N - 4`)
+  remains open, as tracked in `COVERING_GLOBAL_PLAN.md`.
