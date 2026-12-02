@@ -1078,6 +1078,114 @@ structure SphericalInscribedTriangulation (N : ℕ) (qMax : ℝ) where
         signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩)
       else 0) = 2 * Real.pi
 
+/-- Algebraic Girard identity for the analytic area function: when `t₁ + t₂ + t₃ = 2π`,
+the analytic area equals the sum of the three corner angles minus `π`. -/
+theorem isoscelesAreaFunction_sum_eq_girard (q t₁ t₂ t₃ : ℝ)
+    (hsum : t₁ + t₂ + t₃ = 2 * Real.pi) :
+    isoscelesAreaFunction q t₁ + isoscelesAreaFunction q t₂ + isoscelesAreaFunction q t₃ =
+      (signedBaseAngle q t₁ + signedBaseAngle q t₃) +
+      (signedBaseAngle q t₁ + signedBaseAngle q t₂) +
+      (signedBaseAngle q t₂ + signedBaseAngle q t₃) - Real.pi := by
+  unfold signedBaseAngle
+  linarith
+
+/-- Purely algebraic derivation of the face count `F = 2 * N - 4` from the total area `4π`
+and vertex angle sums `2π`, using Girard's identity on each face. This avoids needing a
+general Euler characteristic library. -/
+theorem face_count_eq_two_mul_sub_four {N F : ℕ}
+    (verts : Fin F → Fin 3 → Fin N)
+    (qFace : Fin F → ℝ)
+    (tFace : Fin F → Fin 3 → ℝ)
+    (ht_sum : ∀ f, tFace f 0 + tFace f 1 + tFace f 2 = 2 * Real.pi)
+    (harea_sum :
+      ∑ f : Fin F, (isoscelesAreaFunction (qFace f) (tFace f 0) +
+        isoscelesAreaFunction (qFace f) (tFace f 1) +
+        isoscelesAreaFunction (qFace f) (tFace f 2)) = 4 * Real.pi)
+    (hangle_sum : ∀ v : Fin N,
+      ∑ f : Fin F, ∑ k : Fin 3,
+        (if verts f k = v then
+          signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩) +
+          signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩)
+        else 0) = 2 * Real.pi) :
+    F = 2 * N - 4 := by
+  let cornerAngle : Fin F → Fin 3 → ℝ := fun f k =>
+    signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩) +
+    signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩)
+  have hface : ∀ f : Fin F,
+      isoscelesAreaFunction (qFace f) (tFace f 0) +
+      isoscelesAreaFunction (qFace f) (tFace f 1) +
+      isoscelesAreaFunction (qFace f) (tFace f 2) =
+      (∑ k : Fin 3, cornerAngle f k) - Real.pi := by
+    intro f
+    have hg := isoscelesAreaFunction_sum_eq_girard (qFace f) (tFace f 0) (tFace f 1) (tFace f 2)
+      (ht_sum f)
+    have hsum3 : (∑ k : Fin 3, cornerAngle f k) =
+        (signedBaseAngle (qFace f) (tFace f 1) + signedBaseAngle (qFace f) (tFace f 2)) +
+        (signedBaseAngle (qFace f) (tFace f 2) + signedBaseAngle (qFace f) (tFace f 0)) +
+        (signedBaseAngle (qFace f) (tFace f 0) + signedBaseAngle (qFace f) (tFace f 1)) := by
+      simp [Fin.sum_univ_three, cornerAngle]
+    rw [hsum3]
+    linarith
+  have hsum_angles : (∑ f : Fin F, ∑ k : Fin 3, cornerAngle f k) = (N : ℝ) * (2 * Real.pi) := by
+    have hswap : (∑ v : Fin N, ∑ f : Fin F, ∑ k : Fin 3,
+        if verts f k = v then cornerAngle f k else 0) =
+        ∑ f : Fin F, ∑ k : Fin 3, cornerAngle f k := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro f _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro k _
+      simp
+    rw [← hswap]
+    have hv : ∀ v : Fin N, (∑ f : Fin F, ∑ k : Fin 3,
+        if verts f k = v then cornerAngle f k else 0) = 2 * Real.pi := hangle_sum
+    simp_rw [hv]
+    simp [Finset.sum_const, Finset.card_univ]
+  have harea_eq : (4 : ℝ) * Real.pi = (N : ℝ) * (2 * Real.pi) - (F : ℝ) * Real.pi := by
+    rw [← harea_sum]
+    simp_rw [hface]
+    rw [Finset.sum_sub_distrib, hsum_angles]
+    simp [Finset.sum_const, Finset.card_univ]
+  have hF_real : (F : ℝ) + 4 = 2 * (N : ℝ) := by
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    have hmul : ((F : ℝ) + 4) * Real.pi = (2 * (N : ℝ)) * Real.pi := by linarith
+    exact mul_right_cancel₀ hpi hmul
+  have hF_nat : F + 4 = 2 * N := by exact_mod_cast hF_real
+  omega
+
+/-- Construct a `SphericalInscribedTriangulation` without supplying `hF`: the face count
+`F = 2 * N - 4` is derived automatically from `harea_sum` and `hangle_sum`. -/
+def SphericalInscribedTriangulation.mkOfAreaAndAngleSum {N : ℕ} {qMax : ℝ}
+    (F : ℕ)
+    (verts : Fin F → Fin 3 → Fin N)
+    (qFace : Fin F → ℝ)
+    (tFace : Fin F → Fin 3 → ℝ)
+    (hq_pos : ∀ f, 0 < qFace f)
+    (hq_le : ∀ f, qFace f ≤ qMax)
+    (ht_nonneg : ∀ f k, 0 ≤ tFace f k)
+    (ht_sum : ∀ f, tFace f 0 + tFace f 1 + tFace f 2 = 2 * Real.pi)
+    (harea_sum :
+      ∑ f : Fin F, (isoscelesAreaFunction (qFace f) (tFace f 0) +
+        isoscelesAreaFunction (qFace f) (tFace f 1) +
+        isoscelesAreaFunction (qFace f) (tFace f 2)) = 4 * Real.pi)
+    (hangle_sum : ∀ v : Fin N,
+      ∑ f : Fin F, ∑ k : Fin 3,
+        (if verts f k = v then
+          signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩) +
+          signedBaseAngle (qFace f) (tFace f ⟨(k.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩)
+        else 0) = 2 * Real.pi) :
+    SphericalInscribedTriangulation N qMax where
+  F := F
+  verts := verts
+  qFace := qFace
+  tFace := tFace
+  hF := face_count_eq_two_mul_sub_four verts qFace tFace ht_sum harea_sum hangle_sum
+  hq_pos := hq_pos
+  hq_le := hq_le
+  ht_nonneg := ht_nonneg
+  ht_sum := ht_sum
+  harea_sum := harea_sum
+  hangle_sum := hangle_sum
+
 /-- Main theorem (N = 9): No 9-vertex inscribed spherical triangulation exists with
 all circumradii having parameter `q ≤ 13 / 80` (i.e., `r ≤ arccos (67 / 93) ≈ 43.910°`).
 This strictly improves L. Fejes Tóth's (1943) bound (`≈ 43.616°`) by more than `0.29°`. -/
