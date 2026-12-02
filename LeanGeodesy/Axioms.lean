@@ -3786,3 +3786,19 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_9
+
+/-- info: 'Geodesy.Spherical.exists_generalPosition_covering_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_generalPosition_covering_lt
+
+/-- info: 'Geodesy.Spherical.covering_lower_of_no_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_lower_of_no_triangulation
+
+/-- info: 'Geodesy.Spherical.covering_lower_arccos_of_no_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_lower_arccos_of_no_triangulation
+
+/-- info: 'Geodesy.Spherical.covering_nine_lower_arccos_67_93' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_nine_lower_arccos_67_93

@@ -98,3 +98,4 @@ import LeanGeodesy.Spherical.InscribedTriangleGeometry
 import LeanGeodesy.Spherical.GeneralPositionReduction
 import LeanGeodesy.Spherical.ConvexHullTriangulation
 import LeanGeodesy.Spherical.VertexAngleSum
+import LeanGeodesy.Spherical.CoveringTriangulationBridge
