@@ -96,3 +96,4 @@ import LeanGeodesy.Spherical.IsoscelesGeometry
 import LeanGeodesy.Spherical.IntegerDegreeBound
 import LeanGeodesy.Spherical.InscribedTriangleGeometry
 import LeanGeodesy.Spherical.GeneralPositionReduction
+import LeanGeodesy.Spherical.ConvexHullTriangulation

@@ -3758,3 +3758,15 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.exists_generalPosition_covering_nine_lt_arccos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.exists_generalPosition_covering_nine_lt_arccos
+
+/-- info: 'Geodesy.Spherical.facet_support_and_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.facet_support_and_height
+
+/-- info: 'Geodesy.Spherical.exists_facet_mem_openVertexSphericalTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_facet_mem_openVertexSphericalTriangle
+
+/-- info: 'Geodesy.Spherical.sum_surfaceAreaMeasure_facets_eq_four_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sum_surfaceAreaMeasure_facets_eq_four_pi
