@@ -99,3 +99,5 @@ import LeanGeodesy.Spherical.GeneralPositionReduction
 import LeanGeodesy.Spherical.ConvexHullTriangulation
 import LeanGeodesy.Spherical.VertexAngleSum
 import LeanGeodesy.Spherical.CoveringTriangulationBridge
+import LeanGeodesy.Spherical.IntegerDegreeGeneral
+import LeanGeodesy.Spherical.FejesTothBound

@@ -3810,3 +3810,23 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_909' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.leaps_sphericalCovering_radicalLower_nine_43_909
+
+/-- info: 'Geodesy.Spherical.no_triangulation_of_two_affine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.no_triangulation_of_two_affine_bounds
+
+/-- info: 'Geodesy.Spherical.covering_lower_arccos_of_two_affine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_lower_arccos_of_two_affine_bounds
+
+/-- info: 'Geodesy.Spherical.isoscelesAreaFunction_sum_le_equilateral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isoscelesAreaFunction_sum_le_equilateral
+
+/-- info: 'Geodesy.Spherical.fejesToth_covering_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.fejesToth_covering_lower_bound
+
+/-- info: 'Geodesy.Spherical.covering_6_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_6_optimal
