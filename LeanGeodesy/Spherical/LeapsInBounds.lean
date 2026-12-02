@@ -1,5 +1,6 @@
 import LeanGeodesy.Spherical.CoveringLowerBound
 import LeanGeodesy.Spherical.VertexAngleSum
+import LeanGeodesy.Spherical.CoveringTriangulationBridge
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -238,6 +239,174 @@ theorem leaps_sphericalCovering_radicalLower_nine_43_9 :
       ((([(439, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (10 : ℕ)) ≤ b := by
   intro b x hc
   have h := leaps_sphericalCovering_lower_nine_43_9 b x hc
+  simpa [Real.sqrt_one] using h
+
+/-- Elementary 6th-order Taylor lower bound `1 - u²/2 + u⁴/24 - u⁶/720 ≤ cos u` for `u ≥ 0`. -/
+theorem one_sub_sq_add_pow4_sub_pow6_le_cos {u : ℝ} (hu : 0 ≤ u) :
+    1 - u ^ 2 / 2 + u ^ 4 / 24 - u ^ 6 / 720 ≤ Real.cos u := by
+  have hs3 : ∀ v : ℝ, 0 ≤ v → v - v ^ 3 / 6 ≤ Real.sin v := by
+    intro v hv
+    let g : ℝ → ℝ := fun t => Real.sin t - (t - t ^ 3 / 6)
+    have hg : MonotoneOn g (Set.Ici 0) := by
+      apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+      · intro t _
+        exact ((Real.hasDerivAt_sin t).sub
+          ((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6))).continuousAt.continuousWithinAt
+      · intro t _
+        exact ((Real.hasDerivAt_sin t).sub
+          ((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6))).differentiableAt.differentiableWithinAt
+      · intro t _
+        have hd : HasDerivAt g (Real.cos t - (1 - t ^ 2 / 2)) t := by
+          convert (Real.hasDerivAt_sin t).sub
+            ((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6)) using 1
+          · funext w; rfl
+          · norm_num; ring
+        rw [hd.deriv]
+        linarith [Real.one_sub_sq_div_two_le_cos (x := t)]
+    have hle := hg (Set.mem_Ici.mpr le_rfl) hv hv
+    simp only [g, Real.sin_zero] at hle
+    linarith
+  have hc4 : ∀ v : ℝ, 0 ≤ v → Real.cos v ≤ 1 - v ^ 2 / 2 + v ^ 4 / 24 := by
+    intro v hv
+    let g : ℝ → ℝ := fun t => (1 - t ^ 2 / 2 + t ^ 4 / 24) - Real.cos t
+    have hg : MonotoneOn g (Set.Ici 0) := by
+      apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+      · intro t _
+        exact (((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+          ((hasDerivAt_pow 4 t).div_const 24)).sub (Real.hasDerivAt_cos t)).continuousAt).continuousWithinAt
+      · intro t _
+        exact (((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+          ((hasDerivAt_pow 4 t).div_const 24)).sub (Real.hasDerivAt_cos t)).differentiableAt).differentiableWithinAt
+      · intro t ht
+        have ht0 : 0 ≤ t := interior_subset ht
+        have hd : HasDerivAt g (Real.sin t - (t - t ^ 3 / 6)) t := by
+          convert (((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+            ((hasDerivAt_pow 4 t).div_const 24)).sub (Real.hasDerivAt_cos t) using 1
+          norm_num; ring
+        rw [hd.deriv]
+        linarith [hs3 t ht0]
+    have hle := hg (Set.mem_Ici.mpr le_rfl) hv hv
+    simp only [g, Real.cos_zero] at hle
+    linarith
+  have hs5 : ∀ v : ℝ, 0 ≤ v → Real.sin v ≤ v - v ^ 3 / 6 + v ^ 5 / 120 := by
+    intro v hv
+    let g : ℝ → ℝ := fun t => (t - t ^ 3 / 6 + t ^ 5 / 120) - Real.sin t
+    have hg : MonotoneOn g (Set.Ici 0) := by
+      apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+      · intro t _
+        exact (((((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6)).add
+          ((hasDerivAt_pow 5 t).div_const 120)).sub (Real.hasDerivAt_sin t)).continuousAt).continuousWithinAt
+      · intro t _
+        exact (((((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6)).add
+          ((hasDerivAt_pow 5 t).div_const 120)).sub (Real.hasDerivAt_sin t)).differentiableAt).differentiableWithinAt
+      · intro t ht
+        have ht0 : 0 ≤ t := interior_subset ht
+        have hd : HasDerivAt g ((1 - t ^ 2 / 2 + t ^ 4 / 24) - Real.cos t) t := by
+          convert (((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const 6)).add
+            ((hasDerivAt_pow 5 t).div_const 120)).sub (Real.hasDerivAt_sin t) using 1
+          · funext w; rfl
+          · norm_num; ring
+        rw [hd.deriv]
+        linarith [hc4 t ht0]
+    have hle := hg (Set.mem_Ici.mpr le_rfl) hv hv
+    simp only [g, Real.sin_zero] at hle
+    linarith
+  let g : ℝ → ℝ := fun t => Real.cos t - (1 - t ^ 2 / 2 + t ^ 4 / 24 - t ^ 6 / 720)
+  have hg : MonotoneOn g (Set.Ici 0) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+    · intro t _
+      exact ((Real.hasDerivAt_cos t).sub
+        ((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+          ((hasDerivAt_pow 4 t).div_const 24)).sub ((hasDerivAt_pow 6 t).div_const 720))).continuousAt.continuousWithinAt
+    · intro t _
+      exact ((Real.hasDerivAt_cos t).sub
+        ((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+          ((hasDerivAt_pow 4 t).div_const 24)).sub ((hasDerivAt_pow 6 t).div_const 720))).differentiableAt.differentiableWithinAt
+    · intro t ht
+      have ht0 : 0 ≤ t := interior_subset ht
+      have hd : HasDerivAt g ((t - t ^ 3 / 6 + t ^ 5 / 120) - Real.sin t) t := by
+        convert (Real.hasDerivAt_cos t).sub
+          ((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).div_const 2)).add
+            ((hasDerivAt_pow 4 t).div_const 24)).sub ((hasDerivAt_pow 6 t).div_const 720)) using 1
+        norm_num; ring
+      rw [hd.deriv]
+      linarith [hs5 t ht0]
+  have hle := hg (Set.mem_Ici.mpr le_rfl) hu hu
+  simp only [g, Real.cos_zero] at hle
+  linarith
+
+/-- P2.1: Sharper rational degree lower bound `43.909° < (180 / π) * arccos (67 / 93)`
+extracted directly from the existing `q₀ = 13 / 80` threshold (`≈ 43.909998°`). -/
+theorem arccos_67_div_93_gt_43_909_deg :
+    (43909 / 1000 : ℝ) < (180 / Real.pi) * Real.arccos (67 / 93) := by
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hpi_hi : Real.pi < (3.141593 : ℝ) := Real.pi_lt_d6
+  set θ := (43909 / 1000 : ℝ) * Real.pi / 180
+  have hθ_nonneg : 0 ≤ θ := by positivity
+  have hθ_le_pi : θ ≤ Real.pi := by dsimp [θ]; linarith
+  have hθ_lt : θ < 766357 / 1000000 := by dsimp [θ]; linarith
+  have hcos_ge := one_sub_sq_add_pow4_sub_pow6_le_cos hθ_nonneg
+  have hθ2_le : θ ^ 2 ≤ (766357 / 1000000 : ℝ) ^ 2 := by nlinarith
+  have hcos_gt : (67 / 93 : ℝ) < Real.cos θ := by
+    have hu0 : 0 ≤ (766357 / 1000000 : ℝ) ^ 2 - θ ^ 2 := by linarith
+    have ht2_0 : 0 ≤ θ ^ 2 := sq_nonneg θ
+    have hdec : 1 - (766357 / 1000000 : ℝ) ^ 2 / 2 + (766357 / 1000000 : ℝ) ^ 4 / 24 -
+        (766357 / 1000000 : ℝ) ^ 6 / 720 ≤ 1 - θ ^ 2 / 2 + θ ^ 4 / 24 - θ ^ 6 / 720 := by
+      have hfact : (1 - θ ^ 2 / 2 + θ ^ 4 / 24 - θ ^ 6 / 720) -
+          (1 - (766357 / 1000000 : ℝ) ^ 2 / 2 + (766357 / 1000000 : ℝ) ^ 4 / 24 -
+            (766357 / 1000000 : ℝ) ^ 6 / 720) =
+          ((766357 / 1000000 : ℝ) ^ 2 - θ ^ 2) *
+            (1 / 2 - ((766357 / 1000000 : ℝ) ^ 2 + θ ^ 2) / 24 +
+              ((766357 / 1000000 : ℝ) ^ 4 + (766357 / 1000000 : ℝ) ^ 2 * θ ^ 2 + θ ^ 4) / 720) := by
+        ring
+      rw [← sub_nonneg, hfact]
+      apply mul_nonneg hu0
+      nlinarith [sq_nonneg (θ ^ 2)]
+    norm_num at hdec
+    linarith
+  have hlt : θ < Real.arccos (67 / 93) := by
+    rw [← Real.arccos_cos hθ_nonneg hθ_le_pi]
+    exact Real.arccos_lt_arccos (by norm_num) hcos_gt (Real.cos_le_one θ)
+  have hmul : (43909 / 1000 : ℝ) * Real.pi < 180 * Real.arccos (67 / 93) := by
+    dsimp [θ] at hlt; linarith
+  have hdiv : (43909 / 1000 : ℝ) < (180 * Real.arccos (67 / 93)) / Real.pi := by
+    rw [lt_div_iff₀ hpi_pos]; exact hmul
+  simpa [div_mul_eq_mul_div] using hdiv
+
+/-- P2.1: Unconditional Leaps in Bounds `LowerBound 9 (43909 / 1000)` (`43.909°`),
+derived from `covering_nine_lower_arccos_67_93` via the P1 generic bridge. -/
+theorem leaps_sphericalCovering_lower_nine_43_909 :
+    ∀ b : ℝ, ∀ x : Fin 9 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      (43909 / 1000 : ℝ) ≤ b := by
+  intro b x hc
+  have hcover := (externalCovers_iff_isCovering b x hc.1).mp hc
+  have harc := covering_nine_lower_arccos_67_93 hcover
+  have hdeg := arccos_67_div_93_gt_43_909_deg
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hmul1 : (43909 / 1000 : ℝ) * Real.pi < 180 * Real.arccos (67 / 93) := by
+    have h1 : (43909 / 1000 : ℝ) < (180 * Real.arccos (67 / 93)) / Real.pi := by
+      simpa [div_mul_eq_mul_div] using hdeg
+    rwa [lt_div_iff₀ hpi] at h1
+  have hmul2 : Real.pi * (43909 / 1000 : ℝ) < Real.pi * b := by linarith
+  exact ((mul_lt_mul_iff_right₀ hpi).mp hmul2).le
+
+/-- P2.1: Unconditional Leaps in Bounds `RadicalLowerBound 9 [(43909, 1)] 1000` (`43.909°`),
+matching `LeapsInBounds.SphericalCovering.RadicalLowerBound 9 [(43909, 1)] 1000` by `Iff.rfl`. -/
+theorem leaps_sphericalCovering_radicalLower_nine_43_909 :
+    ∀ b : ℝ, ∀ x : Fin 9 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      ((([(43909, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (1000 : ℕ)) ≤ b := by
+  intro b x hc
+  have h := leaps_sphericalCovering_lower_nine_43_909 b x hc
   simpa [Real.sqrt_one] using h
 
 end Geodesy.Spherical
