@@ -106,3 +106,4 @@ import LeanGeodesy.Spherical.EnvelopeCertificateSound
 import LeanGeodesy.Spherical.CoveringCert9Repro
 import LeanGeodesy.Spherical.CoveringCert9Sharp
 import LeanGeodesy.Spherical.CoveringCert11
+import LeanGeodesy.Spherical.CoveringCertBatch13to18
