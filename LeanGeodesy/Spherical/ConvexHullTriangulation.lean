@@ -259,7 +259,7 @@ theorem facet_support_and_height {n : ℕ} {q : Fin n → UnitSphere} (hgp : InG
 
 /-- Auxiliary: if `z ∈ conv(q)` lies on a facet's supporting plane `⟨u, z⟩ = h`, then
 any positive convex combination `z = ∑ w_i q_i` must be supported on `{f.1, f.2.1, f.2.2}`. -/
-private theorem facet_unique_of_common_open_point {n : ℕ} {q : Fin n → UnitSphere}
+theorem facet_unique_of_common_open_point {n : ℕ} {q : Fin n → UnitSphere}
     (hgp : InGeneralPosition q) {r : ℝ} (hr0 : 0 ≤ r) (hr : r < Real.pi / 2)
     (hcov : IsCovering q r)
     {f₁ f₂ : Fin n × Fin n × Fin n} (hf₁ : IsFacet q f₁) (hf₂ : IsFacet q f₂)

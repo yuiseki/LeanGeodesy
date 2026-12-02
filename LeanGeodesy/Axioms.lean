@@ -3770,3 +3770,15 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.sum_surfaceAreaMeasure_facets_eq_four_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.sum_surfaceAreaMeasure_facets_eq_four_pi
+
+/-- info: 'Geodesy.Spherical.sum_vertexInteriorAngle_eq_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sum_vertexInteriorAngle_eq_two_pi
+
+/-- info: 'Geodesy.Spherical.covering_nine_lower_43_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.covering_nine_lower_43_9
+
+/-- info: 'Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.leaps_sphericalCovering_lower_nine_43_9

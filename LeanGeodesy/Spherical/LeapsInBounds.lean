@@ -1,4 +1,5 @@
 import LeanGeodesy.Spherical.CoveringLowerBound
+import LeanGeodesy.Spherical.VertexAngleSum
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -203,5 +204,24 @@ theorem leaps_sphericalCovering_upper_three :
     exact hcover
   have hex := (externalCovers_iff_isCovering (90 : ℝ) x hx).mpr hcover'
   exact hex.2
+
+/-- Unconditional Leaps in Bounds `LowerBound 9 (439 / 10)` for `spherical-covering-9`,
+with `Covers` unfolded using only Mathlib's `EuclideanSpace ℝ (Fin 3)` and
+`InnerProductGeometry.angle`. Strictly improves L. Fejes Tóth's 1943 lower bound
+(`≈ 43.6164°`) with zero extra hypotheses. -/
+theorem leaps_sphericalCovering_lower_nine_43_9 :
+    ∀ b : ℝ, ∀ x : Fin 9 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      (439 / 10 : ℝ) ≤ b := by
+  intro b x hc
+  have hcover := (externalCovers_iff_isCovering b x hc.1).mp hc
+  have hlt := covering_nine_lower_43_9 hcover
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hmul : Real.pi * (439 / 10 : ℝ) < Real.pi * b := by linarith
+  exact ((mul_lt_mul_iff_right₀ hpi).mp hmul).le
 
 end Geodesy.Spherical
