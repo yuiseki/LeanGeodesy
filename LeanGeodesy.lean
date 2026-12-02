@@ -95,3 +95,4 @@ import LeanGeodesy.Spherical.IsoscelesArea
 import LeanGeodesy.Spherical.IsoscelesGeometry
 import LeanGeodesy.Spherical.IntegerDegreeBound
 import LeanGeodesy.Spherical.InscribedTriangleGeometry
+import LeanGeodesy.Spherical.GeneralPositionReduction

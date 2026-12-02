@@ -3750,3 +3750,11 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.geometric_triangle_two_tangent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.geometric_triangle_two_tangent_bounds
+
+/-- info: 'Geodesy.Spherical.exists_generalPosition_perturb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_generalPosition_perturb
+
+/-- info: 'Geodesy.Spherical.exists_generalPosition_covering_nine_lt_arccos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.exists_generalPosition_covering_nine_lt_arccos
