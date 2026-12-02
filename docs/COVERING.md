@@ -48,7 +48,20 @@ In addition, the generic triangulation bridge and classical lower-bound pipeline
   for all `N > 2`.
 - `covering_6_optimal`: global optimality of the regular octahedron (`arccos (1 / √3)`)
   for `N = 6`.
-See `docs/research/SPHERICAL_COVERING_TARGETS.md` and
+- `covering_12_optimal`: global optimality of the regular icosahedron
+  (`arccos (√((5 + 2 √5) / 15))`) for `N = 12`.
+
+The generic fixed-point (`S = 10^9`) envelope certificate checker
+(`Spherical/EnvelopeCertificate.lean`, `Spherical/EnvelopeCertificateSound.lean`,
+generator `scripts/research/gen_envelope_cert.py`) verifies two-affine envelope
+bounds purely via kernel `decide` (zero `native_decide`, standard 3 axioms only),
+yielding unconditional `LowerBound` and `RadicalLowerBound` theorems for:
+- `N = 9`: `43.909°` reproduced via the generic checker (`Spherical/CoveringCert9Repro.lean`, plus 7 negative tests) and improved to `43.97°` (`arccos (837 / 1163) ≈ 43.9711°`, `Spherical/CoveringCert9Sharp.lean`).
+- `N = 11`: `39.25°` (`arccos (17457 / 22543) ≈ 39.2505°`, `Spherical/CoveringCert11.lean`).
+- `N = 13, 15, 16, 17, 18`: `35.86°`, `33.31°`, `32.23°`, `31.24°`, `30.33°` (`Spherical/CoveringCertBatch13to18.lean`).
+
+See `docs/research/ENVELOPE_CERTIFICATE_CHECKER.md`,
+`docs/research/SPHERICAL_COVERING_TARGETS.md`, and
 `docs/research/INTEGER_DEGREE_COVERING_BOUND.md` for details.
 
 All six Lean files belong to the routine target `LeanGeodesy`, not to
