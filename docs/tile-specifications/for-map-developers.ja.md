@@ -84,7 +84,11 @@ EqualTiles は、HEALPix にならって地球を 12 の正方形の面に分け
 | 北極 | 3、7、11、15 |
 | 南極 | 32、36、40、44 |
 
-広く使われている HEALPix のライブラリ healpy 1.20.1 でも、両極で同じ 4 つずつのタイルになったと、査読者が報告しています。「HEALPix に従う」と書くだけでは、両極は決まりません。
+広く使われている HEALPix のライブラリ healpy 1.20.1 でも、経度を渡す `ang2pix` は、両極で同じ 4 つずつのタイルを返します。一方、方向を渡す `vec2pix` の答えは 1 つで、北極は 3、南極は 32 です。「HEALPix に従う」と書くだけでは、両極は決まりません。
+
+**実行。** 面の内側の辺でも、両者は食い違います。草案と参照実装では、タイルは `y` の下側の辺を含みます。healpy では上側の辺を含みます。次数 1、赤道上の経度 0、90、180、270 度で、EqualTiles は 19、23、27、31、`vec2pix` は 17、21、25、29 を返します。こうした辺の上以外では、違いは見つかりませんでした。無作為に選んだ 4,000 点と、面の境目の経線上の 8,000 点では、次数 0、1、8、16 のすべてで番号が一致しました。
+
+どちらも仕様で決めることを提案しました: [EqualTiles #29](https://github.com/kenjiyoshidahome2026-bit/equaltiles/issues/29)
 
 *対策:* 面がどの辺を含むかを書き、両極のタイルを 1 つずつ指定します。
 
@@ -113,7 +117,7 @@ EqualTiles は、HEALPix にならって地球を 12 の正方形の面に分け
 
 MVT のポリゴンは、外周の後に穴を並べたもので、両者は面積の符号で区別します。細い外周は、丸めによって面積をすべて失い、穴だけが面積を保つことがあります。
 
-**実行。** 次のポリゴンは妥当な図形です。mapbox-vector-tile 2.2.0（Python）で書き出して読み戻すと、穴だけが残ります。
+**実行。** 次のポリゴンは妥当な図形です。mapbox-vector-tile 2.3.0（Python）で書き出して読み戻すと、穴だけが残ります。
 
 ```python
 from shapely.geometry import Polygon
@@ -128,6 +132,19 @@ print(p.is_valid)  # True
 print(vt.decode(data, default_options=options)["x"]["features"][0]["geometry"])
 # {'type': 'Polygon', 'coordinates': [[[1, 3], [2, 2], [1, 2], [1, 3]]]}
 ```
+
+丸めで不正になった図形に対して、書き出し側は、既定では何もしません。処理方法は `on_invalid_geometry` で設定でき、3 つの選択肢が用意されています。
+
+| 設定 | このポリゴンの結果 |
+|---|---|
+| なし（既定） | 穴がポリゴンとして読まれる |
+| `on_invalid_geometry_raise` | エラーになる |
+| `on_invalid_geometry_ignore` | 図形ごと除かれる |
+| `on_invalid_geometry_make_valid` | やはり穴がポリゴンになる |
+
+最後の設定は、偶奇規則で図形を修復します。潰れた外周は何も囲まないため、穴の内側が塗りつぶされた部分とみなされます。
+
+丸めで図形が不正になること自体は、このプロジェクトでも知られています。[#45](https://github.com/tilezen/mapbox-vector-tile/issues/45) をきっかけに上の設定が加わり、未解決の [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100) では修復の限界が議論されています。[#87](https://github.com/tilezen/mapbox-vector-tile/issues/87)「Outer rings sometimes dropped」も未解決ですが、同じ原因かどうかはわかりません。穴がポリゴンとして残るという報告は、見つかりませんでした。
 
 vector-tile-js 3.0.0 の `classifyRings` も、丸めた後の輪を渡すと同じ結果になります。ただし、この時点で入力はすでに不正です。書き出された数値を調べた査読者によると、外周の点の数が、MVT 2.1 の求める数に足りていません。まず直すべきなのは、書き出し側です。
 

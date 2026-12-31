@@ -133,8 +133,20 @@ its answer depends on the longitude passed in:
 | North Pole | 3, 7, 11, 15 |
 | South Pole | 32, 36, 40, 44 |
 
-A reviewer got the same four tiles at each pole from healpy 1.20.1, a widely used
-HEALPix library. So "do what HEALPix does" does not settle the poles.
+healpy 1.20.1, a widely used HEALPix library, gives the same four tiles at each
+pole from `ang2pix`, which takes a longitude. Its `vec2pix`, which takes a
+direction, gives one: 3 at the North Pole and 32 at the South Pole. So "do what
+HEALPix does" does not settle the poles.
+
+**Run.** On edges inside a face the two also differ. The draft and the reference
+implementation give the lower edge in `y` to a tile; healpy gives it the upper one.
+At order 1 on the equator, for longitudes 0, 90, 180 and 270, EqualTiles answers
+19, 23, 27, 31 and `vec2pix` 17, 21, 25, 29. Away from such edges we found no
+difference: 4,000 random points and 8,000 points on the meridians between faces
+had the same number at orders 0, 1, 8 and 16.
+
+We proposed to settle both in the specification:
+[EqualTiles #29](https://github.com/kenjiyoshidahome2026-bit/equaltiles/issues/29).
 
 *What to do:* state which edges belong to a face, and name one tile for each pole.
 
@@ -169,7 +181,7 @@ A polygon in MVT is an outer ring followed by its holes, told apart by the sign
 of their area. Rounding can take the whole area of a thin outer ring and leave
 the hole.
 
-**Run.** This polygon is valid, and mapbox-vector-tile 2.2.0 (Python) encodes and
+**Run.** This polygon is valid, and mapbox-vector-tile 2.3.0 (Python) encodes and
 decodes it as the hole alone:
 
 ```python
@@ -185,6 +197,27 @@ print(p.is_valid)  # True
 print(vt.decode(data, default_options=options)["x"]["features"][0]["geometry"])
 # {'type': 'Polygon', 'coordinates': [[[1, 3], [2, 2], [1, 2], [1, 3]]]}
 ```
+
+By default the encoder does nothing about shapes that rounding made invalid. It
+has a setting for them, `on_invalid_geometry`, with three ready-made choices:
+
+| Setting | Result for this polygon |
+|---|---|
+| none (default) | the hole is read as a polygon |
+| `on_invalid_geometry_raise` | an error |
+| `on_invalid_geometry_ignore` | the shape is left out |
+| `on_invalid_geometry_make_valid` | the hole is still a polygon |
+
+The last one repairs the shape by the even-odd rule. The flat outer ring encloses
+nothing, so the inside of the hole counts as filled.
+
+That rounding makes shapes invalid is known to the project:
+[#45](https://github.com/tilezen/mapbox-vector-tile/issues/45) led to the setting
+above, and [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100), still
+open, discusses the limits of the repair.
+[#87](https://github.com/tilezen/mapbox-vector-tile/issues/87), "Outer rings
+sometimes dropped", is also open; we do not know whether it has the same cause. We
+found no report of a hole that is left as a polygon.
 
 `classifyRings` of vector-tile-js 3.0.0 does the same with the rounded rings.
 There the input is already bad: a reviewer who looked at the encoded numbers
