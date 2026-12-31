@@ -10,6 +10,13 @@ Nothing is evaluated in floating point, and the library has no `sorry`, no
 
 The full, layer-by-layer account is in [docs/REFERENCE.md](docs/REFERENCE.md).
 
+What map tile specifications leave open is explained in two texts, without Lean:
+[for everyone](docs/tile-specifications/for-everyone.md) and
+[for web map and GIS developers](docs/tile-specifications/for-map-developers.md)
+(Japanese:
+[専門外の方向け](docs/tile-specifications/for-everyone.ja.md),
+[開発者向け](docs/tile-specifications/for-map-developers.ja.md)).
+
 ## Why LeanGeodesy?
 
 ### For GIS practitioners
