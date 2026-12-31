@@ -4746,3 +4746,115 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.VectorTile.hole_to_neighbour' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.VectorTile.hole_to_neighbour
+
+/-- info: 'Geodesy.VectorTile.way_map' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.way_map
+
+/-- info: 'Geodesy.VectorTile.edges_map' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.edges_map
+
+/-- info: 'Geodesy.VectorTile.way_append' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.way_append
+
+/-- info: 'Geodesy.VectorTile.Fits.map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.Fits.map
+
+/-- info: 'Geodesy.VectorTile.Fits.total_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.Fits.total_eq
+
+/-- info: 'Geodesy.VectorTile.side_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.side_swap
+
+/-- info: 'Geodesy.VectorTile.pass_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.pass_swap
+
+/-- info: 'Geodesy.VectorTile.Fits.turns_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.Fits.turns_eq
+
+/-- info: 'Geodesy.VectorTile.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.no_gap
+
+/-- info: 'Geodesy.VectorTile.pass_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.pass_self
+
+/-- info: 'Geodesy.VectorTile.pass_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.pass_split
+
+/-- info: 'Geodesy.VectorTile.turns_insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_insert
+
+/-- info: 'Geodesy.VectorTile.gap_without_node' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.gap_without_node
+
+/-- info: 'Geodesy.VectorTile.fits_with_node' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.fits_with_node
+
+/-- info: 'Geodesy.VectorTile.turns_three' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_three
+
+/-- info: 'Geodesy.VectorTile.side_sum' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.side_sum
+
+/-- info: 'Geodesy.VectorTile.side_height' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.side_height
+
+/-- info: 'Geodesy.VectorTile.one_above' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.one_above
+
+/-- info: 'Geodesy.VectorTile.one_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.one_below
+
+/-- info: 'Geodesy.VectorTile.turns_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_triangle
+
+/-- info: 'Geodesy.VectorTile.turns_three_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_three_reverse
+
+/-- info: 'Geodesy.VectorTile.turns_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_flat
+
+/-- info: 'Geodesy.VectorTile.one_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.one_of_sum
+
+/-- info: 'Geodesy.VectorTile.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.exactly_one
+
+/-- info: 'Geodesy.VectorTile.exactly_one_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.exactly_one_triangle
+
+/-- info: 'Geodesy.VectorTile.classify_prune' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.classify_prune
+
+/-- info: 'Geodesy.VectorTile.prune_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.prune_eq
+
+/-- info: 'Geodesy.VectorTile.outer_only' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.outer_only

@@ -735,6 +735,23 @@ These are statements about rules, not about programs.
   otherwise a hole becomes a polygon (`outer_lost`, `hole_to_polygon`) or a hole
   of the polygon before (`hole_to_neighbour`).
 
+Rounding a map of areas (`VectorTile.Cover`). `Fits areas outline` says that every
+edge inside the map is an edge of two areas, once in each direction; `turns p r`
+says how often the ring `r` goes round `p`.
+
+- Moving the points, by rounding or otherwise, keeps `Fits` (`Fits.map`), so the
+  areas go round a point as often as the outline (`Fits.turns_eq`) and a point
+  inside the moved outline is in some area (`no_gap`).
+- Where three areas meet the point has to be in all three. Adding it to an edge
+  changes nothing before rounding (`turns_insert`); leaving it out may open a
+  gap (`gap_without_node`).
+- When no triangle is turned over, a point is in exactly one
+  (`exactly_one_triangle`); triangles that became flat do no harm (`turns_flat`).
+  For other areas the same holds when none goes round a point the wrong way
+  (`exactly_one`).
+- `prune` leaves out an outer ring without area, or turned over, with all its
+  holes; then a reader gets exactly the polygons that are left (`classify_prune`).
+
 ### HEALPix
 
 HEALPix (Górski et al. 2005) cuts the sphere into `12 N²` pixels of equal
@@ -1127,6 +1144,7 @@ other file refers to the labels.
 | `LeanGeodesy/VectorTile/Commands.lean` | Points, lines and rings as lists of numbers, read back; 32 bits |
 | `LeanGeodesy/VectorTile/Seam.lean` | Rounding that fits between neighbouring tiles, lines across a seam, rounding twice |
 | `LeanGeodesy/VectorTile/Winding.lean` | The sign of a ring under shifts, flips and rounding; outer rings and holes |
+| `LeanGeodesy/VectorTile/Cover.lean` | Rounding a map of areas: no gap with shared points, no overlap when no triangle turns over; leaving out lost rings with their holes |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
 | `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |
