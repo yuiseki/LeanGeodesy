@@ -5490,3 +5490,19 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Projection.mercator_buffer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Projection.mercator_buffer_bounds
+
+/-- info: 'Geodesy.AuxiliarySphere.hasDerivAt_auxPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.AuxiliarySphere.hasDerivAt_auxPoint
+
+/-- info: 'Geodesy.AuxiliarySphere.auxTangent_deriv_normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.AuxiliarySphere.auxTangent_deriv_normal
+
+/-- info: 'Geodesy.AuxiliarySphere.auxSpeed_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.AuxiliarySphere.auxSpeed_eq
+
+/-- info: 'Geodesy.Geodesic.greatArc_mem_hemispheres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.greatArc_mem_hemispheres

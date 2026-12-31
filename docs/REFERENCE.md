@@ -1129,6 +1129,15 @@ On the Mercator map of the sphere the central angle is given exactly by the diff
 to an error of second order (`mercatorDist_bounds`, `centralAngle_bounds_mercatorDist`), and a circle of radius
 `r` on the map is on the ground one of about `r cos φ₀` (`mercator_buffer_bounds`).
 
+### Geodesic.AuxiliarySphere
+
+Vincenty's and Karney's programs follow a great circle on Bessel's auxiliary sphere and correct the length and
+the longitude by two integrals. For a great circle that crosses the equator with the azimuth `α₀`, the curve on
+the ellipsoid built this way has the speed `b √(1 + k² sin² σ)`, `k² = e'² cos² α₀` (`hasDerivAt_auxPoint`,
+`auxSpeed_eq`), satisfies Clairaut's relation (`clairaut_aux`) and is a geodesic: its unit tangent turns only
+along the normal (`auxTangent_deriv_normal`). Meridians are left out. That these curves are the shortest ones,
+the series for the integrals and the convergence of the iterations are not proved.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1244,6 +1253,8 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/RhumbLonger.lean` | A rhumb line is never shorter than the great circle |
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
+| `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Spherical/HemisphereConvex.lean` | Intersections of hemispheres are convex, so a region with a dent is none |
 | `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |
 | `LeanGeodesy/Projection/Buffer.lean` | Azimuthal equidistant buffers: exact circles and disks, enlarged areas |
 | `LeanGeodesy/Projection/FirstForm.lean` | The first fundamental form behind rhumb lines, cell areas and conformality |
