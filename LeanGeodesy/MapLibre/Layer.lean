@@ -7,14 +7,14 @@ A layer has a name, the size of its grid, and columns: first what each column is
 One column has the shapes, at most one has numbers of the features, and the others have properties.
 
 * `readBody_of`: **a layer is read back from its bytes, whatever choices the writer made** for the coding
-  of each stream, for strings with or without a dictionary or with one shared by several columns, for
-  vertices as steps, with a dictionary, or with codes along the Z-order curve, and for the order of the
-  columns and of the streams with shapes.
+  of each stream, for strings with or without a dictionary, with one shared by several columns, or with
+  symbols (FSST), for vertices as steps, with a dictionary, or with codes along the Z-order curve, for
+  triangles, and for the order of the columns and of the streams with shapes.
 * `readTile_of`: **the same for a tile**, with layers of unknown formats between them.
 * `Layer.Good`: what a layer has to satisfy; the reader refuses every other one.
 
-`IsBody L w` says that the bytes `w` are one of the ways to write the layer `L`.  Version 1 of the
-format is covered but for FastPFOR, FSST, triangles, and vertices stored without steps.
+`IsBody L w` says that the bytes `w` are one of the ways to write the layer `L`.  Every coding that
+version 1 of the format lists is covered.  The numbers in a header have no bound here.
 -/
 
 namespace Geodesy.MapLibre
@@ -80,6 +80,26 @@ inductive Head
   | shared (name : List ℕ) (items : List (Bool × List ℕ))
 deriving DecidableEq
 
+/-- The triangles of each shape that has areas, for drawing: three places among the vertices of the shape. -/
+abbrev Mesh := List (List (ℕ × ℕ × ℕ))
+
+/-- How many vertices a shape with areas has. -/
+def Shape.corners {V : Type*} : Shape V → Option ℕ
+  | .polygon rs => some rs.flatten.length
+  | .polygons ps => some ps.flatten.flatten.length
+  | _ => none
+
+/-- There is a list of triangles for each shape with areas, there is such a shape, and no place is past the
+vertices of the shape. -/
+def MeshFits {V : Type*} (gs : List (Shape V)) : Option Mesh → Prop
+  | none => True
+  | some ts => ts ≠ [] ∧ ts.length = (gs.filterMap Shape.corners).length ∧
+      ∀ p ∈ (gs.filterMap Shape.corners).zip ts, ∀ t ∈ p.2, t.1 < p.1 ∧ t.2.1 < p.1 ∧ t.2.2 < p.1
+
+instance {V : Type*} (gs : List (Shape V)) (m : Option Mesh) : Decidable (MeshFits gs m) := by
+  unfold MeshFits
+  split <;> infer_instance
+
 /-- One of several columns of strings that share a dictionary: the end of its name, the bits that say
 which strings are there when some may be missing, and the strings. -/
 structure Item where
@@ -91,13 +111,13 @@ deriving DecidableEq
 /-- A column: the shapes, or values with one bit for each feature when some may be missing, or several
 columns of strings with one dictionary, whose names begin in the same way. -/
 inductive Column
-  | shapes (gs : List (Shape Vertex))
+  | shapes (gs : List (Shape Vertex)) (mesh : Option Mesh)
   | values (kind : Kind) (name : List ℕ) (present : Option (List Bool)) (data : Values)
   | shared (name : List ℕ) (items : List Item)
 
 /-- What the column is. -/
 def Column.head : Column → Head
-  | .shapes _ => .shapes
+  | .shapes _ _ => .shapes
   | .values k name p _ => .values k p.isSome name
   | .shared name its => .shared name (its.map fun i => (i.present.isSome, i.name))
 
@@ -109,7 +129,7 @@ structure Layer where
 
 /-- The shapes of each column that has shapes. -/
 def Layer.shapes (L : Layer) : List (List (Shape Vertex)) :=
-  L.columns.filterMap fun c => match c with | .shapes gs => some gs | _ => none
+  L.columns.filterMap fun c => match c with | .shapes gs _ => some gs | _ => none
 
 /-- `m` values fit `n` features: one for each, or one for each bit that is set. -/
 def FitsBits (n m : ℕ) : Option (List Bool) → Prop
@@ -122,7 +142,7 @@ instance (n m : ℕ) (p : Option (List Bool)) : Decidable (FitsBits n m p) := by
 
 /-- The column has one value or one bit for each of `n` features, and as many values as bits set. -/
 def Column.Fits (n : ℕ) : Column → Prop
-  | .shapes gs => gs.length = n
+  | .shapes gs m => gs.length = n ∧ MeshFits gs m
   | .values _ _ p d => FitsBits n d.length p
   | .shared _ its => ∀ i ∈ its, FitsBits n i.strings.length i.present
 
@@ -133,7 +153,7 @@ instance (n : ℕ) (c : Column) : Decidable (c.Fits n) := by
 /-- The names of the properties. -/
 def Layer.names (L : Layer) : List (List ℕ) :=
   L.columns.flatMap fun c => match c with
-    | .shapes _ => []
+    | .shapes _ _ => []
     | .values k n _ _ => if k.isId then [] else [n]
     | .shared n its => its.map fun i => n ++ i.name
 
@@ -146,7 +166,7 @@ def isText (w : List ℕ) : Bool := (w.map UInt8.ofNat).toByteArray.validateUTF8
 
 /-- All names and strings are text. -/
 def Column.textual : Column → Bool
-  | .shapes _ => true
+  | .shapes _ _ => true
   | .values _ n _ (.strings l) => isText n && l.all isText
   | .values _ n _ _ => isText n
   | .shared n its => isText n && its.all fun i => isText i.name && i.strings.all isText
@@ -237,41 +257,88 @@ theorem cutStrings_flatten (l : List (List ℕ)) : cutStrings (l.map List.length
   rw [List.append_nil] at this
   rw [cutStrings, this]; rfl
 
-/-- **The streams hold these strings**: their lengths and their bytes, or the places of the strings in a
-dictionary between the lengths and the bytes of the dictionary. -/
-def IsStrings (l : List (List ℕ)) (ss : List Stream) : Prop :=
-  (∃ s t, ss = [s, t] ∧ s.role = 0x30 ∧ t.role = 0x10 ∧ t.coding = 0 ∧ t.extra = [] ∧
-    IsNats (l.map List.length) s ∧ t.payload = l.flatten) ∨
-  ∃ (dict : List (List ℕ)) (codes : List ℕ) (s o t : Stream), ss = [s, o, t] ∧
-    s.role = 0x36 ∧ o.role = 0x22 ∧ t.role = 0x11 ∧ t.coding = 0 ∧ t.extra = [] ∧
-      IsNats (dict.map List.length) s ∧ IsNats codes o ∧ t.payload = dict.flatten ∧
-        lookupAll dict codes = some l
-
-/-- Read strings from two or three streams. -/
-def readStrings : List Stream → Option (List (List ℕ))
-  | [s, t] => if s.role = 0x30 ∧ t.role = 0x10 ∧ t.coding = 0 then
-      (readNats s).bind fun ns => cutStrings ns t.payload else none
-  | [s, o, t] => if s.role = 0x36 ∧ o.role = 0x22 ∧ t.role = 0x11 ∧ t.coding = 0 then
-      (readNats s).bind fun ns => (cutStrings ns t.payload).bind fun dict =>
-        (readNats o).bind fun codes => lookupAll dict codes else none
-  | _ => none
-
 theorem IsNats.extra {l : List ℕ} {s : Stream} (h : IsNats l s) :
     s.extra.length = extraCount false s.coding := by
   obtain ⟨ws, -, h⟩ := h; exact h.extra
 
+/-- The stream is a block of bytes with one of these roles. -/
+def IsBlob (roles : List ℕ) (t : Stream) : Prop := t.role ∈ roles ∧ t.coding = 0 ∧ t.extra = []
+
+theorem IsBlob.length {roles : List ℕ} {t : Stream} (h : IsBlob roles t) :
+    t.extra.length = extraCount false t.coding := by simp [h.2.1, h.2.2, extraCount]
+
+/-- **The streams hold this dictionary**: the lengths of the entries and their bytes; or, with symbols, the
+lengths and bytes of the symbols, the lengths of the entries, and codes that expand to the bytes.  Any
+codes that do so are allowed. -/
+def IsDict (roles : List ℕ) (dict : List (List ℕ)) (ds : List Stream) : Prop :=
+  (∃ s t, ds = [s, t] ∧ s.role = 0x36 ∧ IsBlob roles t ∧ IsNats (dict.map List.length) s ∧
+    t.payload = dict.flatten) ∨
+  ∃ (symbols : List (List ℕ)) (y z s t : Stream), ds = [y, z, s, t] ∧ y.role = 0x35 ∧ IsBlob [0x15] z ∧
+    s.role = 0x36 ∧ IsBlob roles t ∧ IsNats (symbols.map List.length) y ∧ z.payload = symbols.flatten ∧
+      (symbols.length ≤ 255 ∧ ∀ a ∈ symbols, a.length ≤ 8) ∧ IsNats (dict.map List.length) s ∧
+        expandSymbols symbols t.payload = some dict.flatten
+
+/-- Read a dictionary from two or four streams. -/
+def readDict (roles : List ℕ) : List Stream → Option (List (List ℕ))
+  | [s, t] => if s.role = 0x36 ∧ t.role ∈ roles ∧ t.coding = 0 then
+      (readNats s).bind fun ns => cutStrings ns t.payload else none
+  | [y, z, s, t] => if y.role = 0x35 ∧ z.role = 0x15 ∧ z.coding = 0 ∧ s.role = 0x36 ∧ t.role ∈ roles ∧
+      t.coding = 0 then
+        (readNats y).bind fun ns => (cutStrings ns z.payload).bind fun symbols =>
+          if symbols.length ≤ 255 ∧ ∀ a ∈ symbols, a.length ≤ 8 then
+            (expandSymbols symbols t.payload).bind fun bytes => (readNats s).bind fun ms => cutStrings ms bytes
+          else none
+      else none
+  | _ => none
+
+/-- **A dictionary is read back**, with or without symbols. -/
+theorem readDict_of {roles : List ℕ} {dict : List (List ℕ)} {ds : List Stream} (h : IsDict roles dict ds) :
+    readDict roles ds = some dict ∧ ∀ s ∈ ds, s.extra.length = extraCount false s.coding := by
+  rcases h with ⟨s, t, rfl, h1, h2, h3, h4⟩ | ⟨symbols, y, z, s, t, rfl, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  · refine ⟨?_, by simp [h3.extra, h2.length]⟩
+    rw [readDict, ite_eq_left ⟨h1, h2.1, h2.2.1⟩, readNats_of h3, Option.bind_some, h4, cutStrings_flatten]
+  · refine ⟨?_, by simp [h5.extra, h2.length, h8.extra, h4.length]⟩
+    rw [readDict, ite_eq_left ⟨h1, List.mem_singleton.1 h2.1, h2.2.1, h3, h4.1, h4.2.1⟩, readNats_of h5,
+      Option.bind_some, h6, cutStrings_flatten, Option.bind_some, ite_eq_left h7, h9, Option.bind_some,
+      readNats_of h8, Option.bind_some, cutStrings_flatten]
+
+/-- **The streams hold these strings**: their lengths and their bytes, or their places in a dictionary.  The
+places stand before the bytes of the dictionary, but after them when there are symbols. -/
+def IsStrings (l : List (List ℕ)) (ss : List Stream) : Prop :=
+  (∃ s t, ss = [s, t] ∧ s.role = 0x30 ∧ IsBlob [0x10] t ∧ IsNats (l.map List.length) s ∧
+    t.payload = l.flatten) ∨
+  ∃ (dict : List (List ℕ)) (codes : List ℕ) (o : Stream), o.role = 0x22 ∧ IsNats codes o ∧
+    lookupAll dict codes = some l ∧
+      ((∃ s t, ss = [s, o, t] ∧ IsDict [0x11] dict [s, t]) ∨
+        ∃ y z s t, ss = [y, z, s, t, o] ∧ IsDict [0x11] dict [y, z, s, t])
+
+/-- Read strings from two, three or five streams. -/
+def readStrings : List Stream → Option (List (List ℕ))
+  | [s, t] => if s.role = 0x30 ∧ t.role = 0x10 ∧ t.coding = 0 then
+      (readNats s).bind fun ns => cutStrings ns t.payload else none
+  | [s, o, t] => if o.role = 0x22 then (readDict [0x11] [s, t]).bind fun dict =>
+      (readNats o).bind (lookupAll dict) else none
+  | [y, z, s, t, o] => if o.role = 0x22 then (readDict [0x11] [y, z, s, t]).bind fun dict =>
+      (readNats o).bind (lookupAll dict) else none
+  | _ => none
+
 theorem readStrings_of {l : List (List ℕ)} {ss : List Stream} (h : IsStrings l ss) :
     readStrings ss = some l ∧ (∀ s ∈ ss, s.extra.length = extraCount false s.coding) ∧
-      (ss.length = 2 ∨ ss.length = 3) := by
-  rcases h with ⟨s, t, rfl, h1, h2, h3, h4, h5, h6⟩ |
-    ⟨dict, codes, s, o, t, rfl, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-  · refine ⟨?_, ?_, Or.inl rfl⟩
-    · rw [readStrings, ite_eq_left ⟨h1, h2, h3⟩, readNats_of h5, Option.bind_some, h6, cutStrings_flatten]
-    · simp [h5.extra, h3, h4, extraCount]
-  · refine ⟨?_, ?_, Or.inr rfl⟩
-    · rw [readStrings, ite_eq_left ⟨h1, h2, h3, h4⟩, readNats_of h6, Option.bind_some, h8,
-        cutStrings_flatten, Option.bind_some, readNats_of h7, Option.bind_some, h9]
-    · simp [h6.extra, h7.extra, h4, h5, extraCount]
+      (ss.length = 2 ∨ ss.length = 3 ∨ ss.length = 5) := by
+  rcases h with ⟨s, t, rfl, h1, h2, h3, h4⟩ | ⟨dict, codes, o, h1, h2, h3, ⟨s, t, rfl, h⟩ | ⟨y, z, s, t, rfl, h⟩⟩
+  · refine ⟨?_, by simp [h3.extra, h2.length], Or.inl rfl⟩
+    rw [readStrings, ite_eq_left ⟨h1, List.mem_singleton.1 h2.1, h2.2.1⟩, readNats_of h3, Option.bind_some, h4,
+      cutStrings_flatten]
+  · obtain ⟨h4, h5⟩ := readDict_of h
+    refine ⟨?_, ?_, Or.inr (Or.inl rfl)⟩
+    · rw [readStrings, ite_eq_left h1, h4, Option.bind_some, readNats_of h2, Option.bind_some, h3]
+    · simp only [List.forall_mem_cons] at h5 ⊢
+      exact ⟨h5.1, h2.extra, h5.2⟩
+  · obtain ⟨h4, h5⟩ := readDict_of h
+    refine ⟨?_, ?_, Or.inr (Or.inr rfl)⟩
+    · rw [readStrings, ite_eq_left h1, h4, Option.bind_some, readNats_of h2, Option.bind_some, h3]
+    · simp only [List.forall_mem_cons] at h5 ⊢
+      exact ⟨h5.1, h5.2.1, h5.2.2.1, h5.2.2.2.1, h2.extra, h5.2.2.2.2⟩
 
 /-! ### Values -/
 
@@ -362,35 +429,40 @@ theorem gives_items {dict : List (List ℕ)} {its : List Item} {ws : List (List 
   | nil => exact gives_give []
   | cons h _ ih => exact (gives_item h).andThen (ih.last (gives_give _))
 
-/-- How many streams there are: two for the dictionary, and one or two for each column. -/
-def streamsOf (hs : List (Bool × List ℕ)) : ℕ := 2 + (hs.map fun h => 1 + h.1.toNat).sum
+/-- How many streams the columns have: one or two each. -/
+def streamsOf (hs : List (Bool × List ℕ)) : ℕ := (hs.map fun h => 1 + h.1.toNat).sum
 
 /-- **The bytes of several columns with one dictionary**: the dictionary and then each column. -/
 def IsShared (its : List Item) (w : List ℕ) : Prop :=
-  ∃ (dict : List (List ℕ)) (s t : Stream) (ws : List (List ℕ)),
-    s.role = 0x36 ∧ (t.role = 0x11 ∨ t.role = 0x12) ∧
-    t.coding = 0 ∧ t.extra = [] ∧ IsNats (dict.map List.length) s ∧ t.payload = dict.flatten ∧
-      List.Forall₂ (IsItem dict) its ws ∧
-        w = writeVarint (streamsOf (its.map fun i => (i.present.isSome, i.name))) ++
-          (s.bytes ++ (t.bytes ++ ws.flatten))
+  ∃ (dict : List (List ℕ)) (ds : List Stream) (ws : List (List ℕ)), IsDict [0x11, 0x12] dict ds ∧
+    List.Forall₂ (IsItem dict) its ws ∧
+      w = writeVarint (ds.length + streamsOf (its.map fun i => (i.present.isSome, i.name))) ++
+        (ds.flatMap Stream.bytes ++ ws.flatten)
 
-/-- Read them.  A number of streams that is one too large is accepted, as the format asks for: an old
-writer had this error. -/
+/-- How many streams the dictionary has, when there are `n` in all and `m` for the columns.  A number that is
+one too large is accepted, as the format asks for: an old writer had this error. -/
+def dictStreams (n m : ℕ) : Option ℕ :=
+  if n = 2 + m ∨ n = 3 + m then some 2 else if n = 4 + m ∨ n = 5 + m then some 4 else none
+
+/-- Read them. -/
 def readShared (hs : List (Bool × List ℕ)) : Reader (List Item) := andThen readNum fun n =>
-  if n = streamsOf hs ∨ n = streamsOf hs + 1 then andThen (readStream false) fun s =>
-    andThen (readStream false) fun t =>
-      andThen (check (if s.role = 0x36 ∧ (t.role = 0x11 ∨ t.role = 0x12) ∧ t.coding = 0 then
-        (readNats s).bind fun ns => cutStrings ns t.payload else none)) fun dict => readItems dict hs
-  else fun _ => none
+  andThen (check (dictStreams n (streamsOf hs))) fun k => andThen (times (readStream false) k) fun ds =>
+    andThen (check (readDict [0x11, 0x12] ds)) fun dict => readItems dict hs
 
 theorem gives_shared {its : List Item} {w : List ℕ} (h : IsShared its w) :
     Gives (readShared (its.map fun i => (i.present.isSome, i.name))) w its := by
-  obtain ⟨dict, s, t, ws, h1, h2, h3, h4, h5, h6, h7, rfl⟩ := h
-  refine (gives_num _).andThen ?_
-  rw [ite_eq_left (Or.inl rfl)]
-  refine (readStream_bytes h5.extra).andThen ((readStream_bytes (by simp [h3, h4, extraCount])).andThen
-    (Gives.first (gives_check (a := dict) ?_) (gives_items h7)))
-  rw [ite_eq_left ⟨h1, h2, h3⟩, readNats_of h5, Option.bind_some, h6, cutStrings_flatten]
+  obtain ⟨dict, ds, ws, h1, h2, rfl⟩ := h
+  obtain ⟨h3, h4⟩ := readDict_of h1
+  have h5 : ds.length = 2 ∨ ds.length = 4 := by
+    rcases h1 with ⟨s, t, rfl, -⟩ | ⟨-, y, z, s, t, rfl, -⟩
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  refine (gives_num _).andThen (Gives.first (gives_check (a := ds.length) ?_) ?_)
+  · rw [dictStreams]
+    rcases h5 with h5 | h5 <;> rw [h5]
+    · rw [ite_eq_left (Or.inl rfl)]
+    · rw [ite_eq_right (by omega), ite_eq_left (Or.inl rfl)]
+  · exact (gives_times fun s hs => readStream_bytes (h4 s hs)).andThen (Gives.first (gives_check h3) (gives_items h2))
 
 /-! ### Shapes -/
 
@@ -455,32 +527,77 @@ theorem readPicked_of {ss : List Stream} {vs : List Vertex} (h : IsVertices ss v
     rw [readNats_of h2, Option.bind_some, h3]
 
 /-- The roles that a stream with shapes may have here. -/
-def shapeRoles : List ℕ := [0x31, 0x32, 0x33, 0x13, 0x14, 0x20]
+def shapeRoles : List ℕ := [0x31, 0x32, 0x33, 0x34, 0x13, 0x14, 0x20, 0x21]
+
+/-- The three places of each triangle, one after the other. -/
+def placesOf (ts : List (ℕ × ℕ × ℕ)) : List ℕ := ts.flatMap fun t => [t.1, t.2.1, t.2.2]
+
+/-- Take them in threes. -/
+def triples : List ℕ → Option (List (ℕ × ℕ × ℕ))
+  | [] => some []
+  | a :: b :: c :: l => (triples l).map ((a, b, c) :: ·)
+  | _ => none
+
+theorem triples_placesOf (ts : List (ℕ × ℕ × ℕ)) : triples (placesOf ts) = some ts := by
+  induction ts with
+  | nil => rfl
+  | cons t ts ih =>
+    rw [placesOf, List.flatMap_cons, ← placesOf]
+    change (triples (placesOf ts)).map _ = _
+    rw [ih]; rfl
+
+/-- **The streams hold these triangles**: how many each shape has, and their places. -/
+def IsMesh (ss : List Stream) : Option Mesh → Prop
+  | none => ofRole ss 0x34 = none ∧ ofRole ss 0x21 = none
+  | some ts => ∃ a o, ofRole ss 0x34 = some a ∧ ofRole ss 0x21 = some o ∧ IsNats (ts.map List.length) a ∧
+      IsNats (placesOf ts.flatten) o
+
+/-- Read them. -/
+def readMesh (ss : List Stream) : Option (Option Mesh) :=
+  match ofRole ss 0x34, ofRole ss 0x21 with
+  | none, none => some none
+  | some a, some o => (readNats a).bind fun ns => (readNats o).bind fun ps => (triples ps).bind fun ts =>
+      (split ns ts).bind fun q => if q.2 = [] then some (some q.1) else none
+  | _, _ => none
+
+/-- **Triangles are read back.** -/
+theorem readMesh_of {ss : List Stream} {m : Option Mesh} (h : IsMesh ss m) : readMesh ss = some m := by
+  cases m with
+  | none => rw [readMesh, h.1, h.2]
+  | some ts =>
+    obtain ⟨a, o, h1, h2, h3, h4⟩ := h
+    have hs := split_flatten ts []
+    rw [List.append_nil] at hs
+    rw [readMesh, h1, h2]
+    dsimp only
+    rw [readNats_of h3, Option.bind_some, readNats_of h4, Option.bind_some, triples_placesOf, Option.bind_some, hs]
+    rfl
 
 /-- **The bytes of a column of shapes**: the kinds first, and the other streams in any order. -/
-def IsShapes (gs : List (Shape Vertex)) (w : List ℕ) : Prop :=
+def IsShapes (gs : List (Shape Vertex)) (m : Option Mesh) (w : List ℕ) : Prop :=
   (∀ g ∈ gs, g.Proper) ∧ ∃ (t : Stream) (ss : List Stream), IsNats (encode gs).1 t ∧
     (∀ s ∈ ss, s.extra.length = extraCount false s.coding ∧ s.role ∈ shapeRoles) ∧
       (ss.map Stream.role).Nodup ∧ IsRole ss 0x31 (encode gs).2.geometries ∧
         IsRole ss 0x32 (encode gs).2.parts ∧ IsRole ss 0x33 (encode gs).2.rings ∧
-          IsVertices ss (encode gs).2.vertices ∧
+          IsVertices ss (encode gs).2.vertices ∧ IsMesh ss m ∧
             w = writeVarint (ss.length + 1) ++ (t.bytes ++ ss.flatMap Stream.bytes)
 
 /-- The shapes in the streams. -/
-def shapesOf (t : Stream) (ss : List Stream) : Option (List (Shape Vertex)) :=
+def shapesOf (t : Stream) (ss : List Stream) : Option (List (Shape Vertex) × Option Mesh) :=
   if (∀ s ∈ ss, s.role ∈ shapeRoles) ∧ (ss.map Stream.role).Nodup then
     (readNats t).bind fun ks => (readRole ss 0x31).bind fun g => (readRole ss 0x32).bind fun p =>
-      (readRole ss 0x33).bind fun r => (readPicked ss).bind fun vs => decode (ks, ⟨g, p, r, vs⟩)
+      (readRole ss 0x33).bind fun r => (readPicked ss).bind fun vs =>
+        (decode (ks, ⟨g, p, r, vs⟩)).bind fun gs => (readMesh ss).map fun m => (gs, m)
   else none
 
 /-- Read a column of shapes. -/
-def readShapeColumn : Reader (List (Shape Vertex)) := andThen readNum fun n =>
+def readShapeColumn : Reader (List (Shape Vertex) × Option Mesh) := andThen readNum fun n =>
   if n = 0 then fun _ => none else andThen (readStream false) fun t =>
     andThen (times (readStream false) (n - 1)) fun ss => check (shapesOf t ss)
 
-theorem gives_shapes {gs : List (Shape Vertex)} {w : List ℕ} (h : IsShapes gs w) :
-    Gives readShapeColumn w gs := by
-  obtain ⟨hp, t, ss, h1, h2, h3, h4, h5, h6, h7, rfl⟩ := h
+theorem gives_shapes {gs : List (Shape Vertex)} {m : Option Mesh} {w : List ℕ} (h : IsShapes gs m w) :
+    Gives readShapeColumn w (gs, m) := by
+  obtain ⟨hp, t, ss, h1, h2, h3, h4, h5, h6, h7, h8, rfl⟩ := h
   refine (gives_num _).andThen ?_
   rw [ite_eq_right (Nat.succ_ne_zero _), Nat.add_sub_cancel]
   refine (readStream_bytes h1.extra).andThen
@@ -488,13 +605,14 @@ theorem gives_shapes {gs : List (Shape Vertex)} {w : List ℕ} (h : IsShapes gs 
   rw [shapesOf, ite_eq_left ⟨fun s hs => (h2 s hs).2, h3⟩, readNats_of h1, Option.bind_some, readRole_of h4,
     Option.bind_some, readRole_of h5, Option.bind_some, readRole_of h6, Option.bind_some, readPicked_of h7,
     Option.bind_some]
-  exact decode_encode gs hp
+  refine (congrArg (fun o => Option.bind o _) (decode_encode gs hp)).trans ?_
+  rw [Option.bind_some, readMesh_of h8]; rfl
 
 /-! ### Columns -/
 
 /-- **The bytes of what a column holds.** -/
 def IsColumn : Column → List ℕ → Prop
-  | .shapes gs, w => IsShapes gs w
+  | .shapes gs m, w => IsShapes gs m w
   | .shared _ its, w => IsShared its w
   | .values .text _ p d, w => ∃ l ss v, d = .strings l ∧ IsStrings l ss ∧ IsPresent p v ∧
       w = writeVarint (ss.length + p.isSome.toNat) ++ (v ++ ss.flatMap Stream.bytes)
@@ -502,10 +620,10 @@ def IsColumn : Column → List ℕ → Prop
 
 /-- Read what a column holds. -/
 def readColumn : Head → Reader Column
-  | .shapes => andThen readShapeColumn fun gs => give (.shapes gs)
+  | .shapes => andThen readShapeColumn fun q => give (.shapes q.1 q.2)
   | .shared name hs => andThen (readShared hs) fun its => give (.shared name its)
   | .values .text nullable name => andThen readNum fun n => andThen (readPresent nullable) fun p =>
-      if n = 2 + nullable.toNat ∨ n = 3 + nullable.toNat then
+      if n = 2 + nullable.toNat ∨ n = 3 + nullable.toNat ∨ n = 5 + nullable.toNat then
         andThen (times (readStream false) (n - nullable.toNat)) fun ss =>
           andThen (check (readStrings ss)) fun l => give (.values .text name p (.strings l))
       else fun _ => none
@@ -515,7 +633,7 @@ def readColumn : Head → Reader Column
 
 theorem gives_column {c : Column} {w : List ℕ} (h : IsColumn c w) : Gives (readColumn c.head) w c := by
   cases c with
-  | shapes gs => exact Gives.last (f := fun gs => give (Column.shapes gs)) (gives_shapes h) (gives_give _)
+  | shapes gs m => exact Gives.last (f := fun q => give (Column.shapes q.1 q.2)) (gives_shapes h) (gives_give _)
   | shared name its =>
     exact Gives.last (f := fun its => give (Column.shared name its)) (gives_shared h) (gives_give _)
   | values k name p d =>

@@ -789,30 +789,41 @@ Version 1 of MapLibre Tile (MLT) stores a layer in columns.
   from one string into the next (`symbols_across`), and layers of an unknown
   format that are skipped (`readFrames_writeFrames`).
 
+- Numbers in blocks (`MapLibre.Blocks`): FastPFOR with blocks of 256, as version 1
+  uses it. The numbers come back whatever width and exceptions were chosen for
+  each block (`readPacked_of`), every list of numbers below `2^32` can be stored
+  (`isPacked_exists`), and packing 32 at a time is the same as packing a block at
+  once (`pack_append`).
 - Streams (`MapLibre.Stream`): a header with its payload (`readStream_bytes`),
-  whole numbers in any coding, as variable-length numbers or fixed words
-  (`readInts_of`), bits (`readBools_of`), and vertices as steps (`readSteps_of`)
-  or as codes along the Z-order curve (`readCodes_of`).
+  whole numbers in any coding, as variable-length numbers, fixed words, or blocks
+  (`readInts_of`), bits (`readBools_of`), and vertices as they are or as steps
+  (`readSteps_of`), or as codes along the Z-order curve (`readCodes_of`).
 - A whole layer (`MapLibre.Layer`): `IsBody L w` says that the bytes `w` are one
   of the ways to write the layer `L`. The reader gives `L` back for each of them
   (`readBody_of`), so two layers never have the same bytes (`IsBody.unique`), and
-  a tile gives back its layers (`readTile_of`). This includes strings with their
-  own dictionary, with one shared by several columns (`gives_shared`), or with
-  none, and vertices with a dictionary.
+  a tile gives back its layers (`readTile_of`). This includes strings with or
+  without a dictionary, with one shared by several columns (`gives_shared`), and
+  with symbols (FSST, `readDict_of`), vertices with a dictionary, and triangles
+  for drawing (`readMesh_of`).
 
 The reader can be run. We compared it with the test tiles of
-maplibre-tile-spec (`ff9c566`), version 1. Of 604 valid tiles, 467 gave the
-expected shapes, properties and numbers, and it refused the other 137, all of
-which use something from the list below. It refused all 174 malformed tiles. On 94
+maplibre-tile-spec (`ff9c566`), version 1. All 604 valid tiles gave the expected
+shapes, properties and numbers, and it refused all 174 malformed tiles. The
+expected files have no triangles; for those we checked that their area is the area
+of the shape, which held for all but the two shapes that cross themselves. The
+test tiles have no FastPFOR block with exceptions and none with more than one page,
+so we wrote seven more with an encoder made from the text of the format; the
+reader and `@maplibre/mlt` 1.6.1 both gave the numbers back. On 94
 tiles of the whole world, written by Cosmotiler and Planetiler, it agreed with
-`@maplibre/mlt` 1.6.1 but for two feature numbers above `2^63`: there the package
+that package but for two feature numbers above `2^63`: there the package
 loses the sign of a difference when it rounds it to a double. The project fixed
 this after that release (maplibre-tile-spec #2352). The largest tiles were left
 out because the reader is slow.
 This is a test, not a proof that the definitions match the text of the format.
 
-Not covered: FastPFOR, FSST in a layer, triangles, vertices stored without steps,
-and version 2.
+Not covered: version 2, and vertices with differences that do not keep the two
+coordinates apart, which the format does not list for vertices but one decoder
+accepts.
 
 ### HEALPix
 
@@ -1212,6 +1223,8 @@ other file refers to the labels.
 | `LeanGeodesy/MapLibre/Words.lean` | MapLibre tiles: columns of numbers by differences and runs, numbers as bytes |
 | `LeanGeodesy/MapLibre/Topology.lean` | MapLibre tiles: the six kinds of shape in columns, read back in one way |
 | `LeanGeodesy/MapLibre/Text.lean` | MapLibre tiles: missing values, strings, dictionaries, frames |
+| `LeanGeodesy/MapLibre/Reader.lean` | MapLibre tiles: readers for bytes, and how their statements are joined |
+| `LeanGeodesy/MapLibre/Blocks.lean` | MapLibre tiles: numbers in blocks (FastPFOR) |
 | `LeanGeodesy/MapLibre/Stream.lean` | MapLibre tiles: streams of numbers, bits and vertices from their bytes |
 | `LeanGeodesy/MapLibre/Layer.lean` | MapLibre tiles: a whole layer and a whole tile from their bytes |
 | `LeanGeodesy/VectorTile/Drop.lean` | Leaving out areas that rounding turned over: no gap for triangles, counterexamples for four corners and for a filled hole |
