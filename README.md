@@ -105,6 +105,11 @@ A selection; [docs/REFERENCE.md](docs/REFERENCE.md) lists everything.
 | Morton and Hilbert are spatial orders: every quadtree subtree is one interval of indices; only Hilbert keeps consecutive tiles adjacent, with a computable, choice-free encoder | `SpatialOrder.subtree_eq_symm_interval`, `hilbertOrder_isAdjacentOrder`, `mortonOrder_not_isAdjacentOrder` |
 | HEALPix is equal-area: the projection scales every measurable area by `3π/8`, and the `12 N²` pixels partition the sphere, each of area `4π/(12 N²)`, with the NESTED index dividing by 4 to the parent | `volume_image_proj`, `volume_spix`, `iUnion_spix`, `nest_succ_div_four` |
 | S2, H3 and Morton keys: S2 cell ids are injective and every cell's descendants form one id range; H3 refines by aperture 7 with unique addresses, has 12 pentagons and `2 + 120 · 7^r` cells; 2D and 3D Morton codes turn box queries into one key range | `mem_range_iff`, `Aperture7.equiv`, `cellCount_eq`, `morton3_mem_box_range` |
+| Tiles of equal area on the *ellipsoid*: the authalic latitude is a strictly increasing bijection, every zone keeps its area, and every HEALPix pixel cut by it has the `12 N²`-th part of the ellipsoid | `authalicLat_bijOn`, `integral_areaElement`, `ellipsoidArea_pixel` |
+| The isometric latitude of the ellipsoid is conformal and a bijection onto the line; the formula programs use for the conformal latitude is right, and the usual iteration back is Newton's method | `hasDerivAt_isometricLat`, `isometricLat_bijOn`, `conformalTan_eq`, `conformal_newton_step` |
+| Tile numbers through all zooms (PMTiles, EqualTiles) are used once each and leave no gaps | `globalId_injective`, `exists_globalId`, `pmtilesId_injective`, `equalTilesId_injective` |
+| Elevations stored as differences: the error stays within the tolerance at every level when predictions come from decoded tiles, and grows without bound when they come from the originals | `abs_height_sub_le`, `abs_chain_le`, `openLoop_error` |
+| A carry-less range coder with adaptive models gives back exactly the symbols written | `RangeCoder.dec_of_enc`, `RangeCoder.enc_injective` |
 
 ## What map projections keep and distort
 

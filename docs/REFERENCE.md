@@ -1033,4 +1033,12 @@ other file refers to the labels.
 | `LeanGeodesy/CRS/WebMercatorConversion.lean` | EPSG:4326 geographic 2D to and from EPSG:3857, as a bijection |
 | `LeanGeodesy/CRS/Transformation.lean` | Transformations between geographic CRSs through ECEF |
 | `LeanGeodesy/CRS/EPSG.lean` | `EPSG:4326` and `EPSG:3857` as labels, used by no proof |
+| `LeanGeodesy/AuthalicLatitude.lean` | The authalic latitude: Snyder's `q` and its derivative, monotone and bijective, equal areas of zones, the hat-box theorem of the ellipsoid (`ellipsoidArea_eq_volume_image`), HEALPix pixels of equal area on the ellipsoid (`ellipsoidArea_pixel`), Newton's step back. Convergence of the iteration and rounding are not treated |
+| `LeanGeodesy/ConformalLatitude.lean` | Web Mercator's height from the sine (`mercatorY_eq_half_log_sin`); the isometric latitude, its derivative `M / (N cos φ)` and bijectivity; the conformal latitude as programs compute it (`conformalTan_eq`), its derivative and Newton's step |
+| `LeanGeodesy/Tiles/PaddedRange.lean` | Tile ranges with a margin shrink from zoom to zoom: inside at the last zoom means inside at all before, outside at one zoom means outside at all later |
+| `LeanGeodesy/Tiles/GlobalId.lean` | One number for a tile of any zoom: injective, without gaps, parents; PMTiles (one face, Hilbert) and EqualTiles (twelve faces, Morton), 64-bit bound |
+| `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
+| `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
+| `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |
+| `LeanGeodesy/Elevation/RangeCoder.lean` | The carry-less range coder with adaptive models: the loop ends, the code stays in the interval, decoding finds exactly the symbols written |
 | `LeanGeodesy/Axioms.lean` | Axiom audit of the main theorems |

@@ -93,3 +93,11 @@ import LeanGeodesy.Spherical.TriangleAngle
 import LeanGeodesy.Spherical.LeapsInBounds
 import LeanGeodesy.Spherical.IsoscelesArea
 import LeanGeodesy.Spherical.IsoscelesGeometry
+import LeanGeodesy.AuthalicLatitude
+import LeanGeodesy.ConformalLatitude
+import LeanGeodesy.Tiles.PaddedRange
+import LeanGeodesy.Tiles.GlobalId
+import LeanGeodesy.Tiles.Resample
+import LeanGeodesy.Elevation.Residual
+import LeanGeodesy.Elevation.TerrainRGB
+import LeanGeodesy.Elevation.RangeCoder

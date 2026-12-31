@@ -3710,3 +3710,195 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.surfaceAreaMeasure_isoscelesStandard_ennreal
+
+/-- info: 'Geodesy.ReferenceEllipsoid.hasDerivAt_authalicQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.hasDerivAt_authalicQ
+
+/-- info: 'Geodesy.ReferenceEllipsoid.authalicSin_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.authalicSin_bijOn
+
+/-- info: 'Geodesy.ReferenceEllipsoid.authalicLat_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.authalicLat_bijOn
+
+/-- info: 'Geodesy.ReferenceEllipsoid.authalicLat_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.authalicLat_strictMonoOn
+
+/-- info: 'Geodesy.ReferenceEllipsoid.integral_areaElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.integral_areaElement
+
+/-- info: 'Geodesy.ReferenceEllipsoid.two_pi_mul_integral_areaElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.two_pi_mul_integral_areaElement
+
+/-- info: 'Geodesy.ReferenceEllipsoid.authalic_newton_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.authalic_newton_step
+
+/-- info: 'Geodesy.ReferenceEllipsoid.ellipsoidArea_eq_volume_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.ellipsoidArea_eq_volume_image
+
+/-- info: 'Geodesy.ReferenceEllipsoid.ellipsoidArea_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.ellipsoidArea_preimage
+
+/-- info: 'Geodesy.ReferenceEllipsoid.ellipsoidArea_pixel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.ellipsoidArea_pixel
+
+/-- info: 'Geodesy.ReferenceEllipsoid.hasDerivAt_isometricLat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.hasDerivAt_isometricLat
+
+/-- info: 'Geodesy.ReferenceEllipsoid.isometricLat_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.isometricLat_bijOn
+
+/-- info: 'Geodesy.ReferenceEllipsoid.conformalTan_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.conformalTan_eq
+
+/-- info: 'Geodesy.ReferenceEllipsoid.hasDerivAt_conformalTan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.hasDerivAt_conformalTan
+
+/-- info: 'Geodesy.ReferenceEllipsoid.conformal_newton_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ReferenceEllipsoid.conformal_newton_step
+
+/-- info: 'Geodesy.mercatorY_eq_half_log_sin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.mercatorY_eq_half_log_sin
+
+/-- info: 'Geodesy.Tiles.padded_subset_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.padded_subset_of_le
+
+/-- info: 'Geodesy.Tiles.disjoint_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.disjoint_of_le
+
+/-- info: 'Geodesy.Tiles.box_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.box_subset
+
+/-- info: 'Geodesy.Tiles.globalId_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.globalId_injective
+
+/-- info: 'Geodesy.Tiles.exists_globalId' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.exists_globalId
+
+/-- info: 'Geodesy.Tiles.globalId_div_four' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.globalId_div_four
+
+/-- info: 'Geodesy.Tiles.pmtilesId_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtilesId_injective
+
+/-- info: 'Geodesy.Tiles.equalTilesId_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.equalTilesId_injective
+
+/-- info: 'Geodesy.Tiles.equalTilesId_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.equalTilesId_lt
+
+/-- info: 'Geodesy.Tiles.weighted_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.weighted_mem_Icc
+
+/-- info: 'Geodesy.Tiles.bilinear_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.bilinear_affine
+
+/-- info: 'Geodesy.Tiles.bilinear_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.bilinear_mem_Icc
+
+/-- info: 'Geodesy.Tiles.opaque_mean_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.opaque_mean_eq
+
+/-- info: 'Geodesy.Tiles.rounded_mean_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.rounded_mean_err
+
+/-- info: 'Geodesy.Elevation.abs_sub_decode_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.abs_sub_decode_le
+
+/-- info: 'Geodesy.Elevation.abs_height_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.abs_height_sub_le
+
+/-- info: 'Geodesy.Elevation.abs_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.abs_chain_le
+
+/-- info: 'Geodesy.Elevation.openLoop_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.openLoop_error
+
+/-- info: 'Geodesy.Elevation.unzigzag_zigzag' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.unzigzag_zigzag
+
+/-- info: 'Geodesy.Elevation.zigzag_unzigzag' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.zigzag_unzigzag
+
+/-- info: 'Geodesy.Elevation.readVarint_writeVarint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.readVarint_writeVarint
+
+/-- info: 'Geodesy.Elevation.joinBytes_splitBytes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.joinBytes_splitBytes
+
+/-- info: 'Geodesy.Elevation.abs_sub_terrarium_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.abs_sub_terrarium_le
+
+/-- info: 'Geodesy.Elevation.abs_sub_mapbox_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.abs_sub_mapbox_le
+
+/-- info: 'Geodesy.Elevation.RangeCoder.xor_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.xor_lt_iff
+
+/-- info: 'Geodesy.Elevation.RangeCoder.exists_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.exists_shift
+
+/-- info: 'Geodesy.Elevation.RangeCoder.shift_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.shift_unique
+
+/-- info: 'Geodesy.Elevation.RangeCoder.enc_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.enc_mem
+
+/-- info: 'Geodesy.Elevation.RangeCoder.dec_of_enc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.dec_of_enc
+
+/-- info: 'Geodesy.Elevation.RangeCoder.dec_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.dec_unique
+
+/-- info: 'Geodesy.Elevation.RangeCoder.exists_enc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.exists_enc
+
+/-- info: 'Geodesy.Elevation.RangeCoder.enc_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Elevation.RangeCoder.enc_injective
