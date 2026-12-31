@@ -15,7 +15,8 @@ sphere is exactly the union of these squares). Cutting each square into
 * `volume_cell`: every cell has area `π² / (8 N²)` in the plane.
 * `volume_pixel`: the part of the sphere drawn in a valid cell has area
   `4π / (12 N²)`, the same for every pixel: **HEALPix is equal-area**.
-* `SPix N x`, for `x = (face, i, j) : Fin 12 × Fin N × Fin N`: the pixel on one
+* `SPix N x`, for `x = (face, i, j) : Fin 12 × Fin N × Fin N`, with `i` counted to the
+  north-east and `j` to the north-west as in HEALPix: the pixel on one
   turn of the sphere (longitudes `[0, 2π)`), the points some `2π`-translate of
   which lies in the canonical cell of `x`.
   - `volume_spix`: each has area `4π / (12 N²)`;
@@ -421,9 +422,11 @@ abbrev PixelId (N : ℕ) := Fin 12 × Fin N × Fin N
 theorem card_pixelId (N : ℕ) : Fintype.card (PixelId N) = 12 * N ^ 2 := by
   simp [Fintype.card_prod, sq]
 
-/-- The canonical cell of a pixel identifier. -/
+/-- The canonical cell of a pixel identifier `(f, i, j)`. The index `i` counts to the north-east,
+as the first diagonal coordinate does. The index `j` counts to the north-west, against the second
+diagonal coordinate, which grows to the south-east. -/
 def canon (N : ℕ) (x : PixelId N) : ℤ × ℤ :=
-  (N * baseM x.1 + ((x.2.1 : ℕ) : ℤ), N * baseN x.1 + ((x.2.2 : ℕ) : ℤ))
+  (N * baseM x.1 + ((x.2.1 : ℕ) : ℤ), N * baseN x.1 + ((N : ℤ) - 1 - ((x.2.2 : ℕ) : ℤ)))
 
 theorem mul_add_ediv {N : ℕ} (hN : 0 < N) (m : ℤ) {i : ℤ} (h0 : 0 ≤ i) (h1 : i < N) :
     ((N : ℤ) * m + i) / N = m := by
@@ -435,7 +438,7 @@ theorem valid_canon {N : ℕ} (hN : 0 < N) (x : PixelId N) : Valid N (canon N x)
   have hj := x.2.2.isLt
   have hf := x.1.isLt
   rw [Valid, canon, mul_add_ediv hN _ (by positivity) (by exact_mod_cast hi),
-    mul_add_ediv hN _ (by positivity) (by exact_mod_cast hj), abs_le]
+    mul_add_ediv hN _ (by omega) (by omega), abs_le]
   rcases base_cases x.1 with ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ <;> omega
 
 theorem mul_add_inj {N : ℕ} (hN : 0 < N) {a b i j : ℤ} (hi0 : 0 ≤ i) (hi1 : i < N) (hj0 : 0 ≤ j)
@@ -458,7 +461,8 @@ theorem canon_inj {N : ℕ} (hN : 0 < N) {x y : PixelId N} {n m : ℤ}
     (i := ((i : ℕ) : ℤ)) (j := ((i' : ℕ) : ℤ)) (by positivity) (by exact_mod_cast hi) (by positivity) (by exact_mod_cast hi')
     (by linear_combination h1)
   obtain ⟨eb, ej⟩ := mul_add_inj hN (a := baseN f + 4 * n) (b := baseN f' + 4 * m)
-    (i := ((j : ℕ) : ℤ)) (j := ((j' : ℕ) : ℤ)) (by positivity) (by exact_mod_cast hj) (by positivity) (by exact_mod_cast hj')
+    (i := (N : ℤ) - 1 - ((j : ℕ) : ℤ)) (j := (N : ℤ) - 1 - ((j' : ℕ) : ℤ)) (by omega) (by omega)
+    (by omega) (by omega)
     (by linear_combination h2)
   have hf := f.isLt
   have hf' := f'.isLt
@@ -466,7 +470,7 @@ theorem canon_inj {N : ℕ} (hN : 0 < N) {x y : PixelId N} {n m : ℤ}
     rcases base_cases f with ⟨a0, a1, a2⟩ | ⟨a0, a1, a2⟩ | ⟨a0, a1, a2⟩ <;>
     rcases base_cases f' with ⟨b0, b1, b2⟩ | ⟨b0, b1, b2⟩ | ⟨b0, b1, b2⟩ <;> omega
   have hii : (i : ℕ) = i' := by exact_mod_cast ei
-  have hjj : (j : ℕ) = j' := by exact_mod_cast ej
+  have hjj : (j : ℕ) = j' := by omega
   rw [Fin.ext hff, Fin.ext hii, Fin.ext hjj]
 
 /-- Every valid cell is a `2π`-translate of exactly one canonical cell. -/
@@ -487,7 +491,7 @@ theorem exists_canon {N : ℕ} (hN : 0 < N) {I J : ℤ} (hv : Valid N I J) :
   generalize hfz : 4 * (1 - (m - n)) + min m n % 4 = fz
   have hfz0 : 0 ≤ fz := by omega
   have hfz1 : fz < 12 := by omega
-  refine ⟨(⟨fz.toNat, by omega⟩, ⟨(I % N).toNat, by omega⟩, ⟨(J % N).toNat, by omega⟩), t, ?_, ?_⟩
+  refine ⟨(⟨fz.toNat, by omega⟩, ⟨(I % N).toNat, by omega⟩, ⟨((N : ℤ) - 1 - J % N).toNat, by omega⟩), t, ?_, ?_⟩
   · have hfc : ((fz.toNat : ℕ) : ℤ) = fz := Int.toNat_of_nonneg hfz0
     have hb : baseM ⟨fz.toNat, by omega⟩ = m - 4 * t := by
       rcases base_cases ⟨fz.toNat, by omega⟩ with ⟨a0, a1, a2⟩ | ⟨a0, a1, a2⟩ | ⟨a0, a1, a2⟩ <;>
@@ -506,7 +510,7 @@ theorem exists_canon {N : ℕ} (hN : 0 < N) {I J : ℤ} (hv : Valid N I J) :
         first
         | (rw [min_eq_left (by omega)] at ht hfz; omega)
         | (rw [min_eq_right (by omega)] at ht hfz; omega)
-    simp only [canon, hb, Int.toNat_of_nonneg hj0]
+    simp only [canon, hb, Int.toNat_of_nonneg (by omega : (0 : ℤ) ≤ (N : ℤ) - 1 - J % N)]
     linear_combination -hJ
 
 /-- **The pixel `x` on the sphere**: the points of one turn of the cylinder
@@ -620,9 +624,10 @@ theorem spix_subset_parent {M N : ℕ} (hM : M = 2 * N) (x : PixelId M) (y : Pix
   have hc2 : (canon (2 * N) x).2 / 2 = (canon N y).2 := by
     simp only [canon, hf, hj]
     push_cast
-    rw [show (2 * (N : ℤ) * baseN x.1 + ((x.2.2 : ℕ) : ℤ)) = ((x.2.2 : ℕ) : ℤ) +
-      (N * baseN x.1) * 2 by ring, Int.add_mul_ediv_right _ _ (by norm_num)]
-    ring
+    rw [show (2 * (N : ℤ) * baseN x.1 + (2 * (N : ℤ) - 1 - ((x.2.2 : ℕ) : ℤ))) =
+      (2 * (N : ℤ) - 1 - ((x.2.2 : ℕ) : ℤ)) + (N * baseN x.1) * 2 by ring,
+      Int.add_mul_ediv_right _ _ (by norm_num)]
+    omega
   intro p hp
   refine ⟨hp.1, ?_⟩
   obtain ⟨n, hn⟩ := mem_iUnion.1 hp.2

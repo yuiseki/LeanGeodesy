@@ -199,25 +199,32 @@ variable {σ : Type*}
 
 /-- How many parts each symbol has, given the symbols before. -/
 structure Model (σ : Type*) where
+  /-- Which symbols can come next.  A stream may mix alphabets, such as numbers and single bits. -/
+  ok : List σ → σ → Prop
   /-- The parts before those of a symbol. -/
   cum : List σ → σ → ℕ
   /-- The parts of a symbol. -/
   freq : List σ → σ → ℕ
   /-- All parts. -/
   tot : List σ → ℕ
-  freq_pos : ∀ h s, 0 < freq h s
-  le_tot : ∀ h s, cum h s + freq h s ≤ tot h
+  freq_pos : ∀ h s, ok h s → 0 < freq h s
+  le_tot : ∀ h s, ok h s → cum h s + freq h s ≤ tot h
   tot_le : ∀ h, tot h ≤ 2 ^ 16
   /-- No part belongs to two symbols. -/
-  disj : ∀ h s s', s ≠ s' → cum h s + freq h s ≤ cum h s' ∨ cum h s' + freq h s' ≤ cum h s
+  disj : ∀ h s s', ok h s → ok h s' → s ≠ s' → cum h s + freq h s ≤ cum h s' ∨ cum h s' + freq h s' ≤ cum h s
 
 variable (M : Model σ)
+
+/-- Every symbol of the list may come where it comes. -/
+def Model.Ok : List σ → List σ → Prop
+  | _, [] => True
+  | h, s :: ss => M.ok h s ∧ Model.Ok (h ++ [s]) ss
 
 /-- What the writer writes for the symbols `ss` after the symbols `h`. -/
 inductive Enc : List σ → List σ → ℕ → ℕ → List ℕ → Prop
   | nil {h : List σ} {low range : ℕ} : Enc h [] low range (bytes4 low)
   | cons {h ss : List σ} {s : σ} {low range l r : ℕ} {out rest : List ℕ} :
-      Shift (low + M.cum h s * (range / M.tot h)) (M.freq h s * (range / M.tot h)) out l r →
+      M.ok h s → Shift (low + M.cum h s * (range / M.tot h)) (M.freq h s * (range / M.tot h)) out l r →
       Enc (h ++ [s]) ss l r rest → Enc h (s :: ss) low range (out ++ rest)
 
 /-- What the reader finds in the bytes: at each symbol it looks for the one whose parts hold
@@ -225,23 +232,23 @@ inductive Enc : List σ → List σ → ℕ → ℕ → List ℕ → Prop
 inductive Dec : List σ → List σ → ℕ → ℕ → List ℕ → Prop
   | nil {h : List σ} {low range : ℕ} {inp : List ℕ} : Dec h [] low range inp
   | cons {h ss : List σ} {s : σ} {low range l r : ℕ} {out inp : List ℕ} :
-      M.cum h s ≤ (head4 inp - low) / (range / M.tot h) →
+      M.ok h s → M.cum h s ≤ (head4 inp - low) / (range / M.tot h) →
       (head4 inp - low) / (range / M.tot h) < M.cum h s + M.freq h s →
       Shift (low + M.cum h s * (range / M.tot h)) (M.freq h s * (range / M.tot h)) out l r →
       Dec (h ++ [s]) ss l r (inp.drop out.length) → Dec h (s :: ss) low range inp
 
 /-- The share of a symbol is a valid interval inside the old one. -/
-theorem share_spec {h : List σ} {s : σ} {low range : ℕ} (hi : Inv low range) :
+theorem share_spec {h : List σ} {s : σ} {low range : ℕ} (hk : M.ok h s) (hi : Inv low range) :
     0 < range / M.tot h ∧
       Pre (low + M.cum h s * (range / M.tot h)) (M.freq h s * (range / M.tot h)) ∧
       M.cum h s * (range / M.tot h) + M.freq h s * (range / M.tot h) ≤ range := by
   obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hi
-  have ht : 0 < M.tot h := lt_of_lt_of_le (M.freq_pos h s) ((Nat.le_add_left _ _).trans (M.le_tot h s))
+  have ht : 0 < M.tot h := lt_of_lt_of_le (M.freq_pos h s hk) ((Nat.le_add_left _ _).trans (M.le_tot h s hk))
   have hq : 0 < range / M.tot h := Nat.div_pos ((M.tot_le h).trans h4) ht
   have hle : M.cum h s * (range / M.tot h) + M.freq h s * (range / M.tot h) ≤ range := by
     rw [← Nat.add_mul]
-    exact (Nat.mul_le_mul_right _ (M.le_tot h s)).trans (Nat.mul_div_le range (M.tot h))
-  have hf : 0 < M.freq h s * (range / M.tot h) := Nat.mul_pos (M.freq_pos h s) hq
+    exact (Nat.mul_le_mul_right _ (M.le_tot h s hk)).trans (Nat.mul_div_le range (M.tot h))
+  have hf : 0 < M.freq h s * (range / M.tot h) := Nat.mul_pos (M.freq_pos h s hk) hq
   refine ⟨hq, ⟨hf, by omega, fun e => ?_⟩, hle⟩
   have := h3 (by omega)
   omega
@@ -257,8 +264,8 @@ theorem enc_mem {h ss : List σ} {low range : ℕ} {out : List ℕ} (hi : Inv lo
     refine ⟨by omega, fun x hx => ?_, by simp [bytes4]⟩
     simp only [bytes4, List.mem_cons, List.not_mem_nil, or_false] at hx
     omega
-  | cons hs _ ih =>
-    obtain ⟨-, h2, h3⟩ := share_spec M hi
+  | cons hk hs _ ih =>
+    obtain ⟨-, h2, h3⟩ := share_spec M hk hi
     obtain ⟨i1, i2, i3⟩ := ih (inv_of_shift h2 hs)
     obtain ⟨⟨m1, m2⟩, m3⟩ := mem_of_shift h2 hs i3 i2 i1
     exact ⟨by omega, m3, by rw [List.length_append]; omega⟩
@@ -268,12 +275,12 @@ theorem dec_of_enc {h ss : List σ} {low range : ℕ} {out : List ℕ} (hi : Inv
     (H : Enc M h ss low range out) : Dec M h ss low range out := by
   induction H with
   | nil => exact .nil
-  | cons hs H ih =>
-    obtain ⟨h1, h2, h3⟩ := share_spec M hi
+  | cons hk hs H ih =>
+    obtain ⟨h1, h2, h3⟩ := share_spec M hk hi
     have hinv := inv_of_shift h2 hs
     obtain ⟨i1, i2, i3⟩ := enc_mem M hinv H
     obtain ⟨⟨m1, m2⟩, -⟩ := mem_of_shift h2 hs i3 i2 i1
-    refine .cons ?_ ?_ hs ?_
+    refine .cons hk ?_ ?_ hs ?_
     · rw [Nat.le_div_iff_mul_le h1]; omega
     · rw [Nat.div_lt_iff_lt_mul h1, Nat.add_mul]; omega
     · rw [List.drop_left]
@@ -285,28 +292,28 @@ theorem dec_unique {h ss ss' : List σ} {low range : ℕ} {inp : List ℕ}
     (hl : ss.length = ss'.length) : ss = ss' := by
   induction H generalizing ss' with
   | nil => exact (List.length_eq_zero_iff.1 hl.symm).symm
-  | @cons h ss s low range l r out inp a b hs _ ih =>
+  | @cons h ss s low range l r out inp hk a b hs _ ih =>
     cases H' with
     | nil => simp at hl
-    | @cons _ ss' s' _ _ l' r' out' _ a' b' hs' H' =>
+    | @cons _ ss' s' _ _ l' r' out' _ hk' a' b' hs' H' =>
       have e : s = s' := by
         by_contra hne
-        rcases M.disj h s s' hne with h | h <;> omega
+        rcases M.disj h s s' hk hk' hne with h | h <;> omega
       subst e
       obtain ⟨rfl, rfl, rfl⟩ := shift_unique hs hs'
       rw [ih H' (by simpa using hl)]
 
-/-- **Something is written for every list of symbols.** -/
-theorem exists_enc (ss : List σ) : ∀ (h : List σ) {low range : ℕ}, Inv low range →
+/-- **Something is written for every list of symbols that may come.** -/
+theorem exists_enc (ss : List σ) : ∀ (h : List σ) {low range : ℕ}, M.Ok h ss → Inv low range →
     ∃ out, Enc M h ss low range out := by
   induction ss with
-  | nil => exact fun h _ _ _ => ⟨_, .nil⟩
+  | nil => exact fun h _ _ _ _ => ⟨_, .nil⟩
   | cons s ss ih =>
-    intro h low range hi
-    obtain ⟨-, h2, -⟩ := share_spec M (h := h) (s := s) hi
+    intro h low range ⟨hk, hks⟩ hi
+    obtain ⟨-, h2, -⟩ := share_spec M (h := h) (s := s) hk hi
     obtain ⟨out, l, r, hs⟩ := exists_shift h2
-    obtain ⟨rest, H⟩ := ih (h ++ [s]) (inv_of_shift h2 hs)
-    exact ⟨_, .cons hs H⟩
+    obtain ⟨rest, H⟩ := ih (h ++ [s]) hks (inv_of_shift h2 hs)
+    exact ⟨_, .cons hk hs H⟩
 
 /-- **Nothing is lost**: two lists of as many symbols that are written alike are the same. -/
 theorem enc_injective {ss ss' : List σ} {out : List ℕ} (hl : ss.length = ss'.length)

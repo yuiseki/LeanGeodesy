@@ -709,7 +709,8 @@ is treated as a map projection of the coordinates `(λ, z)`, `z = sin φ`.
   pairwise disjoint and cover the sphere without its poles
   (`pairwise_disjoint_spix`, `iUnion_spix`), and their areas add up to `4π`
   (`sum_volume_spix`).
-- Hierarchy and NESTED numbering. A pixel at resolution `2N` lies in the pixel
+- Hierarchy and NESTED numbering. In `(face, i, j)` the index `i` counts to the
+  north-east and `j` to the north-west, as in HEALPix. A pixel at resolution `2N` lies in the pixel
   with the same face and halved indices (`spix_subset_parent`). For `N = 2^k`
   the NESTED index `face · 4^k + morton(i, j)`, with the Morton code of
   `Tiles.Morton`, is a bijection onto `Fin (12 · 4^k)` (`nestEquiv`,
@@ -720,6 +721,19 @@ is treated as a map projection of the coordinates `(λ, z)`, `z = sin φ`.
   give distinct latitudes (`ring_z_injective`), and `I - J` ranges over the
   `4N - 1` integers strictly between `-2N` and `2N` (`exists_valid_iff`,
   `card_rings`).
+- Coordinates inside a face (`HEALPix.Face`). `facePoint f x y` is the point of
+  the plane at `(x, y)` in the unit square of face `f`; the closed formulas of
+  programs are the inverse projection there (`faceZ_eq`, `faceLon_eq`).
+  Every point but the poles has exactly one face and place with `0 ≤ x < 1`,
+  `0 < y ≤ 1` (`exists_unique_face`), and pixel `(f, i, j)` is
+  `i/N ≤ x < (i+1)/N`, `j/N < y ≤ (j+1)/N` (`mem_spix_iff`). The rule
+  `0 ≤ x < 1`, `0 ≤ y < 1` is not a partition: the meridians between the faces
+  of the north cap are in no face (`halfOpen_misses`), those of the south cap
+  in two (`halfOpen_overlaps`). A program that rounds `y` down differs from
+  the pixels here exactly on the lines between two rows (`floorRow_eq_iff`).
+  The 24 edges between faces match with the same parameter (`glue_north`,
+  `glue_south`, `glue_north_equator`, `glue_equator_south` and their primed
+  forms), and have no area (`volume_edges`).
 
 Not covered: the RING numbering scheme, the number of pixels on each ring,
 the equal spacing of pixel centres in longitude along a ring, and the
@@ -1034,11 +1048,17 @@ other file refers to the labels.
 | `LeanGeodesy/CRS/Transformation.lean` | Transformations between geographic CRSs through ECEF |
 | `LeanGeodesy/CRS/EPSG.lean` | `EPSG:4326` and `EPSG:3857` as labels, used by no proof |
 | `LeanGeodesy/AuthalicLatitude.lean` | The authalic latitude: Snyder's `q` and its derivative, monotone and bijective, equal areas of zones, the hat-box theorem of the ellipsoid (`ellipsoidArea_eq_volume_image`), HEALPix pixels of equal area on the ellipsoid (`ellipsoidArea_pixel`), Newton's step back. Convergence of the iteration and rounding are not treated |
+| `LeanGeodesy/AuthalicShift.lean` | How far the authalic latitude is from the geodetic one: a bound for every ellipsoid (`authalicLat_shift`), below `0.0023` radians on WGS84 and GRS80 (`authalicLat_shift_earth`). The difference between the authalic latitudes of the two is not treated |
 | `LeanGeodesy/ConformalLatitude.lean` | Web Mercator's height from the sine (`mercatorY_eq_half_log_sin`); the isometric latitude, its derivative `M / (N cos φ)` and bijectivity; the conformal latitude as programs compute it (`conformalTan_eq`), its derivative and Newton's step |
 | `LeanGeodesy/Tiles/PaddedRange.lean` | Tile ranges with a margin shrink from zoom to zoom: inside at the last zoom means inside at all before, outside at one zoom means outside at all later |
 | `LeanGeodesy/Tiles/GlobalId.lean` | One number for a tile of any zoom: injective, without gaps, parents; PMTiles (one face, Hilbert) and EqualTiles (twelve faces, Morton), 64-bit bound |
+| `LeanGeodesy/Tiles/Parts.lean` | Numbers `4 · 4^k + n` unique over all orders, below `2^53` up to order `24` (`nested_lt_iff`); a face split into files by its tiles of one order: each tile and its children in exactly one (`part_unique`, `part_children`); pixels as cells of a finer order |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
 | `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |
 | `LeanGeodesy/Elevation/RangeCoder.lean` | The carry-less range coder with adaptive models: the loop ends, the code stays in the interval, decoding finds exactly the symbols written |
+| `LeanGeodesy/Elevation/Predict.lean` | Predicting a tile from an ancestor: which one and which part of it, the offsets from the base-4 digits (`offset_eq`), each pixel read at its own place (`sample_place`), weights as multiples of `1 / 2^(g+1)`, tiles that are left out (`omitted_le`), orders that are held |
+| `LeanGeodesy/Elevation/Exact.lean` | Stretching and rounding in 53 binary digits is exact when the height step is a power of two (`bilinear_exact`, `predict_exact`, `mean_exact`); other steps `1/d` have no exact form (`rep_inv_iff`), and storing in 32 bits changes a prediction (`tenth_differs`). Too large and too small numbers are not treated |
+| `LeanGeodesy/Elevation/Neighbours.lean` | The gradient-adjusted prediction of CALIC: depends only on the shape (`predict_add`), exact on level ground, a whole number of sixteenths before rounding; the twelve contexts |
+| `LeanGeodesy/Elevation/AdaptiveModel.lean` | The adaptive tables, escape symbol and gamma codes of `hpxd` version 4 as a model of the range coder (`hpxdModel`), reading back and injectivity for a whole tile, and the error bound with predictions from decoded neighbours |
 | `LeanGeodesy/Axioms.lean` | Axiom audit of the main theorems |

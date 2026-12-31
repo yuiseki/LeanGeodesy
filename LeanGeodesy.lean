@@ -62,6 +62,7 @@ import LeanGeodesy.Spherical.Certificate
 import LeanGeodesy.HEALPix.Basic
 import LeanGeodesy.HEALPix.EqualArea
 import LeanGeodesy.HEALPix.Pixel
+import LeanGeodesy.HEALPix.Face
 import LeanGeodesy.Tiles.Morton3D
 import LeanGeodesy.S2.Cube
 import LeanGeodesy.S2.CellId
@@ -94,10 +95,16 @@ import LeanGeodesy.Spherical.LeapsInBounds
 import LeanGeodesy.Spherical.IsoscelesArea
 import LeanGeodesy.Spherical.IsoscelesGeometry
 import LeanGeodesy.AuthalicLatitude
+import LeanGeodesy.AuthalicShift
 import LeanGeodesy.ConformalLatitude
 import LeanGeodesy.Tiles.PaddedRange
 import LeanGeodesy.Tiles.GlobalId
+import LeanGeodesy.Tiles.Parts
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB
 import LeanGeodesy.Elevation.RangeCoder
+import LeanGeodesy.Elevation.Predict
+import LeanGeodesy.Elevation.Exact
+import LeanGeodesy.Elevation.Neighbours
+import LeanGeodesy.Elevation.AdaptiveModel

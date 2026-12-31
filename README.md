@@ -110,6 +110,10 @@ A selection; [docs/REFERENCE.md](docs/REFERENCE.md) lists everything.
 | Tile numbers through all zooms (PMTiles, EqualTiles) are used once each and leave no gaps | `globalId_injective`, `exists_globalId`, `pmtilesId_injective`, `equalTilesId_injective` |
 | Elevations stored as differences: the error stays within the tolerance at every level when predictions come from decoded tiles, and grows without bound when they come from the originals | `abs_height_sub_le`, `abs_chain_le`, `openLoop_error` |
 | A carry-less range coder with adaptive models gives back exactly the symbols written | `RangeCoder.dec_of_enc`, `RangeCoder.enc_injective` |
+| HEALPix faces in the coordinates `(x, y)` of the unit square: every point but the poles has one place with `0 ≤ x < 1`, `0 < y ≤ 1`; with `0 ≤ y < 1` instead, four meridians of the north cap are in no face and those of the south cap in two; the 24 edges match point by point | `exists_unique_face`, `halfOpen_misses`, `halfOpen_overlaps`, `glue_north` |
+| The adaptive tables of the `hpxd` elevation format stay within what the range coder allows, and what is written for a tile determines all its numbers | `Adaptive.sum_bump_le`, `Adaptive.write_injective` |
+| Elevation tiles are predicted from an ancestor at the right place, without rounding errors when the height step is a power of two; with steps of a tenth, 32 and 64 bits disagree | `Predict.sample_place`, `Exact.bilinear_exact`, `Exact.mean_exact`, `Exact.tenth_differs` |
+| The authalic latitude is never farther from the equator than the geodetic one, and on the Earth by less than `0.0023` radians nearer | `authalicLat_shift`, `authalicLat_shift_earth` |
 
 ## What map projections keep and distort
 
