@@ -121,6 +121,12 @@ import LeanGeodesy.MapLibre.Reader
 import LeanGeodesy.MapLibre.Blocks
 import LeanGeodesy.MapLibre.Stream
 import LeanGeodesy.MapLibre.Layer
+import LeanGeodesy.MapLibre.Trees
+import LeanGeodesy.MapLibre.Predicted
+import LeanGeodesy.MapLibre.Lanes
+import LeanGeodesy.MapLibre.Flow
+import LeanGeodesy.MapLibre.Layer2
+import LeanGeodesy.MapLibre.Store
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

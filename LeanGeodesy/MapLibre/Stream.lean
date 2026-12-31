@@ -131,12 +131,12 @@ theorem wordBytes_ne_nil (hb : 0 < b) (y : Each) (v : BitVec (8 * b)) : wordByte
 /-- **The bytes hold these words.**  Blocks are for words of 32 bits only. -/
 def IsWords : Layout → List (BitVec (8 * b)) → List ℕ → Prop
   | .each y, ws, w => w = ws.flatMap (wordBytes y)
-  | .blocks, ws, w => b = 4 ∧ IsPacked (ws.map BitVec.toNat) w
+  | .blocks, ws, w => b = 4 ∧ IsPacked formOne (ws.map BitVec.toNat) w
 
 /-- Read them. -/
 def readWords (b : ℕ) : Layout → List ℕ → Option (List (BitVec (8 * b)))
   | .each y, w => untilEnd (readWord b y) w.length w
-  | .blocks, w => if b = 4 then (readPacked w).bind fun l =>
+  | .blocks, w => if b = 4 then (readPacked formOne w).bind fun l =>
       l.mapM fun n => if n < 2 ^ (8 * b) then some (BitVec.ofNat _ n) else none else none
 
 theorem mapM_toNat {w : ℕ} (ws : List (BitVec w)) :
@@ -155,7 +155,7 @@ theorem readWords_of (hb : 0 < b) {y : Layout} {ws : List (BitVec (8 * b))} {w :
     exact untilEnd_flatMap _ (fun a _ => gives_word y a) (fun a _ => wordBytes_ne_nil hb y a) _ le_rfl
   | blocks =>
     obtain ⟨h4, h⟩ := h
-    rw [readWords, ite_eq_left h4, readPacked_of h, Option.bind_some, mapM_toNat]
+    rw [readWords, ite_eq_left h4, readPacked_of formOne_good h, Option.bind_some, mapM_toNat]
 
 /-- The lowest two bits of a coding. -/
 def Layout.code : Layout → ℕ

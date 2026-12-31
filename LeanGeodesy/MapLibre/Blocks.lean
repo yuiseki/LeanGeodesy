@@ -1,12 +1,12 @@
 import LeanGeodesy.MapLibre.Reader
 
 /-!
-# FastPFOR as version 1 of MapLibre Tile uses it
+# FastPFOR as MapLibre Tile uses it
 
-Numbers below `2^32` are stored in blocks of 256.  A block keeps the lowest bits of each number, at a
-width that suits most of them; the bits above it, for the few numbers that need more, are stored
-apart.  At most 256 blocks form a page, which shares the lists of these higher bits.  Less than one
-block is left at the end and is stored in groups of seven bits.
+Numbers are stored in blocks, of 256 in version 1 and of 128 in version 2; a `Form` says what differs.  A block
+keeps the lowest bits of each number, at a width that suits most of them; the bits above it, for the few numbers
+that need more, are stored apart.  At most 65536 numbers form a page, which shares the lists of these higher bits.
+Less than one block is left at the end and is stored in groups of seven bits.
 
 * `readPacked_of`: **the numbers are read back, whatever width and exceptions were chosen for each block.**
 * `pack_append`: packing a block at once is the same as packing it 32 numbers at a time.
@@ -211,9 +211,84 @@ theorem readLast_of (l : List ℕ) : readLast 1 0 (wordsToBytes (bytesToWords (l
   | cons n l ih =>
     rw [List.flatMap_cons, List.append_assoc, readLast_writeLast, ih, Nat.zero_add, Nat.one_mul]
 
+/-! ### Forms -/
+
+/-- What the two versions of the format do differently: how many numbers a block has, how many blocks a page has,
+how many words mark the lists (32 numbers of bits each), how a block and a list are packed, and the order of
+the bytes in a word. -/
+structure Form where
+  size : ℕ
+  page : ℕ
+  maps : ℕ
+  pack : ℕ → List ℕ → List ℕ
+  unpack : ℕ → List ℕ → List ℕ
+  packMore : ℕ → List ℕ → List ℕ
+  unpackMore : ℕ → ℕ → List ℕ → List ℕ
+  order : List ℕ → List ℕ
+
+/-- How many bits a number may have. -/
+def Form.wide (F : Form) : ℕ := 32 * F.maps
+
+/-- What is needed of a form. -/
+structure Form.Good (F : Form) : Prop where
+  size_pos : 0 < F.size
+  size_le : F.size ≤ 256
+  page_size : F.page * F.size = 65536
+  maps_pos : 0 < F.maps
+  maps_le : F.maps ≤ 2
+  pack_length : ∀ k l, k ≤ F.wide → l.length = F.size → (F.pack k l).length = F.size * k / 32
+  pack_lt : ∀ k l, ∀ w ∈ F.pack k l, w < 2 ^ 32
+  unpack_pack : ∀ k l, k ≤ F.wide → l.length = F.size → (∀ a ∈ l, a < 2 ^ k) → F.unpack k (F.pack k l) = l
+  more_length : ∀ k l, k ≤ F.wide → (F.packMore k l).length = packedSize k l.length
+  more_lt : ∀ k l, ∀ w ∈ F.packMore k l, w < 2 ^ 32
+  unpack_more : ∀ k l, k ≤ F.wide → (∀ a ∈ l, a < 2 ^ k) → F.unpackMore k l.length (F.packMore k l) = l
+  order_order : ∀ l, F.order (F.order l) = l
+  order_length : ∀ l, (F.order l).length = l.length
+
+theorem Form.Good.page_pos {F : Form} (hF : F.Good) : 0 < F.page := by
+  have := hF.page_size
+  rcases Nat.eq_zero_or_pos F.page with h | h
+  · rw [h, Nat.zero_mul] at this; omega
+  · exact h
+
+theorem Form.Good.wide_le {F : Form} (hF : F.Good) : F.wide ≤ 64 := by
+  have := hF.maps_le; rw [Form.wide]; omega
+
+/-- Version 1: blocks of 256 numbers of 32 bits, packed one after the other, and the highest byte first. -/
+def formOne : Form where
+  size := 256
+  page := 256
+  maps := 1
+  pack := packBits
+  unpack k := unpackBits k 256
+  packMore := packBits
+  unpackMore := unpackBits
+  order := List.reverse
+
+theorem formOne_good : formOne.Good where
+  size_pos := by decide
+  size_le := le_rfl
+  page_size := rfl
+  maps_pos := by decide
+  maps_le := by decide
+  pack_length k l _ h := by
+    change (packBits k l).length = 256 * k / 32
+    rw [packBits_length, h]; change (256 * k + 31) / 32 = _; omega
+  pack_lt := packBits_lt
+  unpack_pack k l _ h h' := by
+    have := unpackBits_packBits h'
+    rwa [h] at this
+  more_length k l _ := packBits_length k l
+  more_lt := packBits_lt
+  unpack_more _ _ _ h := unpackBits_packBits h
+  order_order := List.reverse_reverse
+  order_length _ := List.length_reverse
+
+variable {F : Form}
+
 /-! ### Blocks -/
 
-/-- A block of 256 numbers with the choices of the writer: the width of the lowest bits, and the places
+/-- A block of numbers with the choices of the writer: the width of the lowest bits, and the places
 of the numbers that need more, up to `high` bits more. -/
 structure Block where
   width : ℕ
@@ -223,14 +298,14 @@ structure Block where
 
 /-- **The choices suit the numbers.**  When one more bit is enough, it is not stored, as it can only be
 one. -/
-structure Block.Good (b : Block) : Prop where
-  size : b.values.length = 256
-  width_le : b.width ≤ 32
-  high_le : b.places ≠ [] → 1 ≤ b.high ∧ b.width + b.high ≤ 32
+structure Block.Good (F : Form) (b : Block) : Prop where
+  size : b.values.length = F.size
+  width_le : b.width ≤ F.wide
+  high_le : b.places ≠ [] → 1 ≤ b.high ∧ b.width + b.high ≤ F.wide
   nodup : b.places.Nodup
-  few : b.places.length < 256
-  places_lt : ∀ p ∈ b.places, p < 256
-  low : ∀ i < 256, i ∉ b.places → b.values.getD i 0 < 2 ^ b.width
+  few : b.places.length < F.size
+  places_lt : ∀ p ∈ b.places, p < F.size
+  low : ∀ i < F.size, i ∉ b.places → b.values.getD i 0 < 2 ^ b.width
   above : ∀ p ∈ b.places, b.values.getD p 0 / 2 ^ b.width < 2 ^ b.high
   one : ∀ p ∈ b.places, b.high = 1 → b.values.getD p 0 / 2 ^ b.width = 1
 
@@ -238,7 +313,7 @@ structure Block.Good (b : Block) : Prop where
 def Block.highs (b : Block) : List ℕ := b.places.map fun p => b.values.getD p 0 / 2 ^ b.width
 
 /-- The words with the lowest bits. -/
-def Block.lows (b : Block) : List ℕ := packBits b.width (b.values.map (· % 2 ^ b.width))
+def Block.lows (F : Form) (b : Block) : List ℕ := F.pack b.width (b.values.map (· % 2 ^ b.width))
 
 /-- The bytes that describe the block. -/
 def Block.about (b : Block) : List ℕ :=
@@ -248,13 +323,13 @@ def Block.about (b : Block) : List ℕ :=
 def Block.head (b : Block) : ℕ × ℕ × List ℕ := (b.width, if b.places = [] then 0 else b.high, b.places)
 
 /-- Read the bytes that describe a block. -/
-def readAbout : Reader (ℕ × ℕ × List ℕ) := andThen byte fun w => andThen byte fun n =>
-  if w ≤ 32 then
+def readAbout (F : Form) : Reader (ℕ × ℕ × List ℕ) := andThen byte fun w => andThen byte fun n =>
+  if w ≤ F.wide then
     if n = 0 then give (w, 0, []) else andThen byte fun m => andThen (takeN n) fun ps =>
-      check (if w < m ∧ m ≤ 32 ∧ ps.Nodup ∧ ∀ p ∈ ps, p < 256 then some (w, m - w, ps) else none)
+      check (if w < m ∧ m ≤ F.wide ∧ ps.Nodup ∧ ∀ p ∈ ps, p < F.size then some (w, m - w, ps) else none)
   else fun _ => none
 
-theorem gives_about {b : Block} (h : b.Good) : Gives readAbout b.about b.head := by
+theorem gives_about {b : Block} (h : b.Good F) : Gives (readAbout F) b.about b.head := by
   refine (gives_byte _).andThen ((gives_byte _).andThen ?_)
   rw [ite_eq_left h.width_le, Block.head]
   by_cases h0 : b.places = []
@@ -265,8 +340,8 @@ theorem gives_about {b : Block} (h : b.Good) : Gives readAbout b.about b.head :=
     rw [ite_eq_left ⟨by omega, h2, h.nodup, h.places_lt⟩, Nat.add_sub_cancel_left]
 
 /-- Add the higher bits at their places. -/
-def patch (w : ℕ) (l : List ℕ) (e : List (ℕ × ℕ)) : List ℕ :=
-  (List.range 256).map fun i => l.getD i 0 + 2 ^ w * (e.lookup i).getD 0
+def patch (size w : ℕ) (l : List ℕ) (e : List (ℕ × ℕ)) : List ℕ :=
+  (List.range size).map fun i => l.getD i 0 + 2 ^ w * (e.lookup i).getD 0
 
 theorem lookup_zip_map (ps : List ℕ) (f : ℕ → ℕ) (i : ℕ) :
     (ps.zip (ps.map f)).lookup i = if i ∈ ps then some (f i) else none := by
@@ -278,10 +353,10 @@ theorem lookup_zip_map (ps : List ℕ) (f : ℕ → ℕ) (i : ℕ) :
     · subst h; simp
     · rw [beq_eq_false_iff_ne.2 h]; simp [h]
 
-theorem patch_block {b : Block} (h : b.Good) :
-    patch b.width (b.values.map (· % 2 ^ b.width)) (b.places.zip b.highs) = b.values := by
+theorem patch_block {b : Block} (h : b.Good F) :
+    patch F.size b.width (b.values.map (· % 2 ^ b.width)) (b.places.zip b.highs) = b.values := by
   refine List.ext_getElem (by simp [patch, h.size]) fun i h1 h2 => ?_
-  have h3 : i < 256 := by rw [← h.size]; exact h2
+  have h3 : i < F.size := by rw [← h.size]; exact h2
   have e : b.values.getD i 0 = b.values[i] := by rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h2]; rfl
   simp only [patch, Block.highs, List.getElem_map, List.getElem_range, lookup_zip_map]
   have e' : (b.values.map (· % 2 ^ b.width)).getD i 0 = b.values[i] % 2 ^ b.width := by
@@ -299,34 +374,35 @@ theorem patch_block {b : Block} (h : b.Good) :
 def arrayOf (bs : List Block) (i : ℕ) : List ℕ :=
   bs.flatMap fun b => if b.places ≠ [] ∧ b.high = i + 1 ∧ i ≠ 0 then b.highs else []
 
-/-- Decode the blocks of a page one after the other; `F` holds the higher bits that are left. -/
-def decodeBlocks : List (ℕ × ℕ × List ℕ) → List ℕ → (ℕ → List ℕ) → Option (List ℕ)
+/-- Decode the blocks of a page one after the other; `H` holds the higher bits that are left. -/
+def decodeBlocks (F : Form) : List (ℕ × ℕ × List ℕ) → List ℕ → (ℕ → List ℕ) → Option (List ℕ)
   | [], ws, _ => if ws = [] then some [] else none
-  | (w, h, ps) :: hs, ws, F => (takeN (8 * w) ws).bind fun r =>
-    (if h = 0 then some ([], F) else if h = 1 then some (ps.map fun _ => 1, F) else
-      (takeN ps.length (F (h - 1))).map fun q => (q.1, Function.update F (h - 1) q.2)).bind fun q =>
-        (decodeBlocks hs r.2 q.2).map (patch w (unpackBits w 256 r.1) (ps.zip q.1) ++ ·)
+  | (w, h, ps) :: hs, ws, H => (takeN (F.size * w / 32) ws).bind fun r =>
+    (if h = 0 then some ([], H) else if h = 1 then some (ps.map fun _ => 1, H) else
+      (takeN ps.length (H (h - 1))).map fun q => (q.1, Function.update H (h - 1) q.2)).bind fun q =>
+        (decodeBlocks F hs r.2 q.2).map (patch F.size w (F.unpack w r.1) (ps.zip q.1) ++ ·)
 
-theorem Block.Good.lows_length {b : Block} (h : b.Good) : b.lows.length = 8 * b.width := by
-  rw [Block.lows, packBits_length, List.length_map, h.size, packedSize]; omega
+theorem Block.Good.lows_length (hF : F.Good) {b : Block} (h : b.Good F) :
+    (b.lows F).length = F.size * b.width / 32 :=
+  hF.pack_length _ _ h.width_le (by rw [List.length_map, h.size])
 
-theorem Block.Good.unpack {b : Block} (h : b.Good) :
-    unpackBits b.width 256 b.lows = b.values.map (· % 2 ^ b.width) := by
-  have := unpackBits_packBits (k := b.width) (l := b.values.map (· % 2 ^ b.width)) (by
-    intro a ha
+theorem Block.Good.unpack (hF : F.Good) {b : Block} (h : b.Good F) :
+    F.unpack b.width (b.lows F) = b.values.map (· % 2 ^ b.width) :=
+  hF.unpack_pack _ _ h.width_le (by rw [List.length_map, h.size]) fun a ha => by
     obtain ⟨x, -, rfl⟩ := List.mem_map.1 ha
-    exact Nat.mod_lt _ (Nat.two_pow_pos _))
-  rwa [List.length_map, h.size] at this
+    exact Nat.mod_lt _ (Nat.two_pow_pos _)
 
-theorem decodeBlocks_of (bs : List Block) (hb : ∀ b ∈ bs, b.Good) :
-    decodeBlocks (bs.map Block.head) (bs.flatMap Block.lows) (arrayOf bs) = some (bs.flatMap Block.values) := by
+theorem decodeBlocks_of (hF : F.Good) (bs : List Block) (hb : ∀ b ∈ bs, b.Good F) :
+    decodeBlocks F (bs.map Block.head) (bs.flatMap (Block.lows F)) (arrayOf bs) = some (bs.flatMap
+        Block.values) := by
   induction bs with
   | nil => rfl
   | cons b bs ih =>
     obtain ⟨h, h'⟩ := List.forall_mem_cons.1 hb
     have ih := ih h'
-    have ht : takeN (8 * b.width) (b.lows ++ bs.flatMap Block.lows) = some (b.lows, bs.flatMap Block.lows) := by
-      rw [← h.lows_length]; exact takeN_append _ _
+    have ht : takeN (F.size * b.width / 32) ((b.lows F) ++ bs.flatMap (Block.lows F)) = some ((b.lows F),
+        bs.flatMap (Block.lows F)) := by
+      rw [← h.lows_length hF]; exact takeN_append _ _
     have key : (if b.head.2.1 = 0 then some ([], arrayOf (b :: bs)) else
         if b.head.2.1 = 1 then some (b.places.map fun _ => 1, arrayOf (b :: bs)) else
           (takeN b.places.length (arrayOf (b :: bs) (b.head.2.1 - 1))).map fun q =>
@@ -355,33 +431,34 @@ theorem decodeBlocks_of (bs : List Block) (hb : ∀ b ∈ bs, b.Good) :
           · rw [hi, Function.update_self]
           · rw [Function.update_of_ne hi, hc, ite_eq_right (by rintro ⟨-, h4, -⟩; omega)]; rfl
     rw [List.map_cons, List.flatMap_cons, List.flatMap_cons]
-    change ((takeN (8 * b.width) _).bind _) = _
+    change ((takeN (F.size * b.width / 32) _).bind _) = _
     rw [ht, Option.bind_some]
     refine (congrArg (fun o => Option.bind o _) key).trans ?_
     rw [Option.bind_some]
     dsimp only
-    rw [ih, h.unpack, Option.map_some, patch_block h]
+    rw [ih, h.unpack hF, Option.map_some, patch_block h]
 
 /-- The lists of higher bits: how many, and their words; empty lists are left out. -/
-def writeArrays : ℕ → List (List ℕ) → List ℕ
+def writeArrays (F : Form) : ℕ → List (List ℕ) → List ℕ
   | _, [] => []
-  | i, a :: as => (if a = [] then [] else [a.length] ++ packBits (i + 1) a) ++ writeArrays (i + 1) as
+  | i, a :: as => (if a = [] then [] else [a.length] ++ F.packMore (i + 1) a) ++ writeArrays F (i + 1) as
 
 /-- Read them; a bit says whether each is there. -/
-def readArrays : ℕ → List Bool → Reader (List (List ℕ))
+def readArrays (F : Form) : ℕ → List Bool → Reader (List (List ℕ))
   | _, [] => give []
   | i, t :: ts => andThen (if t then andThen byte fun n => if n ≤ 65536 then
-      andThen (takeN (packedSize (i + 1) n)) fun w => give (unpackBits (i + 1) n w) else fun _ => none
-      else give []) fun a => andThen (readArrays (i + 1) ts) fun as => give (a :: as)
+      andThen (takeN (packedSize (i + 1) n)) fun w => give (F.unpackMore (i + 1) n w) else fun _ => none
+      else give []) fun a => andThen (readArrays F (i + 1) ts) fun as => give (a :: as)
 
-theorem gives_arrays (as : List (List ℕ)) (i : ℕ)
+theorem gives_arrays (hF : F.Good) (as : List (List ℕ)) (i : ℕ) (hi : i + as.length ≤ F.wide)
     (h : ∀ j a, as[j]? = some a → a.length ≤ 65536 ∧ ∀ x ∈ a, x < 2 ^ (i + j + 1)) :
-    Gives (readArrays i (as.map fun a => decide (a ≠ []))) (writeArrays i as) as := by
+    Gives (readArrays F i (as.map fun a => decide (a ≠ []))) (writeArrays F i as) as := by
   induction as generalizing i with
   | nil => exact gives_give []
   | cons a as ih =>
     obtain ⟨h1, h2⟩ := h 0 a rfl
-    have ih := ih (i + 1) fun j b hj => by
+    rw [List.length_cons] at hi
+    have ih := ih (i + 1) (by omega) fun j b hj => by
       have := h (j + 1) b hj
       rwa [show i + (j + 1) + 1 = i + 1 + j + 1 by omega] at this
     rw [writeArrays, List.map_cons, readArrays]
@@ -391,28 +468,28 @@ theorem gives_arrays (as : List (List ℕ)) (i : ℕ)
     · rw [ite_eq_left (by simp [h0]), ite_eq_right h0]
       refine (gives_byte _).andThen ?_
       rw [ite_eq_left h1]
-      have ht := gives_takeN (packBits (i + 1) a)
-      rw [packBits_length] at ht
-      have := gives_give a
-      rw [← unpackBits_packBits (k := i + 1) (l := a) h2, unpackBits_packBits h2] at this
-      refine Gives.last (f := fun w => give (unpackBits (i + 1) a.length w)) ht ?_
-      rw [unpackBits_packBits h2]; exact gives_give a
+      have ht := gives_takeN (F.packMore (i + 1) a)
+      rw [hF.more_length _ _ (by omega)] at ht
+      refine Gives.last (f := fun w => give (F.unpackMore (i + 1) a.length w)) ht ?_
+      rw [hF.unpack_more _ _ (by omega) h2]; exact gives_give a
 
 /-- The lists of a page. -/
-def arraysOf (bs : List Block) : List (List ℕ) := (List.range 32).map (arrayOf bs)
+def arraysOf (F : Form) (bs : List Block) : List (List ℕ) := (List.range F.wide).map (arrayOf bs)
 
 /-- The words of a page: the lowest bits, the bytes that describe the blocks, and the higher bits. -/
-def writePage (bs : List Block) : List ℕ :=
-  [(bs.flatMap Block.lows).length + 1] ++ (bs.flatMap Block.lows ++
+def writePage (F : Form) (bs : List Block) : List ℕ :=
+  [(bs.flatMap (Block.lows F)).length + 1] ++ (bs.flatMap (Block.lows F) ++
     ([(bs.flatMap Block.about).length] ++ (bytesToWords (bs.flatMap Block.about) ++
-      ([ofBits ((arraysOf bs).map fun a => decide (a ≠ []))] ++ writeArrays 0 (arraysOf bs)))))
+      (digitsOf (2 ^ 32) F.maps (ofBits ((arraysOf F bs).map fun a => decide (a ≠ []))) ++ writeArrays F 0
+          (arraysOf F bs)))))
 
 /-- Read a page of `n` blocks. -/
-def readPage (n : ℕ) : Reader (List ℕ) := andThen byte fun o =>
+def readPage (F : Form) (n : ℕ) : Reader (List ℕ) := andThen byte fun o =>
   if o = 0 then fun _ => none else andThen (takeN (o - 1)) fun ws => andThen byte fun z =>
-    andThen (takeN ((z + 3) / 4)) fun ms => andThen byte fun t => andThen (readArrays 0 (toBits 32 t)) fun as =>
-      check ((times readAbout n ((wordsToBytes ms).take z)).bind fun r =>
-        if r.2 = [] then decodeBlocks r.1 ws fun i => as.getD i [] else none)
+    andThen (takeN ((z + 3) / 4)) fun ms => andThen (takeN F.maps) fun t => andThen (readArrays F 0 (toBits
+        F.wide (ofDigitsOf (2 ^ 32) t))) fun as =>
+      check ((times (readAbout F) n ((wordsToBytes ms).take z)).bind fun r =>
+        if r.2 = [] then decodeBlocks F r.1 ws fun i => as.getD i [] else none)
 
 theorem length_flatMap_le {α : Type*} {f : α → List ℕ} {l : List α} {c : ℕ} (h : ∀ a ∈ l, (f a).length ≤ c) :
     (l.flatMap f).length ≤ l.length * c := by
@@ -423,10 +500,11 @@ theorem length_flatMap_le {α : Type*} {f : α → List ℕ} {l : List α} {c : 
     have := ih h2
     rw [List.flatMap_cons, List.length_append, List.length_cons, Nat.add_mul]; omega
 
-theorem arrayOf_fits {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length ≤ 256) (i : ℕ) :
+theorem arrayOf_fits (hF : F.Good) {bs : List Block} (hb : ∀ b ∈ bs, b.Good F) (hn : bs.length ≤ F.page) (i : ℕ) :
     (arrayOf bs i).length ≤ 65536 ∧ ∀ x ∈ arrayOf bs i, x < 2 ^ (i + 1) := by
   constructor
-  · refine (length_flatMap_le (c := 256) fun b h => ?_).trans (by omega)
+  · refine (length_flatMap_le (c := F.size) fun b h => ?_).trans
+      ((Nat.mul_le_mul_right _ hn).trans hF.page_size.le)
     have := (hb b h).few
     split
     · rw [Block.highs, List.length_map]; omega
@@ -439,9 +517,11 @@ theorem arrayOf_fits {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.leng
       exact hc.2.1 ▸ (hb b h).above p hp
     · simp at hx
 
-theorem about_lt {b : Block} (h : b.Good) : ∀ x ∈ b.about, x < 256 := by
+theorem about_lt (hF : F.Good) {b : Block} (h : b.Good F) : ∀ x ∈ b.about, x < 256 := by
   have h1 := h.width_le
   have h2 := h.few
+  have h3 := hF.wide_le
+  have h4 := hF.size_le
   rw [Block.about]
   intro x hx
   simp only [List.cons_append, List.nil_append, List.mem_cons] at hx
@@ -454,33 +534,38 @@ theorem about_lt {b : Block} (h : b.Good) : ∀ x ∈ b.about, x < 256 := by
       have := h.high_le h0
       rcases List.mem_cons.1 hx with rfl | hx
       · omega
-      · exact h.places_lt x hx
+      · exact (h.places_lt x hx).trans_le h4
 
-theorem gives_page {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length ≤ 256) :
-    Gives (readPage bs.length) (writePage bs) (bs.flatMap Block.values) := by
+theorem gives_page (hF : F.Good) {bs : List Block} (hb : ∀ b ∈ bs, b.Good F) (hn : bs.length ≤ F.page) :
+    Gives (readPage F bs.length) (writePage F bs) (bs.flatMap Block.values) := by
   have hm : ∀ x ∈ bs.flatMap Block.about, x < 256 := fun x hx => by
     obtain ⟨b, h, hx⟩ := List.mem_flatMap.1 hx
-    exact about_lt (hb b h) x hx
+    exact about_lt hF (hb b h) x hx
   refine (gives_byte _).andThen ?_
   rw [ite_eq_right (Nat.succ_ne_zero _), Nat.add_sub_cancel]
   refine (gives_takeN _).andThen ((gives_byte _).andThen ?_)
   rw [← bytesToWords_length]
-  refine (gives_takeN _).andThen ((gives_byte _).andThen ?_)
-  have hbits : toBits 32 (ofBits ((arraysOf bs).map fun a => decide (a ≠ []))) =
-      (arraysOf bs).map fun a => decide (a ≠ []) := by
-    have := toBits_eq ((arraysOf bs).map fun a => decide (a ≠ [])) 0
-    rwa [List.length_map, show (arraysOf bs).length = 32 by simp [arraysOf], List.replicate_zero,
-      List.append_nil] at this
-  rw [hbits]
-  refine (gives_arrays _ 0 fun j a hj => ?_).last (gives_check ?_)
+  have hl : ((arraysOf F bs).map fun a => decide (a ≠ [])).length = F.wide := by simp [arraysOf]
+  have hbits : toBits F.wide (ofBits ((arraysOf F bs).map fun a => decide (a ≠ []))) =
+      (arraysOf F bs).map fun a => decide (a ≠ []) := by
+    have := toBits_eq ((arraysOf F bs).map fun a => decide (a ≠ [])) 0
+    rwa [hl, List.replicate_zero, List.append_nil] at this
+  have hd := ofDigitsOf_digitsOf (B := 2 ^ 32) (n := F.maps) (N := ofBits ((arraysOf F bs).map fun a =>
+      decide (a ≠ [])))
+    (by have := ofBits_lt ((arraysOf F bs).map fun a => decide (a ≠ [])); rwa [hl, Form.wide, pow_mul] at this)
+  have ht := gives_takeN (digitsOf (2 ^ 32) F.maps (ofBits ((arraysOf F bs).map fun a => decide (a ≠ []))))
+  rw [digitsOf_length] at ht
+  refine (gives_takeN _).andThen (ht.andThen ?_)
+  rw [hd, hbits]
+  refine (gives_arrays hF _ 0 (by simp [arraysOf]) fun j a hj => ?_).last (gives_check ?_)
   · rw [arraysOf, List.getElem?_map] at hj
     obtain ⟨k, hk, rfl⟩ := Option.map_eq_some_iff.1 hj
     obtain ⟨-, rfl⟩ := List.getElem?_eq_some_iff.1 hk
     rw [List.getElem_range, Nat.zero_add]
-    exact arrayOf_fits hb hn j
+    exact arrayOf_fits hF hb hn j
   · obtain ⟨k, hk⟩ := wordsToBytes_bytesToWords hm
-    have ht : times readAbout bs.length (bs.flatMap Block.about) = some (bs.map Block.head, []) := by
-      clear hk hm hn hbits
+    have ht : times (readAbout F) bs.length (bs.flatMap Block.about) = some (bs.map Block.head, []) := by
+      clear hl hbits hd ht hk hm hn
       induction bs with
       | nil => rfl
       | cons b bs ih =>
@@ -488,10 +573,10 @@ theorem gives_page {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length
         rw [List.length_cons, times, List.flatMap_cons, andThen, gives_about h, Option.bind_some, andThen, ih h']
         rfl
     rw [hk, List.take_left' rfl, ht, Option.bind_some, ite_eq_left rfl]
-    have hF : (fun i => (arraysOf bs).getD i []) = arrayOf bs := by
+    have hA : (fun i => (arraysOf F bs).getD i []) = arrayOf bs := by
       funext i
       rw [List.getD_eq_getElem?_getD, arraysOf, List.getElem?_map]
-      by_cases hi : i < 32
+      by_cases hi : i < F.wide
       · rw [List.getElem?_range hi]; rfl
       · rw [List.getElem?_eq_none (by simpa using hi)]
         symm
@@ -499,37 +584,39 @@ theorem gives_page {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length
         rintro ⟨h0, h1, -⟩
         have := (hb b h).high_le h0
         omega
-    rw [hF]
-    exact decodeBlocks_of bs hb
+    rw [hA]
+    exact decodeBlocks_of hF bs hb
 
-/-- The pages, with 256 blocks each but for the last. -/
-def writePages (bs : List Block) : List ℕ :=
-  if _h : bs = [] then [] else writePage (bs.take 256) ++ writePages (bs.drop 256)
+/-- The pages, all full but for the last. -/
+def writePages (F : Form) (bs : List Block) : List ℕ :=
+  if _h : bs = [] ∨ F.page = 0 then [] else writePage F (bs.take F.page) ++ writePages F (bs.drop F.page)
 termination_by bs.length
-decreasing_by have := List.length_pos_iff.2 _h; simp; omega
+decreasing_by obtain ⟨h1, h2⟩ := not_or.1 _h; have := List.length_pos_iff.2 h1; simp; omega
 
 /-- Read pages with `n` blocks in all. -/
-def readPages : ℕ → ℕ → Reader (List ℕ)
+def readPages (F : Form) : ℕ → ℕ → Reader (List ℕ)
   | 0, n => if n = 0 then give [] else fun _ => none
-  | fuel + 1, n => if n = 0 then give [] else andThen (readPage (min 256 n)) fun a =>
-    andThen (readPages fuel (n - 256)) fun l => give (a ++ l)
+  | fuel + 1, n => if n = 0 then give [] else andThen (readPage F (min F.page n)) fun a =>
+    andThen (readPages F fuel (n - F.page)) fun l => give (a ++ l)
 
-theorem gives_pages (fuel : ℕ) (bs : List Block) (hb : ∀ b ∈ bs, b.Good) (hf : bs.length ≤ fuel) :
-    Gives (readPages fuel bs.length) (writePages bs) (bs.flatMap Block.values) := by
+theorem gives_pages (hF : F.Good) (fuel : ℕ) (bs : List Block) (hb : ∀ b ∈ bs, b.Good F) (hf : bs.length ≤ fuel) :
+    Gives (readPages F fuel bs.length) (writePages F bs) (bs.flatMap Block.values) := by
   induction fuel generalizing bs with
   | zero =>
     obtain rfl : bs = [] := List.length_eq_zero_iff.1 (by omega)
-    rw [writePages]; exact gives_give []
+    rw [writePages, dite_eq_left (Or.inl rfl)]; exact gives_give []
   | succ fuel ih =>
     rw [writePages]
     by_cases h0 : bs = []
-    · subst h0; exact gives_give []
+    · subst h0; rw [dite_eq_left (Or.inl rfl)]; exact gives_give []
     · have hp := List.length_pos_iff.2 h0
-      rw [dite_eq_right h0, readPages, ite_eq_right (by omega), ← List.length_take, ← List.length_drop]
-      have h1 := gives_page (bs := bs.take 256) (fun b h => hb b (List.mem_of_mem_take h)) (by simp)
-      have h2 := ih (bs.drop 256) (fun b h => hb b (List.mem_of_mem_drop h)) (by simp; omega)
+      have hq := hF.page_pos
+      rw [dite_eq_right (by simp only [h0, false_or]; omega), readPages, ite_eq_right (by omega), ←
+          List.length_take, ← List.length_drop]
+      have h1 := gives_page hF (bs := bs.take F.page) (fun b h => hb b (List.mem_of_mem_take h)) (by simp)
+      have h2 := ih (bs.drop F.page) (fun b h => hb b (List.mem_of_mem_drop h)) (by simp; omega)
       have e : bs.flatMap Block.values =
-          (bs.take 256).flatMap Block.values ++ (bs.drop 256).flatMap Block.values := by
+          (bs.take F.page).flatMap Block.values ++ (bs.drop F.page).flatMap Block.values := by
         rw [← List.flatMap_append, List.take_append_drop]
       rw [e]
       refine h1.andThen ?_
@@ -537,35 +624,36 @@ theorem gives_pages (fuel : ℕ) (bs : List Block) (hb : ∀ b ∈ bs, b.Good) (
 
 /-! ### The whole payload -/
 
-/-- The bytes of a word, the highest first. -/
-def highFirst (w : ℕ) : List ℕ := (digitsOf 256 4 w).reverse
+/-- The bytes of a word. -/
+def Form.wordBytes (F : Form) (w : ℕ) : List ℕ := F.order (digitsOf 256 4 w)
 
 /-- Read such a word. -/
-def readHighFirst : Reader ℕ := andThen (takeN 4) fun l => give (ofDigitsOf 256 l.reverse)
+def Form.readWord (F : Form) : Reader ℕ := andThen (takeN 4) fun l => give (ofDigitsOf 256 (F.order l))
 
-theorem gives_highFirst {w : ℕ} (h : w < 2 ^ 32) : Gives readHighFirst (highFirst w) w := by
-  have ht := gives_takeN (highFirst w)
-  rw [highFirst, List.length_reverse, digitsOf_length] at ht
-  refine Gives.last (f := fun l => give (ofDigitsOf 256 l.reverse)) ht ?_
-  rw [List.reverse_reverse, ofDigitsOf_digitsOf (by simpa using h)]
+theorem gives_wordOf (hF : F.Good) {w : ℕ} (h : w < 2 ^ 32) : Gives F.readWord (F.wordBytes w) w := by
+  have ht := gives_takeN (F.wordBytes w)
+  rw [Form.wordBytes, hF.order_length, digitsOf_length] at ht
+  refine Gives.last (f := fun l => give (ofDigitsOf 256 (F.order l))) ht ?_
+  rw [hF.order_order, ofDigitsOf_digitsOf (by simpa using h)]
   exact gives_give w
 
 /-- The words: how many numbers are in blocks, the pages, and the numbers at the end. -/
-def writePacked (bs : List Block) (last : List ℕ) : List ℕ :=
-  256 * bs.length :: (writePages bs ++ bytesToWords (last.flatMap writeLast))
+def writePacked (F : Form) (bs : List Block) (last : List ℕ) : List ℕ :=
+  F.size * bs.length :: (writePages F bs ++ bytesToWords (last.flatMap writeLast))
 
 /-- **The bytes hold these numbers** in blocks, with some choice for each block. -/
-def IsPacked (l w : List ℕ) : Prop :=
-  (l = [] ∧ w = []) ∨ ∃ (bs : List Block) (last : List ℕ), l ≠ [] ∧ (∀ b ∈ bs, b.Good) ∧ last.length < 256 ∧
-    256 * bs.length < 2 ^ 32 ∧ l = bs.flatMap Block.values ++ last ∧ w = (writePacked bs last).flatMap highFirst
+def IsPacked (F : Form) (l w : List ℕ) : Prop :=
+  (l = [] ∧ w = []) ∨ ∃ (bs : List Block) (last : List ℕ), l ≠ [] ∧ (∀ b ∈ bs, b.Good F) ∧ last.length < F.size ∧
+    F.size * bs.length < 2 ^ 32 ∧ l = bs.flatMap Block.values ++ last ∧ w = (writePacked F bs last).flatMap
+        F.wordBytes
 
 /-- Read them. -/
-def readPacked (w : List ℕ) : Option (List ℕ) :=
-  if w = [] then some [] else (untilEnd readHighFirst w.length w).bind fun ws => match ws with
+def readPacked (F : Form) (w : List ℕ) : Option (List ℕ) :=
+  if w = [] then some [] else (untilEnd F.readWord w.length w).bind fun ws => match ws with
     | [] => none
-    | n :: ws => if n % 256 = 0 then (readPages (n / 256) (n / 256) ws).bind fun r =>
+    | n :: ws => if n % F.size = 0 then (readPages F (n / F.size) (n / F.size) ws).bind fun r =>
         let last := readLast 1 0 (wordsToBytes r.2)
-        if r.1 ++ last ≠ [] ∧ last.length < 256 then some (r.1 ++ last) else none
+        if r.1 ++ last ≠ [] ∧ last.length < F.size then some (r.1 ++ last) else none
       else none
 
 theorem bytesToWords_lt {l : List ℕ} (h : ∀ b ∈ l, b < 256) : ∀ w ∈ bytesToWords l, w < 2 ^ 32 := by
@@ -577,8 +665,8 @@ theorem bytesToWords_lt {l : List ℕ} (h : ∀ b ∈ l, b < 256) : ∀ w ∈ by
     refine (ofDigitsOf_lt fun b hb => h b (List.mem_of_mem_take hb)).trans_le ?_
     exact (Nat.pow_le_pow_right (by decide) (by simp : (l.take 4).length ≤ 4)).trans (by norm_num)
 
-theorem writeArrays_lt (as : List (List ℕ)) (i : ℕ) (h : ∀ a ∈ as, a.length ≤ 65536) :
-    ∀ w ∈ writeArrays i as, w < 2 ^ 32 := by
+theorem writeArrays_lt (hF : F.Good) (as : List (List ℕ)) (i : ℕ) (h : ∀ a ∈ as, a.length ≤ 65536) :
+    ∀ w ∈ writeArrays F i as, w < 2 ^ 32 := by
   induction as generalizing i with
   | nil => simp [writeArrays]
   | cons a as ih =>
@@ -590,104 +678,110 @@ theorem writeArrays_lt (as : List (List ℕ)) (i : ℕ) (h : ∀ a ∈ as, a.len
       · simp at hw
       · rcases List.mem_append.1 hw with hw | hw
         · rw [List.mem_singleton.1 hw]; omega
-        · exact packBits_lt _ _ w hw
+        · exact hF.more_lt _ _ w hw
     · exact ih _ h5 w hw
 
-theorem lengths_lt {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length ≤ 256) :
-    (bs.flatMap Block.lows).length ≤ 65536 ∧ (bs.flatMap Block.about).length ≤ 66304 := by
+theorem lengths_lt (hF : F.Good) {bs : List Block} (hb : ∀ b ∈ bs, b.Good F) (hn : bs.length ≤ F.page) :
+    (bs.flatMap (Block.lows F)).length ≤ 65536 * 64 ∧ (bs.flatMap Block.about).length ≤ 65536 * 259 := by
+  have h1 := hF.size_le
+  have h2 := hF.wide_le
+  have h3 : F.page ≤ 65536 := hF.page_size ▸ Nat.le_mul_of_pos_right _ hF.size_pos
   constructor
-  · refine (length_flatMap_le (c := 256) fun b h => ?_).trans (by omega)
-    have := (hb b h).width_le
-    rw [(hb b h).lows_length]; omega
-  · refine (length_flatMap_le (c := 259) fun b h => ?_).trans (by omega)
+  · refine (length_flatMap_le (c := F.size * 64) fun b h => ?_).trans ?_
+    · rw [(hb b h).lows_length hF]
+      exact (Nat.div_le_self _ _).trans (Nat.mul_le_mul_left _ ((hb b h).width_le.trans h2))
+    · rw [← Nat.mul_assoc, ← hF.page_size]
+      exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hn)
+  · refine (length_flatMap_le (c := 259) fun b h => ?_).trans (Nat.mul_le_mul_right _ (hn.trans h3))
     have := (hb b h).few
     rw [Block.about]
     split <;> simp
     omega
 
-theorem marks_lt (bs : List Block) : ofBits ((arraysOf bs).map fun a => decide (a ≠ [])) < 2 ^ 32 := by
-  have := ofBits_lt ((arraysOf bs).map fun a => decide (a ≠ []))
-  rwa [List.length_map, show (arraysOf bs).length = 32 by simp [arraysOf]] at this
-
-theorem lows_lt (bs : List Block) : ∀ w ∈ bs.flatMap Block.lows, w < 2 ^ 32 := fun w hw => by
+theorem lows_lt (hF : F.Good) (bs : List Block) : ∀ w ∈ bs.flatMap (Block.lows F), w < 2 ^ 32 := fun w hw => by
   obtain ⟨b, -, hw⟩ := List.mem_flatMap.1 hw
-  exact packBits_lt _ _ w hw
+  exact hF.pack_lt _ _ w hw
 
-theorem abouts_lt {bs : List Block} (hb : ∀ b ∈ bs, b.Good) : ∀ x ∈ bs.flatMap Block.about, x < 256 :=
+theorem abouts_lt (hF : F.Good) {bs : List Block} (hb : ∀ b ∈ bs, b.Good F) : ∀ x ∈ bs.flatMap Block.about,
+    x < 256 :=
   fun x hx => by
     obtain ⟨b, h, hx⟩ := List.mem_flatMap.1 hx
-    exact about_lt (hb b h) x hx
+    exact about_lt hF (hb b h) x hx
 
-theorem writePage_lt {bs : List Block} (hb : ∀ b ∈ bs, b.Good) (hn : bs.length ≤ 256) :
-    ∀ w ∈ writePage bs, w < 2 ^ 32 := by
-  obtain ⟨h1, h2⟩ := lengths_lt hb hn
+theorem writePage_lt (hF : F.Good) {bs : List Block} (hb : ∀ b ∈ bs, b.Good F) (hn : bs.length ≤ F.page) :
+    ∀ w ∈ writePage F bs, w < 2 ^ 32 := by
+  obtain ⟨h1, h2⟩ := lengths_lt hF hb hn
   have one : ∀ {n : ℕ}, n < 2 ^ 32 → ∀ w ∈ [n], w < 2 ^ 32 := fun h w hw => List.mem_singleton.1 hw ▸ h
-  have h3 : ∀ a ∈ arraysOf bs, a.length ≤ 65536 := fun a ha => by
+  have h3 : ∀ a ∈ arraysOf F bs, a.length ≤ 65536 := fun a ha => by
     obtain ⟨i, -, rfl⟩ := List.mem_map.1 ha
-    exact (arrayOf_fits hb hn i).1
+    exact (arrayOf_fits hF hb hn i).1
   rw [writePage]
-  exact List.forall_mem_append.2 ⟨one (by omega), List.forall_mem_append.2 ⟨lows_lt bs,
-    List.forall_mem_append.2 ⟨one (by omega), List.forall_mem_append.2 ⟨bytesToWords_lt (abouts_lt hb),
-      List.forall_mem_append.2 ⟨one (marks_lt bs), writeArrays_lt _ _ h3⟩⟩⟩⟩⟩
+  exact List.forall_mem_append.2 ⟨one (by omega), List.forall_mem_append.2 ⟨lows_lt hF bs,
+    List.forall_mem_append.2 ⟨one (by omega), List.forall_mem_append.2 ⟨bytesToWords_lt (abouts_lt hF hb),
+      List.forall_mem_append.2 ⟨digitsOf_lt (by decide) _ _, writeArrays_lt hF _ _ h3⟩⟩⟩⟩⟩
 
-theorem writePages_lt (bs : List Block) (hb : ∀ b ∈ bs, b.Good) : ∀ w ∈ writePages bs, w < 2 ^ 32 := by
-  induction bs using writePages.induct with
-  | case1 => rw [writePages]; simp
+theorem writePages_lt (hF : F.Good) (bs : List Block) (hb : ∀ b ∈ bs, b.Good F) :
+    ∀ w ∈ writePages F bs, w < 2 ^ 32 := by
+  induction bs using writePages.induct F with
+  | case1 bs h0 => rw [writePages, dite_eq_left h0]; simp
   | case2 bs h0 ih =>
     rw [writePages, dite_eq_right h0]
     intro w hw
     rcases List.mem_append.1 hw with hw | hw
-    · exact writePage_lt (fun b h => hb b (List.mem_of_mem_take h)) (by simp) w hw
+    · exact writePage_lt hF (fun b h => hb b (List.mem_of_mem_take h)) (by simp) w hw
     · exact ih (fun b h => hb b (List.mem_of_mem_drop h)) w hw
 
 /-- **The numbers are read back, whatever width and exceptions were chosen for each block.** -/
-theorem readPacked_of {l w : List ℕ} (h : IsPacked l w) : readPacked w = some l := by
+theorem readPacked_of (hF : F.Good) {l w : List ℕ} (h : IsPacked F l w) : readPacked F w = some l := by
   rcases h with ⟨rfl, rfl⟩ | ⟨bs, last, h0, hb, hl, hn, rfl, rfl⟩
   · rfl
-  · have hw : ∀ x ∈ writePacked bs last, x < 2 ^ 32 := by
+  · have hw : ∀ x ∈ writePacked F bs last, x < 2 ^ 32 := by
       rw [writePacked, List.forall_mem_cons]
       refine ⟨hn, fun x hx => ?_⟩
       rcases List.mem_append.1 hx with hx | hx
-      · exact writePages_lt bs hb x hx
+      · exact writePages_lt hF bs hb x hx
       · refine bytesToWords_lt (fun b hb => ?_) x hx
         obtain ⟨n, -, hb⟩ := List.mem_flatMap.1 hb
         exact writeLast_lt n b hb
-    have he : ∀ x, highFirst x ≠ [] := fun x e => by
+    have he : ∀ x, F.wordBytes x ≠ [] := fun x e => by
       have := congrArg List.length e
-      rw [highFirst, List.length_reverse, digitsOf_length] at this; simp at this
+      rw [Form.wordBytes, hF.order_length, digitsOf_length] at this; simp at this
     rw [readPacked, ite_eq_right (by rw [writePacked, List.flatMap_cons]; simp [he]),
-      untilEnd_flatMap _ (fun x hx => gives_highFirst (hw x hx)) (fun x _ => he x) _ le_rfl, Option.bind_some,
+      untilEnd_flatMap _ (fun x hx => gives_wordOf hF (hw x hx)) (fun x _ => he x) _ le_rfl, Option.bind_some,
       writePacked]
     dsimp only
-    rw [ite_eq_left (Nat.mul_mod_right _ _), Nat.mul_div_cancel_left _ (by decide), gives_pages _ bs hb le_rfl,
+    rw [ite_eq_left (Nat.mul_mod_right _ _), Nat.mul_div_cancel_left _ hF.size_pos, gives_pages hF _ bs hb le_rfl,
       Option.bind_some]
     dsimp only
     rw [readLast_of, ite_eq_left ⟨h0, hl⟩]
 
-/-- **Every list of numbers below `2^32` can be stored** in this way. -/
-theorem isPacked_exists (l : List ℕ) (h : ∀ a ∈ l, a < 2 ^ 32) (hl : l.length < 2 ^ 32) : ∃ w, IsPacked l w := by
+/-- **Every list of numbers of that many bits can be stored** in this way. -/
+theorem isPacked_exists (hF : F.Good) (l : List ℕ) (h : ∀ a ∈ l, a < 2 ^ F.wide) (hl : l.length < 2 ^ 32) :
+    ∃ w, IsPacked F l w := by
   by_cases h0 : l = []
   · exact ⟨[], Or.inl ⟨h0, rfl⟩⟩
-  have key : ∀ (n : ℕ) (l : List ℕ), l.length ≤ n → (∀ a ∈ l, a < 2 ^ 32) →
-      ∃ (bs : List Block) (last : List ℕ), (∀ b ∈ bs, b.Good) ∧ last.length < 256 ∧
+  have hp := hF.size_pos
+  have key : ∀ (n : ℕ) (l : List ℕ), l.length ≤ n → (∀ a ∈ l, a < 2 ^ F.wide) →
+      ∃ (bs : List Block) (last : List ℕ), (∀ b ∈ bs, b.Good F) ∧ last.length < F.size ∧
         l = bs.flatMap Block.values ++ last := by
     intro n
     induction n with
     | zero => intro l hn _; exact ⟨[], l, by simp, by omega, rfl⟩
     | succ n ih =>
       intro l hn h
-      by_cases h1 : l.length < 256
+      by_cases h1 : l.length < F.size
       · exact ⟨[], l, by simp, h1, rfl⟩
-      · obtain ⟨bs, last, h2, h3, h4⟩ := ih (l.drop 256) (by simp; omega) fun a ha => h a (List.mem_of_mem_drop ha)
-        refine ⟨⟨32, 0, [], l.take 256⟩ :: bs, last, List.forall_mem_cons.2 ⟨?_, h2⟩, h3, ?_⟩
-        · have hs : (l.take 256).length = 256 := by simp; omega
-          exact ⟨hs, le_rfl, fun h => absurd rfl h, List.nodup_nil, Nat.succ_pos 255, by simp, fun i hi _ => by
+      · obtain ⟨bs, last, h2, h3, h4⟩ := ih (l.drop F.size) (by simp; omega) fun a ha => h a
+          (List.mem_of_mem_drop ha)
+        refine ⟨⟨F.wide, 0, [], l.take F.size⟩ :: bs, last, List.forall_mem_cons.2 ⟨?_, h2⟩, h3, ?_⟩
+        · have hs : (l.take F.size).length = F.size := by simp; omega
+          exact ⟨hs, le_rfl, fun h => absurd rfl h, List.nodup_nil, hF.size_pos, by simp, fun i hi _ => by
             rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by rw [hs]; exact hi)]
             exact h _ (List.mem_of_mem_take (List.getElem_mem _)), by simp, by simp⟩
         · rw [List.flatMap_cons, List.append_assoc, ← h4, List.take_append_drop]
   obtain ⟨bs, last, h1, h2, h3⟩ := key _ l le_rfl h
   refine ⟨_, Or.inr ⟨bs, last, h0, h1, h2, ?_, h3, rfl⟩⟩
-  have : (bs.flatMap Block.values).length = 256 * bs.length := by
+  have : (bs.flatMap Block.values).length = F.size * bs.length := by
     clear h3
     induction bs with
     | nil => rfl

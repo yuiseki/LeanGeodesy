@@ -821,9 +821,50 @@ this after that release (maplibre-tile-spec #2352). The largest tiles were left
 out because the reader is slow.
 This is a test, not a proof that the definitions match the text of the format.
 
-Not covered: version 2, and vertices with differences that do not keep the two
+Not covered in version 1: vertices with differences that do not keep the two
 coordinates apart, which the format does not list for vertices but one decoder
 accepts.
+
+Version 2 is experimental: the format may still change. We followed the text and
+the test tiles of maplibre-tile-spec at `ff9c566`.
+
+- Triangles (`MapLibre.Trees`): trees of neighbouring triangles, two bits for each
+  triangle and one closed walk for each tree. The trees are read back
+  (`readForest_of`), what a reader accepts was written that way
+  (`readForest_sound`), the steps in the text give the same triangles
+  (`TriTree.visit_eq`), and the walk is the outline: the areas agree
+  (`TriTree.sum_edges`).
+- Vertices by guesses (`MapLibre.Predicted`): each vertex is the difference from a
+  guess, stored in codewords of variable length (`readCode_code`), or shared with
+  an earlier one. They come back for any guesses, parameters, copies and
+  references (`readPredicted_of`), and all vertices can be stored
+  (`exists_predicted`). The runs that the guesses need follow from the lengths
+  alone (`Two.pieces_encode`).
+- FastPFOR with blocks of 128 in four lanes, for 32 and 64 bits
+  (`MapLibre.Lanes`, `formTwo_good`).
+- Streams (`MapLibre.Flow`): one byte for the coding and a count only where the
+  layer does not imply it (`Two.gives_ints`, `Two.gives_floats`, `Two.gives_bools`,
+  `Two.gives_strings`, with common prefixes, `Two.readEntries_of`).
+- A whole layer (`MapLibre.Layer2`): all fifteen layouts of the shapes, bits that
+  columns share, nested values, and values for each vertex or triangle. The layer
+  is read back from any of its bytes (`Two.readBody_of`, `Two.IsBody.unique`), and
+  so is a tile with layers of both versions (`Two.readTile_of`).
+- Every good layer whose numbers fit into 32 bits has bytes (`MapLibre.Store`,
+  `Two.exists_body`), so the conditions do not contradict each other.
+
+Floating-point numbers may be stored as scaled integers. The integers are proved to
+come back; the multiplication that follows is that of the machine, about which
+nothing is proved here.
+
+All 792 valid test tiles of version 2 gave the expected shapes, heights, properties,
+nested values and measures. The expected files leave out the triangles of polygons;
+for those with outlines the areas agree for 117 of 120 shapes, and the other three
+cross themselves. The reader refused 225 of the 226 malformed tiles. For the last
+one, which claims more than `2 * 10^9` features in 22 bytes, it ran out of memory:
+the definitions have no limit for that, and a reader in use needs one.
+Two rules come from the test tiles, and we did not find them in the text: text may
+follow the last string of a column, and a collection of lines without lines may be
+stored without the lengths of lines.
 
 ### HEALPix
 
@@ -1227,6 +1268,12 @@ other file refers to the labels.
 | `LeanGeodesy/MapLibre/Blocks.lean` | MapLibre tiles: numbers in blocks (FastPFOR) |
 | `LeanGeodesy/MapLibre/Stream.lean` | MapLibre tiles: streams of numbers, bits and vertices from their bytes |
 | `LeanGeodesy/MapLibre/Layer.lean` | MapLibre tiles: a whole layer and a whole tile from their bytes |
+| `LeanGeodesy/MapLibre/Trees.lean` | MapLibre tiles, version 2: triangles as trees and closed walks |
+| `LeanGeodesy/MapLibre/Predicted.lean` | MapLibre tiles, version 2: vertices as differences from guesses |
+| `LeanGeodesy/MapLibre/Lanes.lean` | MapLibre tiles, version 2: FastPFOR with four lanes |
+| `LeanGeodesy/MapLibre/Flow.lean` | MapLibre tiles, version 2: streams of numbers, bits, strings and vertices |
+| `LeanGeodesy/MapLibre/Layer2.lean` | MapLibre tiles, version 2: a whole layer, and a tile with both versions |
+| `LeanGeodesy/MapLibre/Store.lean` | MapLibre tiles, version 2: every good layer can be written |
 | `LeanGeodesy/VectorTile/Drop.lean` | Leaving out areas that rounding turned over: no gap for triangles, counterexamples for four corners and for a filled hole |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |

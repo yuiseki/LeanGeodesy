@@ -5274,3 +5274,79 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.MapLibre.readMesh_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.MapLibre.readMesh_of
+
+/-- info: 'Geodesy.MapLibre.TriTree.visit_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.TriTree.visit_eq
+
+/-- info: 'Geodesy.MapLibre.TriTree.sum_edges' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.TriTree.sum_edges
+
+/-- info: 'Geodesy.MapLibre.readForest_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readForest_of
+
+/-- info: 'Geodesy.MapLibre.readForest_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readForest_sound
+
+/-- info: 'Geodesy.MapLibre.exists_forest' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.exists_forest
+
+/-- info: 'Geodesy.MapLibre.readPredicted_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readPredicted_of
+
+/-- info: 'Geodesy.MapLibre.exists_predicted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.exists_predicted
+
+/-- info: 'Geodesy.MapLibre.formTwo_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.formTwo_good
+
+/-- info: 'Geodesy.MapLibre.Two.gives_ints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.gives_ints
+
+/-- info: 'Geodesy.MapLibre.Two.gives_floats' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.gives_floats
+
+/-- info: 'Geodesy.MapLibre.Two.gives_strings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.gives_strings
+
+/-- info: 'Geodesy.MapLibre.Two.gives_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.gives_vertices
+
+/-- info: 'Geodesy.MapLibre.Two.pieces_encode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.pieces_encode
+
+/-- info: 'Geodesy.MapLibre.Two.Tree.gives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.Tree.gives
+
+/-- info: 'Geodesy.MapLibre.Two.gives_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.gives_geometry
+
+/-- info: 'Geodesy.MapLibre.Two.readBody_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.readBody_of
+
+/-- info: 'Geodesy.MapLibre.Two.IsBody.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.IsBody.unique
+
+/-- info: 'Geodesy.MapLibre.Two.readTile_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.readTile_of
+
+/-- info: 'Geodesy.MapLibre.Two.exists_body' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.Two.exists_body
