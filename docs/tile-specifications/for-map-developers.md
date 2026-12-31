@@ -311,7 +311,14 @@ rounding for example, never changes which ring is a hole.
 4. Given these rings, `classifyRings` of `@maplibre/maplibre-gl-style-spec` 27.7.0
    returns the hole as a polygon.
 
-We ran the packages in 2 and 4; 3 is from reading the source. We did not draw a map.
+We also drew it. With a tile of this shape made by hand, MapLibre GL JS 6.23.1 fills the
+hole, in `fill` and in `fill-extrusion`. If the polygon whose outer ring has no area comes
+first in a MultiPolygon, the sound polygon after it is taken for a hole and is not
+filled.
+
+We have not found this in real tiles. None of the 160 MLT tiles of real data in
+maplibre-tile-spec (about 416,000 polygon features) has such a polygon, and none of 62
+tiles from Cosmotiler and Planetiler.
 
 ### Rounding
 
