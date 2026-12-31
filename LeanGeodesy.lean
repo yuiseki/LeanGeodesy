@@ -139,4 +139,6 @@ import LeanGeodesy.Geodesic.Course
 import LeanGeodesy.Geodesic.NearestArc
 import LeanGeodesy.Projection.RhumbFormulas
 import LeanGeodesy.Projection.RhumbLonger
+import LeanGeodesy.Projection.MercatorDistance
+import LeanGeodesy.Geodesic.EllipsoidDistance
 import LeanGeodesy.Projection.RingArea

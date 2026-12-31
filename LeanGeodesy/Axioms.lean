@@ -5462,3 +5462,31 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Projection.greatCircleDistance_le_rhumb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Projection.greatCircleDistance_le_rhumb
+
+/-- info: 'Geodesy.surfaceDist_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.surfaceDist_sphere
+
+/-- info: 'Geodesy.ellipsoidDist_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ellipsoidDist_bounds
+
+/-- info: 'Geodesy.ellipsoidDist_bounds_parametric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.ellipsoidDist_bounds_parametric
+
+/-- info: 'Geodesy.wgs84_haversine_mean_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.wgs84_haversine_mean_radius
+
+/-- info: 'Geodesy.Projection.sin_half_sq_eq_mercator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.sin_half_sq_eq_mercator
+
+/-- info: 'Geodesy.Projection.centralAngle_bounds_mercatorDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.centralAngle_bounds_mercatorDist
+
+/-- info: 'Geodesy.Projection.mercator_buffer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.mercator_buffer_bounds

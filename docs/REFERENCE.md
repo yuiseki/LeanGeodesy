@@ -1115,6 +1115,20 @@ arithmetic is not covered.
   meridian (`lonLatRingArea_octant_two_poles`). How far the two areas differ for small rings is not
   estimated here.
 
+### Geodesic.EllipsoidDistance and Projection.MercatorDistance
+
+`ellipsoidDist` is the least length of a continuous curve on the ellipsoid between two places; on the unit
+sphere the same definition gives the central angle (`surfaceDist_sphere`). With `σ` the central angle that the
+haversine formula gives for the geodetic coordinates, the distance lies between `(b² / a) σ` and `(a² / b) σ`
+(`ellipsoidDist_bounds`); with the parametric latitudes it lies between `b σ` and `a σ`
+(`ellipsoidDist_bounds_parametric`). On WGS 84 the haversine distance with the radius 6371008.8 m is therefore
+within 0.57 % for every two places (`wgs84_haversine_mean_radius`). That a shortest curve exists is not proved.
+
+On the Mercator map of the sphere the central angle is given exactly by the differences on the map
+(`sin_half_sq_eq_mercator`). So the factor for a measured distance is the geometric mean of the two cosines, up
+to an error of second order (`mercatorDist_bounds`, `centralAngle_bounds_mercatorDist`), and a circle of radius
+`r` on the map is on the ground one of about `r cos φ₀` (`mercator_buffer_bounds`).
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1228,6 +1242,8 @@ other file refers to the labels.
 | `LeanGeodesy/Geodesic/NearestArc.lean` | The nearest point of a great-circle arc |
 | `LeanGeodesy/Projection/RhumbFormulas.lean` | Bearing, distance and destination along a rhumb line |
 | `LeanGeodesy/Projection/RhumbLonger.lean` | A rhumb line is never shorter than the great circle |
+| `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
+| `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |
 | `LeanGeodesy/Projection/Buffer.lean` | Azimuthal equidistant buffers: exact circles and disks, enlarged areas |
 | `LeanGeodesy/Projection/FirstForm.lean` | The first fundamental form behind rhumb lines, cell areas and conformality |
