@@ -247,6 +247,20 @@ without area in different ways, and of these we ran only vector-tile-js.
 units of the grid, it is enough that twice the area exceeds the length of the
 outline, measured along the axes, plus half the number of corners.
 
+**MapLibre Tile (MLT).** Version 1 of MLT stores how many rings each polygon has and
+takes the first as the outer ring. It says that decoders MUST take outer rings and
+holes from this, not from the winding. **Proved:** the columns give back every mixture of the six kinds of shape,
+each list of shapes has only one set of columns, and moving the vertices, by rounding for example,
+never changes which ring is a hole. So the format itself does not have this problem.
+
+**Run.** It can come back after decoding. We wrote the rounded polygon above as an MLT
+tile by hand. `@maplibre/mlt` 1.6.1 reads both rings as one polygon, as it should.
+MapLibre GL JS (source of `main` at `e5e2eb37b`) then passes the plain list of rings to
+`classifyRings`, which goes by the sign. Given these rings, `classifyRings` of
+`@maplibre/maplibre-gl-style-spec` 27.7.0 returns the hole as a polygon. We ran these two
+packages, not the drawing of a map, and we have not looked for published tiles with
+such a polygon.
+
 ## 6. Dropping spoiled rings can open a gap
 
 The usual repair is to drop an outer ring, together with its holes, when rounding

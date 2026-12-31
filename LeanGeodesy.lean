@@ -114,6 +114,9 @@ import LeanGeodesy.VectorTile.Winding
 import LeanGeodesy.VectorTile.Cover
 import LeanGeodesy.VectorTile.Drop
 import LeanGeodesy.VectorTile.Counts
+import LeanGeodesy.MapLibre.Words
+import LeanGeodesy.MapLibre.Topology
+import LeanGeodesy.MapLibre.Text
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

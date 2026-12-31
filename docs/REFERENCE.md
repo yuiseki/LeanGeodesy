@@ -769,6 +769,29 @@ way (`keep_covers`).
   negative area, and still be the only one at a point (`drop_quad_gap`). The same
   happens to an area that fills a hole (`drop_filling_gap`).
 
+### Inside a MapLibre tile
+
+Version 1 of MapLibre Tile (MLT) stores a layer in columns.
+
+- Numbers (`MapLibre.Words`): the bit formulas for the sign are inverse to each
+  other at any width (`unzigzag_zigzag`, `zigzag_unzigzag`); plain, differences,
+  runs, and both give the column back, also when a difference wraps around
+  (`read_write`); vertices are read back (`readVertices_writeVertices`); a number
+  has one form in bytes and at most 5 or 10 of them (`varint_unique`,
+  `varint_32`, `varint_64`).
+- Shapes (`MapLibre.Topology`): the columns give back any mixture of the six
+  kinds (`decode_encode`), what a reader accepts was written that way
+  (`encode_decode`), and moving the vertices does not change which ring is a hole
+  (`decode_map`).
+- Properties and layers (`MapLibre.Text`): missing values (`fill_present`,
+  `fill_some`), bits stored in runs of bytes (`toBits_ofBits`,
+  `readBytes_writeRuns`), dictionaries (`lookup_dictionary`), symbols that reach
+  from one string into the next (`symbols_across`), and layers of an unknown
+  format that are skipped (`readFrames_writeFrames`).
+
+Not covered: FastPFOR, Morton vertex dictionaries, triangles, column metadata,
+the whole layer from its bytes, and version 2.
+
 ### HEALPix
 
 HEALPix (Górski et al. 2005) cuts the sphere into `12 N²` pixels of equal
@@ -1164,6 +1187,9 @@ other file refers to the labels.
 | `LeanGeodesy/VectorTile/Seam.lean` | Rounding that fits between neighbouring tiles, lines across a seam, rounding twice |
 | `LeanGeodesy/VectorTile/Winding.lean` | The sign of a ring under shifts, flips and rounding; outer rings and holes |
 | `LeanGeodesy/VectorTile/Cover.lean` | Rounding a map of areas: no gap with shared points, no overlap when no triangle turns over; leaving out lost rings with their holes |
+| `LeanGeodesy/MapLibre/Words.lean` | MapLibre tiles: columns of numbers by differences and runs, numbers as bytes |
+| `LeanGeodesy/MapLibre/Topology.lean` | MapLibre tiles: the six kinds of shape in columns, read back in one way |
+| `LeanGeodesy/MapLibre/Text.lean` | MapLibre tiles: missing values, strings, dictionaries, layers |
 | `LeanGeodesy/VectorTile/Drop.lean` | Leaving out areas that rounding turned over: no gap for triangles, counterexamples for four corners and for a filled hole |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
