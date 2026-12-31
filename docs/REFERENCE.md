@@ -803,7 +803,12 @@ Version 1 of MapLibre Tile (MLT) stores a layer in columns.
 The reader can be run. We compared it with the test tiles of
 maplibre-tile-spec (`ff9c566`), version 1. Of 604 valid tiles, 467 gave the
 expected shapes, properties and numbers, and it refused the other 137, all of
-which use something from the list below. It refused all 174 malformed tiles.
+which use something from the list below. It refused all 174 malformed tiles. On 94
+tiles of the whole world, written by Cosmotiler and Planetiler, it agreed with
+`@maplibre/mlt` 1.6.1 but for two feature numbers above `2^63`: there the package
+loses the sign of a difference when it rounds it to a double. The project fixed
+this after that release (maplibre-tile-spec #2352). The largest tiles were left
+out because the reader is slow.
 This is a test, not a proof that the definitions match the text of the format.
 
 Not covered: FastPFOR, FSST in a layer, triangles, vertices stored without steps,
