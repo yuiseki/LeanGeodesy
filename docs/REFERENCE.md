@@ -671,6 +671,40 @@ zoom `z`. From the pixel coordinates of `Projection.WebMercator`:
   adjacent order and the Morton order is not
   (`hilbertOrder_isAdjacentOrder`, `mortonOrder_not_isAdjacentOrder`).
 
+### What a tile specification has to settle
+
+A specification says which places belong to which tile (`Tiles.Scheme`). It is
+`Sound` when every place is in a tile (`Covers`), in one only (`Single`), in the
+tile above as well (`Nested`), and in the same tile however the place is written
+(`Respects`).
+
+- A rule that computes one tile for each place settles the first two by itself
+  (`ofRule_sound`), and every sound specification is such a rule
+  (`Sound.exists_rule`). Other names for the tiles change nothing
+  (`Sound.relabel`); places left out can be given to a branch of tiles by hand
+  (`Sound.extend`).
+- There is always a place with places of another tile as near as one likes
+  (`exists_border`), so precision does not replace a rule.
+- Four rules for one axis are in use (`Tiles.AxisRules`): `floorIx`, `ceilIx`,
+  `cutIx`, `wrapIx`. The first two differ exactly on the borders
+  (`floorIx_eq_ceilIx_iff`) and turn into each other when counted from the other
+  end (`flip_floorIx`). A small number added before rounding gives some places
+  short of the end a tile that does not exist (`nudge_out`).
+
+| Specification | Settled | Left open |
+|---|---|---|
+| Web Mercator, edges only | every place has a tile (`edgeScheme_covers`) | some have several (`edgeScheme_not_single`) |
+| Web Mercator, rounding down | the half-open square (`worldTile_eq_tileOfPoint`) | 180 degrees has none (`floorScheme_misses`) |
+| Web Mercator, last tile for what is outside | one tile each | 180 degrees west and east differ (`cutScheme_not_respects`) |
+| Web Mercator, wrapped | everything (`worldScheme_sound`), also counted from the south (`worldScheme_south_sound`) | |
+| Equal-area faces, `[0,1)` twice | | some places have no tile, some two (`looseScheme_not_covers`, `looseScheme_not_single`) |
+| Equal-area faces, `[0,1)` and `(0,1]` | everything but the poles (`faceScheme_sound`) | the poles |
+| The same with the poles given away | everything (`sphereScheme_sound`) | |
+| MBTiles table | the row turned round is another name for the same tile (`parent_flipEquiv`); one answer with a unique index (`reads_of_keyed`) | two answers without it (`two_answers`) |
+| PMTiles directory | read back (`decodeDir_encodeDir`), right look-up when runs keep apart (`find_iff`), by halving (`search_spec`), through leaves (`find_two_levels`) | tiles lost when runs overlap (`overlap_lost`) |
+
+These are statements about rules, not about programs.
+
 ### HEALPix
 
 HEALPix (Górski et al. 2005) cuts the sphere into `12 N²` pixels of equal
@@ -1053,6 +1087,13 @@ other file refers to the labels.
 | `LeanGeodesy/Tiles/PaddedRange.lean` | Tile ranges with a margin shrink from zoom to zoom: inside at the last zoom means inside at all before, outside at one zoom means outside at all later |
 | `LeanGeodesy/Tiles/GlobalId.lean` | One number for a tile of any zoom: injective, without gaps, parents; PMTiles (one face, Hilbert) and EqualTiles (twelve faces, Morton), 64-bit bound |
 | `LeanGeodesy/Tiles/Parts.lean` | Numbers `4 · 4^k + n` unique over all orders, below `2^53` up to order `24` (`nested_lt_iff`); a face split into files by its tiles of one order: each tile and its children in exactly one (`part_unique`, `part_children`); pixels as cells of a finer order |
+| `LeanGeodesy/Tiles/Scheme.lean` | What a tile specification has to settle; rules, renaming, places added by hand, borders |
+| `LeanGeodesy/Tiles/AxisRules.lean` | Rounding down, rounding up, staying inside and wrapping along one axis: where they differ |
+| `LeanGeodesy/Tiles/WorldRule.lean` | Web Mercator held against `Scheme.Sound`; a rule for all longitudes |
+| `LeanGeodesy/Tiles/RowTable.lean` | Rows counted from the south; when a table of tiles has one answer |
+| `LeanGeodesy/Tiles/Directory.lean` | Directories of PMTiles: bytes, look-up, halving, leaves, depth of the numbers |
+| `LeanGeodesy/Tiles/Numbers.lean` | Tile numbers apart, their size; positions as whole numbers of `10^-7` degrees |
+| `LeanGeodesy/HEALPix/SchemeSound.lean` | The equal-area tiles held against `Scheme.Sound`, with and without the poles |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
 | `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |

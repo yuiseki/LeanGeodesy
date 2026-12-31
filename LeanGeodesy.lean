@@ -100,6 +100,13 @@ import LeanGeodesy.ConformalLatitude
 import LeanGeodesy.Tiles.PaddedRange
 import LeanGeodesy.Tiles.GlobalId
 import LeanGeodesy.Tiles.Parts
+import LeanGeodesy.Tiles.Scheme
+import LeanGeodesy.Tiles.AxisRules
+import LeanGeodesy.Tiles.WorldRule
+import LeanGeodesy.Tiles.RowTable
+import LeanGeodesy.Tiles.Directory
+import LeanGeodesy.Tiles.Numbers
+import LeanGeodesy.HEALPix.SchemeSound
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

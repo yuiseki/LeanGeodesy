@@ -4206,3 +4206,351 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Elevation.Adaptive.length_rebuild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Elevation.Adaptive.length_rebuild
+
+/-- info: 'Geodesy.Tiles.Scheme.ofRule_sound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.ofRule_sound
+
+/-- info: 'Geodesy.Tiles.Scheme.Sound.exists_rule' depends on axioms: [Classical.choice] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.Sound.exists_rule
+
+/-- info: 'Geodesy.Tiles.Scheme.Nested.mem_ancestor' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.Nested.mem_ancestor
+
+/-- info: 'Geodesy.Tiles.Scheme.Sound.eq_ancestor' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.Sound.eq_ancestor
+
+/-- info: 'Geodesy.Tiles.Scheme.Sound.relabel' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.Sound.relabel
+
+/-- info: 'Geodesy.Tiles.Scheme.Sound.extend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.Sound.extend
+
+/-- info: 'Geodesy.Tiles.Scheme.ofRule_eq_iff' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.ofRule_eq_iff
+
+/-- info: 'Geodesy.Tiles.Scheme.exists_border' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Scheme.exists_border
+
+/-- info: 'Geodesy.Tiles.floorIx_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorIx_mem_iff
+
+/-- info: 'Geodesy.Tiles.ceilIx_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.ceilIx_mem_iff
+
+/-- info: 'Geodesy.Tiles.cutIx_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cutIx_mem
+
+/-- info: 'Geodesy.Tiles.wrapIx_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.wrapIx_mem
+
+/-- info: 'Geodesy.Tiles.floorIx_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorIx_one
+
+/-- info: 'Geodesy.Tiles.ceilIx_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.ceilIx_zero
+
+/-- info: 'Geodesy.Tiles.cutIx_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cutIx_eq
+
+/-- info: 'Geodesy.Tiles.wrapIx_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.wrapIx_eq
+
+/-- info: 'Geodesy.Tiles.floor_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floor_half
+
+/-- info: 'Geodesy.Tiles.floorIx_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorIx_half
+
+/-- info: 'Geodesy.Tiles.ceilIx_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.ceilIx_half
+
+/-- info: 'Geodesy.Tiles.cutIx_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cutIx_half
+
+/-- info: 'Geodesy.Tiles.wrapIx_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.wrapIx_half
+
+/-- info: 'Geodesy.Tiles.wrapIx_add_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.wrapIx_add_int
+
+/-- info: 'Geodesy.Tiles.cutIx_seam' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cutIx_seam
+
+/-- info: 'Geodesy.Tiles.floorIx_eq_ceilIx_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorIx_eq_ceilIx_iff
+
+/-- info: 'Geodesy.Tiles.flip_floorIx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flip_floorIx
+
+/-- info: 'Geodesy.Tiles.flip_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flip_eq_iff
+
+/-- info: 'Geodesy.Tiles.nudge_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.nudge_out
+
+/-- info: 'Geodesy.Tiles.nudge_differs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.nudge_differs
+
+/-- info: 'Geodesy.Tiles.floorIx_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorIx_stable
+
+/-- info: 'Geodesy.Tiles.across_turn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.across_turn
+
+/-- info: 'Geodesy.Tiles.mkTile_congr' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.mkTile_congr
+
+/-- info: 'Geodesy.Tiles.parent_mkTile' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.parent_mkTile
+
+/-- info: 'Geodesy.Tiles.cut_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cut_between
+
+/-- info: 'Geodesy.Tiles.edgeScheme_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.edgeScheme_covers
+
+/-- info: 'Geodesy.Tiles.origin_across' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.origin_across
+
+/-- info: 'Geodesy.Tiles.origin_down' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.origin_down
+
+/-- info: 'Geodesy.Tiles.edgeScheme_not_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.edgeScheme_not_single
+
+/-- info: 'Geodesy.Tiles.east_across' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.east_across
+
+/-- info: 'Geodesy.Tiles.west_across' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.west_across
+
+/-- info: 'Geodesy.Tiles.down_equator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.down_equator
+
+/-- info: 'Geodesy.Tiles.floorScheme_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorScheme_misses
+
+/-- info: 'Geodesy.Tiles.floorScheme_not_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floorScheme_not_covers
+
+/-- info: 'Geodesy.Tiles.cutScheme_not_respects' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.cutScheme_not_respects
+
+/-- info: 'Geodesy.Tiles.worldScheme_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.worldScheme_sound
+
+/-- info: 'Geodesy.Tiles.worldScheme_south_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.worldScheme_south_sound
+
+/-- info: 'Geodesy.Tiles.worldScheme_south_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.worldScheme_south_up
+
+/-- info: 'Geodesy.Tiles.worldTile_eq_tileOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.worldTile_eq_tileOfPoint
+
+/-- info: 'Geodesy.Tiles.flipRow_example' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flipRow_example
+
+/-- info: 'Geodesy.Tiles.flipRow_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flipRow_lt
+
+/-- info: 'Geodesy.Tiles.flipRow_flipRow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flipRow_flipRow
+
+/-- info: 'Geodesy.Tiles.flipRow_div_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.flipRow_div_two
+
+/-- info: 'Geodesy.Tiles.parent_flipEquiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.parent_flipEquiv
+
+/-- info: 'Geodesy.Tiles.reads_unique_iff' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.reads_unique_iff
+
+/-- info: 'Geodesy.Tiles.reads_of_keyed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.reads_of_keyed
+
+/-- info: 'Geodesy.Tiles.two_answers' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.two_answers
+
+/-- info: 'Geodesy.Tiles.readIds_writeIds' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.readIds_writeIds
+
+/-- info: 'Geodesy.Tiles.readOffsets_writeOffsets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.readOffsets_writeOffsets
+
+/-- info: 'Geodesy.Tiles.zipEntries_map' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.zipEntries_map
+
+/-- info: 'Geodesy.Tiles.readMany_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.readMany_write
+
+/-- info: 'Geodesy.Tiles.writeIds_length' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.writeIds_length
+
+/-- info: 'Geodesy.Tiles.writeOffsets_length' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.writeOffsets_length
+
+/-- info: 'Geodesy.Tiles.decodeDir_encodeDir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.decodeDir_encodeDir
+
+/-- info: 'Geodesy.Tiles.find_mem' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.find_mem
+
+/-- info: 'Geodesy.Tiles.find_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.find_iff
+
+/-- info: 'Geodesy.Tiles.Apart.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.Apart.unique
+
+/-- info: 'Geodesy.Tiles.overlap_lost' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.overlap_lost
+
+/-- info: 'Geodesy.Tiles.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.search_spec
+
+/-- info: 'Geodesy.Tiles.find_two_levels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.find_two_levels
+
+/-- info: 'Geodesy.Tiles.count_le_53_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.count_le_53_iff
+
+/-- info: 'Geodesy.Tiles.count_le_64_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.count_le_64_iff
+
+/-- info: 'Geodesy.Tiles.pmtilesId_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtilesId_lt
+
+/-- info: 'Geodesy.Tiles.pmtilesId_example' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtilesId_example
+
+/-- info: 'Geodesy.Tiles.pmtiles_numbersApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtiles_numbersApart
+
+/-- info: 'Geodesy.Tiles.equalTiles_numbersApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.equalTiles_numbersApart
+
+/-- info: 'Geodesy.Tiles.pmtiles_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtiles_numbersFit
+
+/-- info: 'Geodesy.Tiles.equalTiles_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.equalTiles_numbersFit
+
+/-- info: 'Geodesy.Tiles.pmtilesId_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.pmtilesId_surjective
+
+/-- info: 'Geodesy.Tiles.round_position' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.round_position
+
+/-- info: 'Geodesy.Tiles.floor_position' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.floor_position
+
+/-- info: 'Geodesy.Tiles.position_int32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.position_int32
+
+/-- info: 'Geodesy.HEALPix.firstTurn_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.firstTurn_mem
+
+/-- info: 'Geodesy.HEALPix.firstTurn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.firstTurn_eq
+
+/-- info: 'Geodesy.HEALPix.faceScheme_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.faceScheme_sound
+
+/-- info: 'Geodesy.HEALPix.looseScheme_not_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.looseScheme_not_covers
+
+/-- info: 'Geodesy.HEALPix.looseScheme_not_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.looseScheme_not_single
+
+/-- info: 'Geodesy.HEALPix.corner_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.corner_up
+
+/-- info: 'Geodesy.HEALPix.sphereScheme_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.HEALPix.sphereScheme_sound
