@@ -86,6 +86,8 @@ affected strip is about 0.4 micrometres wide at the equator.
 
 The quadkey of that tile is `20`, the key of column 0, so the point ends up on the
 other side of the world. The same happens to rows just inside the southern edge.
+We found no earlier report and filed
+[mercantile #161](https://github.com/mapbox/mercantile/issues/161).
 
 **Proved.** This is not special to that number: whatever small amount is added
 before rounding down, some points short of the end get a tile that does not exist.
