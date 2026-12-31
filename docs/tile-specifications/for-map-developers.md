@@ -364,7 +364,15 @@ text:
 - In a column of strings, text may follow the last string. (For strings that share
   prefixes, the text says that anything left over is refused.)
 - A layer with only a MultiLineString without lines may be written in a layout that
-  has no lengths of lines.
+  has no lengths of lines. The text only says that the geometry type MUST agree with
+  the topology that the layout declares, and not what counts as agreeing.
+
+From reading their source, the reference implementation (Rust) and the TypeScript one
+both do what the test tiles say. The second rule is intended: without lines, a reader
+never needs their lengths, as
+[a change to the TypeScript decoder](https://github.com/maplibre/maplibre-tile-spec/pull/2301)
+explains. The text of version 2 says that the Rust implementation is right where the
+two disagree. So these are gaps in the text, not errors in the implementation.
 
 *What to do:* readers should keep the roles of the rings until the shapes are drawn,
 and not flatten the rings and judge them by the sign again. Writers should follow
