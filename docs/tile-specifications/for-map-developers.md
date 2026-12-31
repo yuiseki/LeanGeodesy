@@ -31,6 +31,13 @@ tiles. No knowledge of Lean, proofs or geodesy is needed.
    (Section 6)
 9. Dropping areas that rounding flattened or turned over opens no gap if all areas
    are triangles. With four corners it can. (Section 6)
+10. MapLibre Tile (MLT) tells outer rings and holes apart by counting rings, not by
+    the sign of their area. So the format itself does not have the problem in 7. It
+    comes back when a program that has decoded the tile goes by the sign again.
+    (Section 7)
+11. A layer of MLT is read back from its bytes, whatever coding of the specification
+    the writer chose. This is proved for version 1 and for the experimental
+    version 2. (Section 7)
 
 These are statements about rules, texts and the inputs we tried. How often the
 cases occur in published tiles has not been measured.
@@ -247,21 +254,7 @@ without area in different ways, and of these we ran only vector-tile-js.
 units of the grid, it is enough that twice the area exceeds the length of the
 outline, measured along the axes, plus half the number of corners.
 
-**MapLibre Tile (MLT).** Version 1 of MLT stores how many rings each polygon has and
-takes the first as the outer ring. It says that decoders MUST take outer rings and
-holes from this, not from the winding. **Proved:** the columns give back every mixture of the six kinds of shape,
-each list of shapes has only one set of columns, and moving the vertices, by rounding for example,
-never changes which ring is a hole. So the format itself does not have this problem.
-**Proved** as well: a whole layer is read back from its bytes, whatever coding the writer
-chose for each stream. This includes FastPFOR, FSST and the triangles for drawing.
-
-**Run.** It can come back after decoding. We wrote the rounded polygon above as an MLT
-tile by hand. `@maplibre/mlt` 1.6.1 reads both rings as one polygon, as it should.
-MapLibre GL JS (source of `main` at `e5e2eb37b`) then passes the plain list of rings to
-`classifyRings`, which goes by the sign. Given these rings, `classifyRings` of
-`@maplibre/maplibre-gl-style-spec` 27.7.0 returns the hole as a polygon. We ran these two
-packages, not the drawing of a map, and we have not looked for published tiles with
-such a polygon.
+MapLibre Tile does not rely on the sign for this; see section 7.
 
 ## 6. Dropping spoiled rings can open a gap
 
@@ -290,7 +283,89 @@ judge a ring with more than three corners by the sign of its area alone: check
 whether it crosses itself, and repair the area together with its neighbours, or
 split it into triangles first.
 
-## 7. Checklist
+## 7. MapLibre Tile (MLT)
+
+MLT stores much the same features as MVT, but column by column. This section is
+about maplibre-tile-spec at `ff9c566`. Version 1 is stable. Version 2 is
+experimental: it can change without notice, and what follows may change with it.
+
+### Outer rings and holes
+
+**Text.** Both versions store how many rings each polygon has. The first is the
+outer ring and the others are holes. Decoders MUST take the roles from this, not
+from the winding. The winding is fixed as in MVT, but a ring without area may wind
+either way.
+
+**Proved.** The columns of version 1 give back every mixture of the six kinds of
+shape, and each list of shapes has only one set of columns. Moving the vertices, by
+rounding for example, never changes which ring is a hole.
+
+**Run.** The problem of section 5 can still come back after decoding.
+
+1. We wrote the rounded polygon of section 5 as a version 1 tile by hand. Its outer
+   ring has no area and its hole winds the right way, so it does not break the rule
+   about winding.
+2. `@maplibre/mlt` 1.6.1 reads both rings as one polygon, as it should.
+3. The source of MapLibre GL JS (`main` at `e5e2eb37b`) then passes the plain list of
+   rings to `classifyRings`, which goes by the sign.
+4. Given these rings, `classifyRings` of `@maplibre/maplibre-gl-style-spec` 27.7.0
+   returns the hole as a polygon.
+
+We ran the packages in 2 and 4; 3 is from reading the source. We did not draw a map.
+
+### Rounding
+
+**Text.** We found no sentence in either version that names a rounding rule for
+coordinates, so section 4 applies to MLT too. The extent in version 2 is always a
+power of two, so rounding halves to even also agrees between neighbours. In
+version 1 the extent may be odd, and then it can differ.
+
+### Reading a layer back from its bytes
+
+The same column can be written in many ways: differences, runs, FastPFOR,
+dictionaries or FSST for strings, and more. The writer chooses for each column.
+
+**Proved.** Whatever the writer chose, the whole layer is read back from its bytes.
+So two different layers never have the same bytes. For version 2 this includes
+heights, nested properties, 3D meshes, and values for each vertex or triangle. For
+version 2 we also proved that every layer that meets the conditions, with numbers
+that fit into 32 bits, can be written.
+
+**Run.** The reader in the proofs can be run. We used the official test tiles to
+check that we had not misread the specification.
+
+| Version | Valid tiles | Malformed tiles |
+|---|---|---|
+| 1 | all 604 as expected | all 174 refused |
+| 2 | all 792 as expected | 225 of 226 refused |
+
+Some of the expected files leave out the triangles for drawing; there we checked only
+their area. It was that of the shape except for five shapes, two in version 1 and three
+in version 2, such as shapes that cross themselves. The last malformed tile claims more than two billion features in 22
+bytes. Our reader ran out of memory before it could refuse it.
+
+On 94 tiles of the whole world (version 1, written by Cosmotiler and Planetiler) we
+also compared with `@maplibre/mlt` 1.6.1. Only two feature ids above `2^63` differed.
+The cause was in `@maplibre/mlt`, and it
+[has been fixed upstream](https://github.com/maplibre/maplibre-tile-spec/pull/2352).
+
+### Rules that we found only in the test tiles
+
+**Text.** The test tiles of version 2 contain two rules that we did not find in the
+text:
+
+- In a column of strings, text may follow the last string. (For strings that share
+  prefixes, the text says that anything left over is refused.)
+- A layer with only a MultiLineString without lines may be written in a layout that
+  has no lengths of lines.
+
+*What to do:* readers should keep the roles of the rings until the shapes are drawn,
+and not flatten the rings and judge them by the sign again. Writers should follow
+sections 4 and 6: an outer ring that rounding turned over breaks the rule about
+winding in MLT too. When you write a decoder, use the test tiles as well as the text,
+and check the counts that a tile claims before you allocate memory for them.
+
+## 8. Checklist
 
 For a tile specification:
 
@@ -300,12 +375,13 @@ For a tile specification:
 4. Whether keys must be unique, and whether ranges may overlap.
 5. How coordinates are rounded.
 6. What a writer does with a ring that lost its area or turned over.
+7. What tells an outer ring from a hole: the sign of the area, or something stored.
 
 For an implementation, useful test inputs are: longitudes −180, 0, 180 and just
 short of 180; both poles; a point on an inner tile edge; a point in the left
 margin of a tile; a hole in a very thin polygon.
 
-## 8. What we do not claim
+## 9. What we do not claim
 
 - That any map service shows wrong maps. We have not measured how often these
   cases occur in published tiles.
@@ -317,14 +393,17 @@ margin of a tile; a hole in a very thin polygon.
   Where the text is silent there is nothing to violate.
 - Anything about floating point. The theorems use exact numbers.
 - That compression is right. The theorems about PMTiles and MVT start from the
-  uncompressed bytes or numbers.
+  uncompressed bytes or numbers. For MLT we cover the codings inside the format, such
+  as FastPFOR and FSST, but not gzip or the like around a whole tile.
+- That our definitions of MLT match the text of its specification. We only tested
+  this, with the test tiles.
 
 Two AI agents from other providers reviewed the repository before this text was
 written. They found one wrong description and some comments that said more than
 the theorems, which have been corrected, and the counterexamples to the repair in
 section 6.
 
-## 9. Where to look
+## 10. Where to look
 
 | Section | File | Theorems |
 |---|---|---|
@@ -334,6 +413,8 @@ section 6.
 | 4 | [`VectorTile/Seam.lean`](../../LeanGeodesy/VectorTile/Seam.lean) | `round_neighbour`, `evenRound_neighbour`, `awayRound_neighbour_iff`, `cut_neighbour_iff` |
 | 5 | [`VectorTile/Winding.lean`](../../LeanGeodesy/VectorTile/Winding.lean) | `outer_lost`, `hole_to_polygon`, `sign_kept` |
 | 6 | [`VectorTile/Cover.lean`](../../LeanGeodesy/VectorTile/Cover.lean), [`VectorTile/Drop.lean`](../../LeanGeodesy/VectorTile/Drop.lean) | `classify_prune`, `no_gap`, `gap_without_node`, `drop_triangles_no_gap`, `drop_quad_gap` |
+| 7, version 1 | [`MapLibre/Topology.lean`](../../LeanGeodesy/MapLibre/Topology.lean), [`MapLibre/Layer.lean`](../../LeanGeodesy/MapLibre/Layer.lean) | `decode_encode`, `encode_decode`, `decode_map`, `readBody_of`, `IsBody.unique` |
+| 7, version 2 | [`MapLibre/Layer2.lean`](../../LeanGeodesy/MapLibre/Layer2.lean), [`MapLibre/Store.lean`](../../LeanGeodesy/MapLibre/Store.lean) | `Two.readBody_of`, `Two.IsBody.unique`, `Two.readTile_of`, `Two.exists_body` |
 
 `lake exe cache get && lake build` checks every proof in the library. You do not
 have to read the proofs to use them: read the statement of a theorem and the
@@ -343,4 +424,5 @@ Specifications:
 [MBTiles 1.3](https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md),
 [PMTiles v3](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md),
 [Mapbox Vector Tile 2.1](https://github.com/mapbox/vector-tile-spec/tree/master/2.1),
+MapLibre Tile [version 1](https://github.com/maplibre/maplibre-tile-spec/blob/ff9c566/docs/specification/v1.md) and [version 2](https://github.com/maplibre/maplibre-tile-spec/blob/ff9c566/docs/specification/v2.md),
 [EqualTiles](https://github.com/kenjiyoshidahome2026-bit/equaltiles/blob/229c52943c7aeb91a2485262c57a655286716305/SPEC.md).
