@@ -117,6 +117,8 @@ import LeanGeodesy.VectorTile.Counts
 import LeanGeodesy.MapLibre.Words
 import LeanGeodesy.MapLibre.Topology
 import LeanGeodesy.MapLibre.Text
+import LeanGeodesy.MapLibre.Stream
+import LeanGeodesy.MapLibre.Layer
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

@@ -359,6 +359,13 @@ theorem varint_length_le {n k : ℕ} (h : n < 128 ^ (k + 1)) : (writeVarint n).l
     · have := ih (n := n / 128) (Nat.div_lt_of_lt_mul (by rw [pow_succ] at h; linarith))
       simp only [List.length_cons]; omega
 
+/-- Read a number, and refuse a form that is longer than needed. -/
+def readNum (l : List ℕ) : Option (ℕ × List ℕ) :=
+  (readVarint l).bind fun r => if writeVarint r.1 ++ r.2 = l then some r else none
+
+theorem readNum_writeVarint (n : ℕ) (l : List ℕ) : readNum (writeVarint n ++ l) = some (n, l) := by
+  rw [readNum, Elevation.readVarint_writeVarint, Option.bind_some, ite_eq_left rfl]
+
 theorem varint_32 {n : ℕ} (h : n < 2 ^ 32) : (writeVarint n).length ≤ 5 :=
   varint_length_le (k := 4) (h.trans (by norm_num))
 

@@ -252,6 +252,9 @@ takes the first as the outer ring. It says that decoders MUST take outer rings a
 holes from this, not from the winding. **Proved:** the columns give back every mixture of the six kinds of shape,
 each list of shapes has only one set of columns, and moving the vertices, by rounding for example,
 never changes which ring is a hole. So the format itself does not have this problem.
+**Proved** as well: a whole layer is read back from its bytes, whatever coding the writer
+chose for each stream. FastPFOR, FSST, triangles and vertices stored without steps are not
+covered.
 
 **Run.** It can come back after decoding. We wrote the rounded polygon above as an MLT
 tile by hand. `@maplibre/mlt` 1.6.1 reads both rings as one polygon, as it should.

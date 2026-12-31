@@ -789,8 +789,25 @@ Version 1 of MapLibre Tile (MLT) stores a layer in columns.
   from one string into the next (`symbols_across`), and layers of an unknown
   format that are skipped (`readFrames_writeFrames`).
 
-Not covered: FastPFOR, Morton vertex dictionaries, triangles, column metadata,
-the whole layer from its bytes, and version 2.
+- Streams (`MapLibre.Stream`): a header with its payload (`readStream_bytes`),
+  whole numbers in any coding, as variable-length numbers or fixed words
+  (`readInts_of`), bits (`readBools_of`), and vertices as steps (`readSteps_of`)
+  or as codes along the Z-order curve (`readCodes_of`).
+- A whole layer (`MapLibre.Layer`): `IsBody L w` says that the bytes `w` are one
+  of the ways to write the layer `L`. The reader gives `L` back for each of them
+  (`readBody_of`), so two layers never have the same bytes (`IsBody.unique`), and
+  a tile gives back its layers (`readTile_of`). This includes strings with their
+  own dictionary, with one shared by several columns (`gives_shared`), or with
+  none, and vertices with a dictionary.
+
+The reader can be run. We compared it with the test tiles of
+maplibre-tile-spec (`ff9c566`), version 1. Of 604 valid tiles, 467 gave the
+expected shapes, properties and numbers, and it refused the other 137, all of
+which use something from the list below. It refused all 174 malformed tiles.
+This is a test, not a proof that the definitions match the text of the format.
+
+Not covered: FastPFOR, FSST in a layer, triangles, vertices stored without steps,
+and version 2.
 
 ### HEALPix
 
@@ -1189,7 +1206,9 @@ other file refers to the labels.
 | `LeanGeodesy/VectorTile/Cover.lean` | Rounding a map of areas: no gap with shared points, no overlap when no triangle turns over; leaving out lost rings with their holes |
 | `LeanGeodesy/MapLibre/Words.lean` | MapLibre tiles: columns of numbers by differences and runs, numbers as bytes |
 | `LeanGeodesy/MapLibre/Topology.lean` | MapLibre tiles: the six kinds of shape in columns, read back in one way |
-| `LeanGeodesy/MapLibre/Text.lean` | MapLibre tiles: missing values, strings, dictionaries, layers |
+| `LeanGeodesy/MapLibre/Text.lean` | MapLibre tiles: missing values, strings, dictionaries, frames |
+| `LeanGeodesy/MapLibre/Stream.lean` | MapLibre tiles: streams of numbers, bits and vertices from their bytes |
+| `LeanGeodesy/MapLibre/Layer.lean` | MapLibre tiles: a whole layer and a whole tile from their bytes |
 | `LeanGeodesy/VectorTile/Drop.lean` | Leaving out areas that rounding turned over: no gap for triangles, counterexamples for four corners and for a filled hole |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |

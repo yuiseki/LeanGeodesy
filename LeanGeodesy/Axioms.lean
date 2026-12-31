@@ -5122,3 +5122,99 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.MapLibre.frames_append' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.MapLibre.frames_append
+
+/-- info: 'Geodesy.MapLibre.readNum_writeVarint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readNum_writeVarint
+
+/-- info: 'Geodesy.MapLibre.readStream_bytes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readStream_bytes
+
+/-- info: 'Geodesy.MapLibre.ofLowFirst_lowFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.ofLowFirst_lowFirst
+
+/-- info: 'Geodesy.MapLibre.gives_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_word
+
+/-- info: 'Geodesy.MapLibre.readInts_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readInts_of
+
+/-- info: 'Geodesy.MapLibre.readNats_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readNats_of
+
+/-- info: 'Geodesy.MapLibre.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.unpack_pack
+
+/-- info: 'Geodesy.MapLibre.readBools_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readBools_of
+
+/-- info: 'Geodesy.MapLibre.readSteps_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readSteps_of
+
+/-- info: 'Geodesy.MapLibre.ofZCode_zCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.ofZCode_zCode
+
+/-- info: 'Geodesy.MapLibre.readCodes_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readCodes_of
+
+/-- info: 'Geodesy.MapLibre.gives_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_head
+
+/-- info: 'Geodesy.MapLibre.readStrings_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readStrings_of
+
+/-- info: 'Geodesy.MapLibre.readData_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readData_of
+
+/-- info: 'Geodesy.MapLibre.readPicked_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readPicked_of
+
+/-- info: 'Geodesy.MapLibre.gives_shapes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_shapes
+
+/-- info: 'Geodesy.MapLibre.gives_column' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_column
+
+/-- info: 'Geodesy.MapLibre.readBody_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readBody_of
+
+/-- info: 'Geodesy.MapLibre.IsBody.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.IsBody.unique
+
+/-- info: 'Geodesy.MapLibre.readTile_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.readTile_of
+
+/-- info: 'Geodesy.MapLibre.gives_itemHead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_itemHead
+
+/-- info: 'Geodesy.MapLibre.gives_item' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_item
+
+/-- info: 'Geodesy.MapLibre.gives_items' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_items
+
+/-- info: 'Geodesy.MapLibre.gives_shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.MapLibre.gives_shared

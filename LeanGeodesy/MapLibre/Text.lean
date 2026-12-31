@@ -1,5 +1,5 @@
 import LeanGeodesy.MapLibre.Topology
-import LeanGeodesy.Elevation.Residual
+import LeanGeodesy.MapLibre.Words
 
 /-!
 # Properties and layers in a MapLibre tile
@@ -203,7 +203,7 @@ theorem symbols_example : (expandSymbols [[97, 98], [99, 100]] [0, 1, 0, 255, 0x
 
 /-! ### Layers -/
 
-open Elevation (readVarint writeVarint readVarint_writeVarint)
+open Elevation (writeVarint)
 
 /-- A layer with the number of its format, after its size. -/
 def writeFrame (f : ℕ × List ℕ) : List ℕ := writeVarint (f.2.length + 1) ++ f.1 :: f.2
@@ -212,7 +212,7 @@ def writeFrame (f : ℕ × List ℕ) : List ℕ := writeVarint (f.2.length + 1) 
 def readFrames (known : ℕ → Bool) : ℕ → List ℕ → Option (List (ℕ × List ℕ))
   | _, [] => some []
   | 0, _ :: _ => none
-  | fuel + 1, b :: l => (readVarint (b :: l)).bind fun s => (takeN s.1 s.2).bind fun r =>
+  | fuel + 1, b :: l => (readNum (b :: l)).bind fun s => (takeN s.1 s.2).bind fun r =>
       match r.1 with
       | [] => none
       | t :: body => (readFrames known fuel r.2).map fun fs => if known t then (t, body) :: fs else fs
@@ -227,14 +227,14 @@ theorem readFrames_writeFrames (known : ℕ → Bool) (fs : List (ℕ × List �
     obtain ⟨t, body⟩ := f
     obtain ⟨fuel, rfl⟩ : ∃ k, fuel = k + 1 := ⟨fuel - 1, by simp at hf; omega⟩
     have ih := ih fuel (by simpa using hf)
-    have h1 := readVarint_writeVarint (body.length + 1) (t :: body ++ fs.flatMap writeFrame)
+    have h1 := readNum_writeVarint (body.length + 1) (t :: body ++ fs.flatMap writeFrame)
     have h2 := takeN_append (t :: body) (fs.flatMap writeFrame)
     rw [List.length_cons] at h2
     rw [List.flatMap_cons, writeFrame, List.append_assoc]
     dsimp only
     generalize hw : writeVarint (body.length + 1) ++ (t :: body ++ fs.flatMap writeFrame) = w at h1 ⊢
     cases w with
-    | nil => simp [readVarint] at h1
+    | nil => simp [readNum, Elevation.readVarint] at h1
     | cons b w =>
       rw [readFrames, h1, Option.bind_some, h2, Option.bind_some]
       dsimp only
