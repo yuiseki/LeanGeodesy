@@ -219,7 +219,8 @@ above, and [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100), sti
 open, discusses the limits of the repair.
 [#87](https://github.com/tilezen/mapbox-vector-tile/issues/87), "Outer rings
 sometimes dropped", is also open; we do not know whether it has the same cause. We
-found no report of a hole that is left as a polygon.
+found no report of a hole that is left as a polygon, so we added this example to
+#100 in [a comment](https://github.com/tilezen/mapbox-vector-tile/issues/100#issuecomment-8253113323).
 
 `classifyRings` of vector-tile-js 3.0.0 does the same with the rounded rings.
 There the input is already bad: a reviewer who looked at the encoded numbers

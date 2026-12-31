@@ -146,7 +146,7 @@ print(vt.decode(data, default_options=options)["x"]["features"][0]["geometry"])
 
 ![3 つの段階。穴のある細い三角形。丸めた後、外周は線になっている。修復した後、穴が塗りつぶされた三角形になっている。](hole-after-repair.png)
 
-丸めで図形が不正になること自体は、このプロジェクトでも知られています。[#45](https://github.com/tilezen/mapbox-vector-tile/issues/45) をきっかけに上の設定が加わり、未解決の [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100) では修復の限界が議論されています。[#87](https://github.com/tilezen/mapbox-vector-tile/issues/87)「Outer rings sometimes dropped」も未解決ですが、同じ原因かどうかはわかりません。穴がポリゴンとして残るという報告は、見つかりませんでした。
+丸めで図形が不正になること自体は、このプロジェクトでも知られています。[#45](https://github.com/tilezen/mapbox-vector-tile/issues/45) をきっかけに上の設定が加わり、未解決の [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100) では修復の限界が議論されています。[#87](https://github.com/tilezen/mapbox-vector-tile/issues/87)「Outer rings sometimes dropped」も未解決ですが、同じ原因かどうかはわかりません。穴がポリゴンとして残るという報告は見つからなかったため、この例を #100 に[コメント](https://github.com/tilezen/mapbox-vector-tile/issues/100#issuecomment-8253113323)しました。
 
 vector-tile-js 3.0.0 の `classifyRings` も、丸めた後の輪を渡すと同じ結果になります。ただし、この時点で入力はすでに不正です。書き出された数値を調べた査読者によると、外周の点の数が、MVT 2.1 の求める数に足りていません。まず直すべきなのは、書き出し側です。
 
