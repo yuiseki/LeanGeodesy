@@ -152,6 +152,9 @@ On the sphere unless stated. "Local" means the scale factors at a point.
 | Why does Web Mercator distort area? | `webMercator_areaScale_gt_one` |
 | Why is a rhumb line straight on Mercator? | `constantBearing_iff_mercatorLine` |
 | How do a great circle and a rhumb line differ? | `greatCircleDistance_lt_rhumb_A_B` |
+| Do the usual formulas for bearing and destination arrive? | `course_bearing`, `direction_dest` |
+| Which point of a road is nearest on the sphere? | `angle_nearestOnArc_le` |
+| Which area does a map library compute for a polygon? | `lonLatRingArea_eq_sum_band`, `lonLatRingArea_octant` |
 | What does an azimuthal equidistant buffer mean? | `image_geodesicCircle`, `image_geodesicDisk` |
 | What does conformal mean mathematically? | `isConformal_iff_firstForm` |
 | Why do tile indices form a quadtree, and what do Morton and Hilbert orders guarantee? | `parent_tileOfPoint`, `morton_eq_interleave`, `hilbert_adjacent` |

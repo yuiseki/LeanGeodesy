@@ -1081,6 +1081,38 @@ unit vectors (`angle_le_angle_add_angle`), proved here. It was written when
 Mathlib (`v4.16.0`) listed it only as `proof_wanted`; Mathlib has since proved
 it as `InnerProductGeometry.angle_le_angle_add_angle`.
 
+### Measuring on the sphere as map libraries do
+
+The formulas that map libraries such as Turf.js evaluate for bearings, destinations, midpoints,
+distances to lines and areas. They are proved over the real numbers; the rounding of floating-point
+arithmetic is not covered.
+
+- Bearing and destination (`Geodesic.Course`). Leaving at the computed bearing and going the central
+  angle arrives, for any two positions (`course_bearing`), along the great-circle arc
+  (`course_bearing_eq_greatArc`), and no other bearing does (`bearing_course`). The formulas for the
+  latitude and longitude of the destination are right from everywhere but a pole (`direction_dest`).
+  At a pole both arguments of the two-argument arctangent are zero (`dest_at_pole`), so programs that
+  use it there return a longitude that does not follow the bearing; `course_north_pole` states the
+  right one.
+- Midpoint and arrival. Half the way is equally far from both ends (`angle_course_half`) and the middle
+  of the arc (`course_half`). The final bearing is that of the way back plus half a turn
+  (`hasDerivAt_course_arrival`).
+- Nearest point of a great-circle arc (`Geodesic.NearestArc`). Two signs decide whether the foot of the
+  perpendicular lies between the ends. The answer is on the arc (`nearestOnArc_mem`) and no point of the
+  arc is nearer (`angle_nearestOnArc_le`). `cross_foot`, `cross_test_u` and `cross_test_w` connect it to
+  the usual computation with cross products. Equal and opposite ends are excluded.
+- Rhumb lines (`Projection.RhumbFormulas`). The rhumb line that leaves at the computed bearing arrives
+  (`rhumbLon_rhumbBearing`), the computed distance is its length (`rhumbDelta_eq_curveLength`), also
+  along a parallel (`rhumbDelta_parallel`) and in the other direction (`rhumbDelta_comm`), and the
+  computed destination lies on it (`rhumbDest_on_line`).
+- The area of a ring of longitudes and latitudes (`Projection.RingArea`), `R² / 2 · ∑ (λ_{i+2} - λ_i)
+  sin φ_{i+1}`. It is the area on Lambert's cylindrical equal-area map (`lonLatRingArea_eq_area2`), so it
+  is exact when the sides are straight on that map (`lonLatRingArea_eq_sum_band`), as meridians and
+  parallels are, and not when they are great circles: for an eighth of the sphere with one corner at the
+  pole it gives half (`lonLatRingArea_octant`), and all of it when the pole is written once for each
+  meridian (`lonLatRingArea_octant_two_poles`). How far the two areas differ for small rings is not
+  estimated here.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1190,6 +1222,10 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/Azimuthal.lean` | Azimuthal equidistant projection; Mercator does not keep azimuths |
 | `LeanGeodesy/Projection/Rhumb.lean` | Rhumb lines: constant bearing is a straight Mercator line |
 | `LeanGeodesy/Projection/RhumbVsGreatCircle.lean` | Curve length; great circle versus rhumb line from 45° N 0° to 45° N 90° E |
+| `LeanGeodesy/Geodesic/Course.lean` | Bearing, destination and midpoint on the sphere |
+| `LeanGeodesy/Geodesic/NearestArc.lean` | The nearest point of a great-circle arc |
+| `LeanGeodesy/Projection/RhumbFormulas.lean` | Bearing, distance and destination along a rhumb line |
+| `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |
 | `LeanGeodesy/Projection/Buffer.lean` | Azimuthal equidistant buffers: exact circles and disks, enlarged areas |
 | `LeanGeodesy/Projection/FirstForm.lean` | The first fundamental form behind rhumb lines, cell areas and conformality |
 | `LeanGeodesy/Tiles/Grid.lean` | The integer tile grid of Web Mercator |

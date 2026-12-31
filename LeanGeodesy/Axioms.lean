@@ -5350,3 +5350,107 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.MapLibre.Two.exists_body' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.MapLibre.Two.exists_body
+
+/-- info: 'Geodesy.Geodesic.direction_dest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.direction_dest
+
+/-- info: 'Geodesy.Geodesic.dest_at_pole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.dest_at_pole
+
+/-- info: 'Geodesy.Geodesic.course_north_pole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.course_north_pole
+
+/-- info: 'Geodesy.Geodesic.course_bearing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.course_bearing
+
+/-- info: 'Geodesy.Geodesic.course_bearing_eq_greatArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.course_bearing_eq_greatArc
+
+/-- info: 'Geodesy.Geodesic.bearing_course' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.bearing_course
+
+/-- info: 'Geodesy.Geodesic.course_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.course_half
+
+/-- info: 'Geodesy.Geodesic.angle_course_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.angle_course_half
+
+/-- info: 'Geodesy.Geodesic.hasDerivAt_course_arrival' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.hasDerivAt_course_arrival
+
+/-- info: 'Geodesy.Geodesic.course_backward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.course_backward
+
+/-- info: 'Geodesy.Geodesic.heading_hasBearing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.heading_hasBearing
+
+/-- info: 'Geodesy.Geodesic.nearestOnArc_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.nearestOnArc_mem
+
+/-- info: 'Geodesy.Geodesic.angle_nearestOnArc_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.angle_nearestOnArc_le
+
+/-- info: 'Geodesy.Geodesic.equidistant_of_foot_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.equidistant_of_foot_zero
+
+/-- info: 'Geodesy.Geodesic.cross_foot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.cross_foot
+
+/-- info: 'Geodesy.Geodesic.cross_test_u' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.cross_test_u
+
+/-- info: 'Geodesy.Geodesic.cross_test_w' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.cross_test_w
+
+/-- info: 'Geodesy.Projection.rhumbLon_rhumbBearing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.rhumbLon_rhumbBearing
+
+/-- info: 'Geodesy.Projection.rhumbDelta_eq_curveLength' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.rhumbDelta_eq_curveLength
+
+/-- info: 'Geodesy.Projection.rhumbDelta_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.rhumbDelta_comm
+
+/-- info: 'Geodesy.Projection.rhumbDelta_parallel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.rhumbDelta_parallel
+
+/-- info: 'Geodesy.Projection.rhumbDest_on_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.rhumbDest_on_line
+
+/-- info: 'Geodesy.Projection.lonLatRingArea_eq_area2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.lonLatRingArea_eq_area2
+
+/-- info: 'Geodesy.Projection.lonLatRingArea_eq_sum_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.lonLatRingArea_eq_sum_band
+
+/-- info: 'Geodesy.Projection.lonLatRingArea_octant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.lonLatRingArea_octant
+
+/-- info: 'Geodesy.Projection.lonLatRingArea_octant_two_poles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Projection.lonLatRingArea_octant_two_poles

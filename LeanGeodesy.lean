@@ -135,3 +135,7 @@ import LeanGeodesy.Elevation.Predict
 import LeanGeodesy.Elevation.Exact
 import LeanGeodesy.Elevation.Neighbours
 import LeanGeodesy.Elevation.AdaptiveModel
+import LeanGeodesy.Geodesic.Course
+import LeanGeodesy.Geodesic.NearestArc
+import LeanGeodesy.Projection.RhumbFormulas
+import LeanGeodesy.Projection.RingArea
