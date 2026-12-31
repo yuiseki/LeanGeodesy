@@ -1138,6 +1138,18 @@ the ellipsoid built this way has the speed `b √(1 + k² sin² σ)`, `k² = e'�
 along the normal (`auxTangent_deriv_normal`). Meridians are left out. That these curves are the shortest ones,
 the series for the integrals and the convergence of the iterations are not proved.
 
+### Geodesic.PolygonArea
+
+The area of a polygon on the ellipsoid as a sum of one integral for each side, the area between the side and the
+equator (`ringArea`). If the ring passes north of the points of a region once more in one direction than in the
+other, and equally often for all other points, the sum is the area of the region, with a sign for the direction
+(`ringArea_eq`, `ringArea_eq_neg`). A ring once around a pole needs half of the area of the ellipsoid in addition
+(`ringArea_around_pole`, `ellipsoidArea_whole`). Geodesics other than meridians are graphs over the longitude
+(`exists_latitude`), and `sideArea_geodesic` gives their integral on the auxiliary sphere. Holes are subtracted
+(`ellipsoidArea_sdiff_holes`). That a simple ring has these crossing numbers is a hypothesis; for the region
+between two curves it is proved (`ringArea_between`). Longitudes are unwrapped. Series for the integral are not
+covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1254,6 +1266,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Geodesic/PolygonArea.lean` | Area of a polygon on the ellipsoid from one integral for each side; poles and holes |
 | `LeanGeodesy/Spherical/HemisphereConvex.lean` | Intersections of hemispheres are convex, so a region with a dent is none |
 | `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |
 | `LeanGeodesy/Projection/Buffer.lean` | Azimuthal equidistant buffers: exact circles and disks, enlarged areas |

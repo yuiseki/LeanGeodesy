@@ -142,5 +142,6 @@ import LeanGeodesy.Projection.RhumbLonger
 import LeanGeodesy.Projection.MercatorDistance
 import LeanGeodesy.Geodesic.EllipsoidDistance
 import LeanGeodesy.Geodesic.AuxiliarySphere
+import LeanGeodesy.Geodesic.PolygonArea
 import LeanGeodesy.Spherical.HemisphereConvex
 import LeanGeodesy.Projection.RingArea

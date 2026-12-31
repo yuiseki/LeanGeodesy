@@ -5506,3 +5506,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Geodesic.greatArc_mem_hemispheres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Geodesic.greatArc_mem_hemispheres
+
+/-- info: 'Geodesy.PolygonArea.ringArea_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.ringArea_eq
+
+/-- info: 'Geodesy.PolygonArea.ringArea_around_pole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.ringArea_around_pole
+
+/-- info: 'Geodesy.PolygonArea.ringArea_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.ringArea_between
+
+/-- info: 'Geodesy.PolygonArea.exists_latitude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.exists_latitude
+
+/-- info: 'Geodesy.PolygonArea.sideArea_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.sideArea_geodesic
+
+/-- info: 'Geodesy.PolygonArea.ellipsoidArea_sdiff_holes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.PolygonArea.ellipsoidArea_sdiff_holes
