@@ -138,4 +138,5 @@ import LeanGeodesy.Elevation.AdaptiveModel
 import LeanGeodesy.Geodesic.Course
 import LeanGeodesy.Geodesic.NearestArc
 import LeanGeodesy.Projection.RhumbFormulas
+import LeanGeodesy.Projection.RhumbLonger
 import LeanGeodesy.Projection.RingArea

@@ -1104,7 +1104,9 @@ arithmetic is not covered.
 - Rhumb lines (`Projection.RhumbFormulas`). The rhumb line that leaves at the computed bearing arrives
   (`rhumbLon_rhumbBearing`), the computed distance is its length (`rhumbDelta_eq_curveLength`), also
   along a parallel (`rhumbDelta_parallel`) and in the other direction (`rhumbDelta_comm`), and the
-  computed destination lies on it (`rhumbDest_on_line`).
+  computed destination lies on it (`rhumbDest_on_line`). It is never shorter than
+  the great circle (`Projection.RhumbLonger`, `greatCircleDistance_le_rhumb`). When the two are equal is
+  not settled here.
 - The area of a ring of longitudes and latitudes (`Projection.RingArea`), `R² / 2 · ∑ (λ_{i+2} - λ_i)
   sin φ_{i+1}`. It is the area on Lambert's cylindrical equal-area map (`lonLatRingArea_eq_area2`), so it
   is exact when the sides are straight on that map (`lonLatRingArea_eq_sum_band`), as meridians and
@@ -1225,6 +1227,7 @@ other file refers to the labels.
 | `LeanGeodesy/Geodesic/Course.lean` | Bearing, destination and midpoint on the sphere |
 | `LeanGeodesy/Geodesic/NearestArc.lean` | The nearest point of a great-circle arc |
 | `LeanGeodesy/Projection/RhumbFormulas.lean` | Bearing, distance and destination along a rhumb line |
+| `LeanGeodesy/Projection/RhumbLonger.lean` | A rhumb line is never shorter than the great circle |
 | `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |
 | `LeanGeodesy/Projection/Buffer.lean` | Azimuthal equidistant buffers: exact circles and disks, enlarged areas |
 | `LeanGeodesy/Projection/FirstForm.lean` | The first fundamental form behind rhumb lines, cell areas and conformality |
