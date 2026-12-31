@@ -107,6 +107,9 @@ import LeanGeodesy.Tiles.RowTable
 import LeanGeodesy.Tiles.Directory
 import LeanGeodesy.Tiles.Numbers
 import LeanGeodesy.HEALPix.SchemeSound
+import LeanGeodesy.VectorTile.Commands
+import LeanGeodesy.VectorTile.Seam
+import LeanGeodesy.VectorTile.Winding
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

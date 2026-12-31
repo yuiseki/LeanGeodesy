@@ -705,6 +705,36 @@ tile above as well (`Nested`), and in the same tile however the place is written
 
 These are statements about rules, not about programs.
 
+### Inside a vector tile
+
+- Commands (`VectorTile.Commands`): points, lines and rings are read back from
+  the list of numbers (`readPoints_writePoints`, `readPaths_writePaths`), with
+  the examples of the specification; steps between points within `2^30 - 1` of
+  the corner fit in 32 bits (`step_bound`).
+- Seams (`VectorTile.Seam`): a point in the margin is `x` for one tile and
+  `x - E` for its neighbour.
+
+| Rounding | The neighbour gets the same point |
+|---|---|
+| halves up (`round`) | always (`round_neighbour`) |
+| halves to even | when `E` is even (`evenRound_neighbour`), not when odd (`evenRound_odd`) |
+| halves away from zero | but for the halves (`awayRound_neighbour_iff`) |
+| digits cut off | only on the grid (`cut_neighbour_iff`), else one step off (`cut_neighbour`) |
+
+  Lines between rounded points stay within half a step (`rounded_segment_near`).
+  Cut on the seam they meet (`seam_exact`); cut out in the margin they miss each
+  other by at most one step (`buffer_gap_le`), and may (`buffer_gap`). A point in
+  the middle of an edge may leave the edge (`tee_gap`). Rounding at one zoom and
+  again at the zoom above is not rounding once (`twice_rounded_differs`).
+- Rings (`VectorTile.Winding`): the sign of the area does not depend on the tile
+  (`area2_shift`) and turns over with the vertical axis (`area2_flip`). It is
+  kept by rounding when twice the area is more than the length along the axes
+  plus half the number of points (`sign_kept`); a small ring may turn over
+  (`rounded_to_hole`). A reader that calls the sign of the first ring "outer"
+  gives the polygons back when no ring has lost its area (`classify_groups`);
+  otherwise a hole becomes a polygon (`outer_lost`, `hole_to_polygon`) or a hole
+  of the polygon before (`hole_to_neighbour`).
+
 ### HEALPix
 
 HEALPix (Górski et al. 2005) cuts the sphere into `12 N²` pixels of equal
@@ -1094,6 +1124,9 @@ other file refers to the labels.
 | `LeanGeodesy/Tiles/Directory.lean` | Directories of PMTiles: bytes, look-up, halving, leaves, depth of the numbers |
 | `LeanGeodesy/Tiles/Numbers.lean` | Tile numbers apart, their size; positions as whole numbers of `10^-7` degrees |
 | `LeanGeodesy/HEALPix/SchemeSound.lean` | The equal-area tiles held against `Scheme.Sound`, with and without the poles |
+| `LeanGeodesy/VectorTile/Commands.lean` | Points, lines and rings as lists of numbers, read back; 32 bits |
+| `LeanGeodesy/VectorTile/Seam.lean` | Rounding that fits between neighbouring tiles, lines across a seam, rounding twice |
+| `LeanGeodesy/VectorTile/Winding.lean` | The sign of a ring under shifts, flips and rounding; outer rings and holes |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
 | `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |
