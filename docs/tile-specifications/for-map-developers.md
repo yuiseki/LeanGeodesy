@@ -80,7 +80,12 @@ The difference at 0 and 90 is a choice, not an error; a rule for tiling a raster
 need not be the rule for looking up a point. Column 4 at zoom 2 does not exist.
 The wiki formula, taken as it stands, gives it at 180. mercantile adds `1e-14`
 before rounding down, so a point just short of 180° is pushed over the edge. The
-affected strip is far below a millimetre wide.
+affected strip is about 0.4 micrometres wide at the equator.
+
+![Zoom 2 has columns 0 to 3. The point just short of 180 degrees gets column 4, and its quadkey is that of column 0.](column-past-the-edge.png)
+
+The quadkey of that tile is `20`, the key of column 0, so the point ends up on the
+other side of the world. The same happens to rows just inside the southern edge.
 
 **Proved.** This is not special to that number: whatever small amount is added
 before rounding down, some points short of the end get a tile that does not exist.
