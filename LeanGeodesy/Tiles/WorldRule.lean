@@ -15,8 +15,12 @@ A place is a longitude, any real number of radians, and a latitude.  Its tile is
   edge.
 * `cutScheme_not_respects`: **putting what is outside into the last tile gives 180 degrees west and
   180 degrees east different tiles**, though they are one meridian.
-* `worldScheme_sound`: **going round the world across and staying inside down settles everything**,
-  for all longitudes and all latitudes.
+* `worldScheme_sound`: **going round the world across and staying inside down settles all four**,
+  when two ways to write a place differ by whole turns of longitude (`SameTurn`).  What is north or
+  south of the square goes into the first or last row by the rule, not because it is drawn there.
+* `worldTile_pole`: **the poles are not settled**: a pole has every longitude, and gets different tiles
+  for different ones.  Web Mercator does not show the poles, so this matters only to a program that is
+  asked for them.
 * `worldScheme_south_sound`: and so it does with the rows counted from the south.
 * `worldTile_eq_tileOfPoint`: on the half-open square it is the tile of `Tiles.TileOfPoint`, so
   nothing changes for the points that had a tile.
@@ -149,7 +153,7 @@ theorem cutScheme_not_respects : ¬ cutScheme.Respects Square SameTurn := by
   rw [Int.toNat_of_nonneg (cutIx_mem 1 _).1, Int.toNat_of_nonneg (cutIx_mem 1 _).1] at e1
   exact cutIx_seam le_rfl e1.symm
 
-/-! ### A rule that settles everything -/
+/-! ### A rule that settles the four, for longitudes a turn apart -/
 
 /-- **The tile of a place**: round the world across, inside the square down. -/
 def worldTile (z : ℕ) (p : Place) : Tile z :=
@@ -158,7 +162,7 @@ def worldTile (z : ℕ) (p : Place) : Tile z :=
 /-- The tiles by that rule. -/
 def worldScheme : Scheme Place Tile := .ofRule worldTile fun _ => parent
 
-/-- **It settles everything**, for any set of places. -/
+/-- **It settles all four**, for any set of places, when only whole turns count as the same place. -/
 theorem worldScheme_sound (D : Set Place) : worldScheme.Sound D SameTurn :=
   Scheme.ofRule_sound D SameTurn (fun z _ _ => parent_mkTile (wrapIx_half z _) (cutIx_half z _))
     fun p _ q _ ⟨h, n, hn⟩ z => by
@@ -166,6 +170,21 @@ theorem worldScheme_sound (D : Set Place) : worldScheme.Sound D SameTurn :=
       simp only at h hn
       subst hn h
       exact mkTile_congr (by rw [across_turn, wrapIx_add_int]) rfl
+
+/-- **At a pole the tile depends on the longitude**, though all longitudes are one place there. -/
+theorem worldTile_pole : worldTile 1 (-(π / 2), π / 2) ≠ worldTile 1 (π / 2, π / 2) := by
+  have hp := Real.pi_pos
+  have a1 : across (-(π / 2), π / 2) = 1 / 4 := by unfold across; field_simp; norm_num
+  have a2 : across (π / 2, π / 2) = 3 / 4 := by unfold across; field_simp; norm_num
+  have w1 : wrapIx 1 (1 / 4) = 0 := by
+    rw [wrapIx_eq (by norm_num) (by norm_num), floorIx, Int.floor_eq_iff]; norm_num
+  have w2 : wrapIx 1 (3 / 4) = 1 := by
+    rw [wrapIx_eq (by norm_num) (by norm_num), floorIx, Int.floor_eq_iff]; norm_num
+  intro h
+  have h1 : (wrapIx 1 (across (-(π / 2), π / 2))).toNat = (wrapIx 1 (across (π / 2, π / 2))).toNat :=
+    congrArg (fun t : Tile 1 => (t.1 : ℕ)) h
+  rw [a1, a2, w1, w2] at h1
+  exact absurd h1 (by decide)
 
 /-- **And so it does with rows counted from the south**, when they are the same rows turned round. -/
 theorem worldScheme_south_sound (D : Set Place) :

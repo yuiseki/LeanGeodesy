@@ -19,8 +19,9 @@ it.  `Scheme` is what a specification says; it may say it badly.
 * `Sound.exists_rule`: every sound specification is such a rule.
 * `Sound.mem_ancestor`: the four laws reach over any number of zooms.
 * `exists_border`: **no specification escapes the question of borders**: on a connected domain with
-  two tiles there is a point with points of another tile as near as one likes.  So no tolerance and
-  no number of digits makes two programs agree everywhere; only the same rule does.
+  two tiles there is a point with points of another tile as near as one likes.  This is the
+  well-known fact that a locally constant function on a connected set is constant.  It says nothing
+  about rounding in programs; it says that the places near a border do not go away.
 -/
 
 namespace Geodesy.Tiles

@@ -111,6 +111,7 @@ import LeanGeodesy.VectorTile.Commands
 import LeanGeodesy.VectorTile.Seam
 import LeanGeodesy.VectorTile.Winding
 import LeanGeodesy.VectorTile.Cover
+import LeanGeodesy.VectorTile.Drop
 import LeanGeodesy.Tiles.Resample
 import LeanGeodesy.Elevation.Residual
 import LeanGeodesy.Elevation.TerrainRGB

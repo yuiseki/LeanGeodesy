@@ -3803,13 +3803,13 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Tiles.pmtilesId_injective
 
-/-- info: 'Geodesy.Tiles.equalTilesId_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Geodesy.Tiles.twelveFaceId_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Geodesy.Tiles.equalTilesId_injective
+#print axioms Geodesy.Tiles.twelveFaceId_injective
 
-/-- info: 'Geodesy.Tiles.equalTilesId_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Geodesy.Tiles.twelveFaceId_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Geodesy.Tiles.equalTilesId_lt
+#print axioms Geodesy.Tiles.twelveFaceId_lt
 
 /-- info: 'Geodesy.Tiles.weighted_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -4499,17 +4499,17 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Tiles.pmtiles_numbersApart
 
-/-- info: 'Geodesy.Tiles.equalTiles_numbersApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Geodesy.Tiles.twelveFace_numbersApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Geodesy.Tiles.equalTiles_numbersApart
+#print axioms Geodesy.Tiles.twelveFace_numbersApart
 
 /-- info: 'Geodesy.Tiles.pmtiles_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Tiles.pmtiles_numbersFit
 
-/-- info: 'Geodesy.Tiles.equalTiles_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Geodesy.Tiles.twelveFace_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Geodesy.Tiles.equalTiles_numbersFit
+#print axioms Geodesy.Tiles.twelveFace_numbersFit
 
 /-- info: 'Geodesy.Tiles.pmtilesId_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -4858,3 +4858,51 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.VectorTile.outer_only' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.VectorTile.outer_only
+
+/-- info: 'Geodesy.Tiles.uniq_eq_twelveFaceId' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.uniq_eq_twelveFaceId
+
+/-- info: 'Geodesy.Tiles.uniq_numbersApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.uniq_numbersApart
+
+/-- info: 'Geodesy.Tiles.uniq_numbersFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.uniq_numbersFit
+
+/-- info: 'Geodesy.Tiles.worldTile_pole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.worldTile_pole
+
+/-- info: 'Geodesy.VectorTile.sum_keep_drop' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.sum_keep_drop
+
+/-- info: 'Geodesy.VectorTile.keep_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.keep_covers
+
+/-- info: 'Geodesy.VectorTile.turns_triangle_turned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.turns_triangle_turned
+
+/-- info: 'Geodesy.VectorTile.drop_triangles_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.drop_triangles_count
+
+/-- info: 'Geodesy.VectorTile.drop_triangles_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.drop_triangles_no_gap
+
+/-- info: 'Geodesy.VectorTile.ringArea_three' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.ringArea_three
+
+/-- info: 'Geodesy.VectorTile.drop_quad_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.drop_quad_gap
+
+/-- info: 'Geodesy.VectorTile.drop_filling_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.drop_filling_gap

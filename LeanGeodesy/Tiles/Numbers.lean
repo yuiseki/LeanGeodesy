@@ -1,12 +1,15 @@
 import LeanGeodesy.Tiles.Directory
+import LeanGeodesy.Tiles.Parts
 import LeanGeodesy.Tiles.Scheme
 import Mathlib.Algebra.Order.Round
 
 /-!
 # Numbers for tiles, and positions in whole numbers
 
-* `pmtiles_numbersApart`, `equalTiles_numbersApart`: no two tiles of any zooms share a number.
-* `pmtiles_numbersFit`, `equalTiles_numbersFit`: how large the numbers get.
+* `pmtiles_numbersApart`, `twelveFace_numbersApart`, `uniq_numbersApart`: no two tiles of any zooms share a number.
+* `pmtiles_numbersFit`, `twelveFace_numbersFit`, `uniq_numbersFit`: how large the
+  numbers get.
+* `uniq_eq_twelveFaceId`: the HEALPix number is the count from `0`, plus `4`.
 * `pmtilesId_surjective`: every whole number is the number of a tile, so no number is wasted.
 * `round_position`, `floor_position`: **a position kept as a whole number of `10^-7` degrees** is off
   by at most half a unit when rounded and by less than one when cut, so two writers may differ by one
@@ -22,10 +25,10 @@ theorem pmtiles_numbersApart :
   obtain ⟨rfl, h1, h2⟩ := pmtilesId_injective t.1.2 t.2.2 t'.1.2 t'.2.2 h
   rw [show t = t' from Prod.ext (Fin.ext h1) (Fin.ext h2)]
 
-theorem equalTiles_numbersApart :
-    NumbersApart (T := fun z => Fin 12 × Tile z) fun z t => equalTilesId t.1 z t.2.1 t.2.2 := by
+theorem twelveFace_numbersApart :
+    NumbersApart (T := fun z => Fin 12 × Tile z) fun z t => twelveFaceId t.1 z t.2.1 t.2.2 := by
   intro z z' t t' h
-  obtain ⟨h0, rfl, h1, h2⟩ := equalTilesId_injective t.1.2 t.2.1.2 t.2.2.2 t'.1.2 t'.2.1.2 t'.2.2.2 h
+  obtain ⟨h0, rfl, h1, h2⟩ := twelveFaceId_injective t.1.2 t.2.1.2 t.2.2.2 t'.1.2 t'.2.1.2 t'.2.2.2 h
   rw [show t = t' from Prod.ext (Fin.ext h0) (Prod.ext (Fin.ext h1) (Fin.ext h2))]
 
 /-- **Down to zoom `31` the numbers of PMTiles fit in 64 bits, down to `26` in a double.** -/
@@ -35,9 +38,34 @@ theorem pmtiles_numbersFit :
   ⟨fun _ hz t => (pmtilesId_lt hz t.1.2 t.2.2).trans_le ((count_le_64_iff 31).2 le_rfl),
     fun _ hz t => (pmtilesId_lt hz t.1.2 t.2.2).trans_le ((count_le_53_iff 26).2 le_rfl)⟩
 
-theorem equalTiles_numbersFit :
-    NumbersFit (T := fun z => Fin 12 × Tile z) (fun z t => equalTilesId t.1 z t.2.1 t.2.2) 28 (2 ^ 60) :=
-  fun _ hz t => equalTilesId_lt hz t.1.2 t.2.1.2 t.2.2.2
+theorem twelveFace_numbersFit :
+    NumbersFit (T := fun z => Fin 12 × Tile z) (fun z t => twelveFaceId t.1 z t.2.1 t.2.2) 28 (2 ^ 60) :=
+  fun _ hz t => twelveFaceId_lt hz t.1.2 t.2.1.2 t.2.2.2
+
+/-- **The number HEALPix and EqualTiles use** is `4` more than the count from `0`. -/
+theorem uniq_eq_twelveFaceId (f z x y : ℕ) :
+    uniq z (f * 4 ^ z + morton z x y) = twelveFaceId f z x y + 4 := by
+  have : 0 < 4 ^ z := by positivity
+  rw [uniq, twelveFaceId]
+  omega
+
+/-- **No two tiles of any orders share it.** -/
+theorem uniq_numbersApart :
+    NumbersApart (T := fun z => Fin 12 × Tile z) fun z t =>
+      uniq z (t.1 * 4 ^ z + morton z t.2.1 t.2.2) := by
+  intro z z' t t' h
+  simp only [uniq_eq_twelveFaceId, Nat.add_right_cancel_iff] at h
+  exact twelveFace_numbersApart _ _ _ _ h
+
+/-- **Down to order `24` it fits in a double**, as the text of EqualTiles says. -/
+theorem uniq_numbersFit :
+    NumbersFit (T := fun z => Fin 12 × Tile z)
+      (fun z t => uniq z (t.1 * 4 ^ z + morton z t.2.1 t.2.2)) 24 (2 ^ 53) := by
+  intro z hz t
+  refine uniq_lt hz ?_
+  have h1 := morton_lt z t.2.1 t.2.2 t.2.1.2 t.2.2.2
+  have h2 : (t.1 : ℕ) * 4 ^ z ≤ 11 * 4 ^ z := Nat.mul_le_mul_right _ (by omega)
+  omega
 
 /-- **Every whole number is the number of a tile.** -/
 theorem pmtilesId_surjective (i : ℕ) : ∃ z, ∃ t : Tile z, pmtilesId z t.1 t.2 = i := by

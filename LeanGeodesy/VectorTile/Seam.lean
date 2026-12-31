@@ -132,7 +132,8 @@ theorem rounded_segment_near {a b s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     |along (round a) (round b) s - along a b s| ≤ 1 / 2 :=
   segment_near h0 h1 (by rw [abs_sub_comm]; exact abs_sub_round a) (by rw [abs_sub_comm]; exact abs_sub_round b)
 
-/-- **Cut on the seam, the two halves of a line meet there**: both tiles round the same height. -/
+/-- **Cut on the seam, the two halves of a line meet there**: both tiles round the same height.
+Nothing is left to prove once the cut point is the same number for both. -/
 theorem seam_exact (a b c : ℝ) :
     along (round a) (round c) 1 = along (round c) (round b) 0 := by simp [along]
 

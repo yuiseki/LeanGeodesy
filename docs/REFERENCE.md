@@ -684,7 +684,7 @@ tile above as well (`Nested`), and in the same tile however the place is written
   (`Sound.relabel`); places left out can be given to a branch of tiles by hand
   (`Sound.extend`).
 - There is always a place with places of another tile as near as one likes
-  (`exists_border`), so precision does not replace a rule.
+  (`exists_border`), the usual fact about connected sets.
 - Four rules for one axis are in use (`Tiles.AxisRules`): `floorIx`, `ceilIx`,
   `cutIx`, `wrapIx`. The first two differ exactly on the borders
   (`floorIx_eq_ceilIx_iff`) and turn into each other when counted from the other
@@ -696,12 +696,12 @@ tile above as well (`Nested`), and in the same tile however the place is written
 | Web Mercator, edges only | every place has a tile (`edgeScheme_covers`) | some have several (`edgeScheme_not_single`) |
 | Web Mercator, rounding down | the half-open square (`worldTile_eq_tileOfPoint`) | 180 degrees has none (`floorScheme_misses`) |
 | Web Mercator, last tile for what is outside | one tile each | 180 degrees west and east differ (`cutScheme_not_respects`) |
-| Web Mercator, wrapped | everything (`worldScheme_sound`), also counted from the south (`worldScheme_south_sound`) | |
+| Web Mercator, wrapped | all four when places a turn apart are the same (`worldScheme_sound`), also counted from the south (`worldScheme_south_sound`) | the poles, which the map does not show (`worldTile_pole`) |
 | Equal-area faces, `[0,1)` twice | | some places have no tile, some two (`looseScheme_not_covers`, `looseScheme_not_single`) |
 | Equal-area faces, `[0,1)` and `(0,1]` | everything but the poles (`faceScheme_sound`) | the poles |
 | The same with the poles given away | everything (`sphereScheme_sound`) | |
 | MBTiles table | the row turned round is another name for the same tile (`parent_flipEquiv`); one answer with a unique index (`reads_of_keyed`) | two answers without it (`two_answers`) |
-| PMTiles directory | read back (`decodeDir_encodeDir`), right look-up when runs keep apart (`find_iff`), by halving (`search_spec`), through leaves (`find_two_levels`) | tiles lost when runs overlap (`overlap_lost`) |
+| PMTiles directory | read back (`decodeDir_encodeDir`), right look-up when runs keep apart (`find_iff`), also through leaves (`find_two_levels`); halving is proved for an increasing function (`search_spec`), not for the list | tiles lost when runs overlap (`overlap_lost`) |
 
 These are statements about rules, not about programs.
 
@@ -751,6 +751,17 @@ says how often the ring `r` goes round `p`.
   (`exactly_one`).
 - `prune` leaves out an outer ring without area, or turned over, with all its
   holes; then a reader gets exactly the polygons that are left (`classify_prune`).
+
+That says nothing about gaps. Leaving out areas that rounding turned over
+(`VectorTile.Drop`) opens no gap at `p` when none of them goes round `p` the right
+way (`keep_covers`).
+
+- For triangles this is always so (`drop_triangles_no_gap`). At each point the
+  kept ones are one for each turn of the outline and one more for each triangle
+  turned over there (`drop_triangles_count`): overlap, never a gap.
+- With four corners it fails: a convex area may cross itself after rounding, have
+  negative area, and still be the only one at a point (`drop_quad_gap`). The same
+  happens to an area that fills a hole (`drop_filling_gap`).
 
 ### HEALPix
 
@@ -1132,7 +1143,7 @@ other file refers to the labels.
 | `LeanGeodesy/AuthalicShift.lean` | How far the authalic latitude is from the geodetic one: a bound for every ellipsoid (`authalicLat_shift`), below `0.0023` radians on WGS84 and GRS80 (`authalicLat_shift_earth`). The difference between the authalic latitudes of the two is not treated |
 | `LeanGeodesy/ConformalLatitude.lean` | Web Mercator's height from the sine (`mercatorY_eq_half_log_sin`); the isometric latitude, its derivative `M / (N cos φ)` and bijectivity; the conformal latitude as programs compute it (`conformalTan_eq`), its derivative and Newton's step |
 | `LeanGeodesy/Tiles/PaddedRange.lean` | Tile ranges with a margin shrink from zoom to zoom: inside at the last zoom means inside at all before, outside at one zoom means outside at all later |
-| `LeanGeodesy/Tiles/GlobalId.lean` | One number for a tile of any zoom: injective, without gaps, parents; PMTiles (one face, Hilbert) and EqualTiles (twelve faces, Morton), 64-bit bound |
+| `LeanGeodesy/Tiles/GlobalId.lean` | One number for a tile of any zoom: injective, without gaps, parents; PMTiles (one face, Hilbert) and twelve faces (Morton), 64-bit bound |
 | `LeanGeodesy/Tiles/Parts.lean` | Numbers `4 · 4^k + n` unique over all orders, below `2^53` up to order `24` (`nested_lt_iff`); a face split into files by its tiles of one order: each tile and its children in exactly one (`part_unique`, `part_children`); pixels as cells of a finer order |
 | `LeanGeodesy/Tiles/Scheme.lean` | What a tile specification has to settle; rules, renaming, places added by hand, borders |
 | `LeanGeodesy/Tiles/AxisRules.lean` | Rounding down, rounding up, staying inside and wrapping along one axis: where they differ |
@@ -1145,6 +1156,7 @@ other file refers to the labels.
 | `LeanGeodesy/VectorTile/Seam.lean` | Rounding that fits between neighbouring tiles, lines across a seam, rounding twice |
 | `LeanGeodesy/VectorTile/Winding.lean` | The sign of a ring under shifts, flips and rounding; outer rings and holes |
 | `LeanGeodesy/VectorTile/Cover.lean` | Rounding a map of areas: no gap with shared points, no overlap when no triangle turns over; leaving out lost rings with their holes |
+| `LeanGeodesy/VectorTile/Drop.lean` | Leaving out areas that rounding turned over: no gap for triangles, counterexamples for four corners and for a filled hole |
 | `LeanGeodesy/Tiles/Resample.lean` | Weighted means and bilinear interpolation stay between their values, planes are reproduced, the quick mean of four opaque pixels equals the weighted one |
 | `LeanGeodesy/Elevation/Residual.lean` | Elevations as rounded differences from a prediction: error bounds, no drift from level to level (`abs_chain_le`), drift when predicting from the originals (`openLoop_error`), zigzag and variable-length numbers |
 | `LeanGeodesy/Elevation/TerrainRGB.lean` | Terrarium within `1/512` m and Mapbox Terrain-RGB within `1/20` m, inside the range of each format |

@@ -382,7 +382,8 @@ def prune (gs : List (α × List α)) : List (α × List α) :=
 
 variable {area}
 
-/-- **Then a reader gets exactly the polygons that were left**, and no hole becomes a polygon. -/
+/-- **Then a reader gets exactly the polygons that were left**, and no hole becomes a polygon.  It does
+not say that the map has no gap: for that see `drop_triangles_no_gap` and `drop_quad_gap`. -/
 theorem classify_prune (gs : List (α × List α)) :
     classify area ((prune area gs).flatMap fun g => g.1 :: g.2) =
       (prune area gs).map fun g => g.1 :: g.2 := by

@@ -17,8 +17,10 @@ whether its run reaches the tile.
   (`Apart`).
 * `overlap_lost`: **without that a tile may be lost**: for the entries `5, 6, 7` and `6` the reader
   finds nothing at `7`.  The text of PMTiles 3 does not ask for `Apart`.
-* `search_spec`: halving the list finds that last entry, when the tile numbers go up.
-* `find_two_levels`: **a directory cut into leaves finds the same** as the whole one.
+* `search_spec`: halving finds the last place where an increasing function is not above `t`.  It is
+  stated for a function on the whole numbers, not for the list of `find`.
+* `find_two_levels`: **a directory cut into leaves finds the same** as the whole one.  Leaves are lists
+  here; the entries with run `0` that point to them in a file are not modelled.
 * `count_le_53_iff`, `count_le_64_iff`: how deep the numbers fit.
 -/
 
@@ -123,7 +125,7 @@ def decodeDir (bs : List ℕ) : Option (List Entry) :=
     (readMany n.1 r.2).bind fun l => (readMany n.1 l.2).map fun o =>
       zipEntries (readIds 0 i.1) r.1 l.1 (readOffsets none o.1 l.1)
 
-/-- **A directory is read back**, byte for byte, when its tile numbers never go down. -/
+/-- **A directory is read back** from its bytes, when its tile numbers never go down. -/
 theorem decodeDir_encodeDir (es : List Entry) (h : (es.map Entry.id).IsChain (· ≤ ·)) :
     decodeDir (encodeDir es) = some es := by
   have h0 : (0 :: es.map Entry.id).IsChain (· ≤ ·) := by

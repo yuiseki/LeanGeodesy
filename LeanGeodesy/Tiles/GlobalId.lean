@@ -6,14 +6,15 @@ import LeanGeodesy.Tiles.Morton3D
 
 An archive that holds all zooms numbers the tiles through: first those of zoom `0`, then those of
 zoom `1`, and so on.  With `n` faces and an order `d < 4^z` of the tiles of a face, the tile has the
-number `offset n z + f 4^z + d`.  PMTiles has one face and the Hilbert order; EqualTiles has the
-twelve HEALPix faces and the Morton order.
+number `offset n z + f 4^z + d`.  PMTiles has one face and the Hilbert order.  With the
+twelve HEALPix faces and the Morton order the same count starts at `0`; the number HEALPix itself
+uses, and EqualTiles after it, is `4` larger (`Tiles.Parts.uniq`, `uniq_eq_twelveFaceId`).
 
 * `globalId_injective`: no two tiles have the same number.
 * `exists_globalId`: every number is a tile, so there are no gaps.
 * `offset_eq`, `offset_twelve`: the closed forms `n (4^z - 1) / 3` and `4 (4^z - 1)`.
 * `globalId_div_four`: the number of the parent.
-* `pmtilesId_injective`, `equalTilesId_injective`: the two archives.
+* `pmtilesId_injective`, `twelveFaceId_injective`: one face and twelve.
 -/
 
 namespace Geodesy.Tiles
@@ -127,14 +128,15 @@ theorem pmtilesId_injective {z x y z' x' y' : ℕ} (hx : x < 2 ^ z) (hy : y < 2 
   rw [hilbertD_hilbertE z (x, y) ⟨hx, hy⟩, hilbertD_hilbertE z (x', y') ⟨hx', hy'⟩] at h3
   exact ⟨rfl, congrArg Prod.fst h3, congrArg Prod.snd h3⟩
 
-/-- The number of a tile in an EqualTiles archive of all twelve faces. -/
-def equalTilesId (f z x y : ℕ) : ℕ := 4 * (4 ^ z - 1) + f * 4 ^ z + morton z x y
+/-- The tiles of all twelve faces counted from `0`, without gaps.  This is not the number in the text of
+EqualTiles, which is HEALPix's `4 · 4^k + n` (`uniq`), `4` larger; and its archives hold one face each. -/
+def twelveFaceId (f z x y : ℕ) : ℕ := 4 * (4 ^ z - 1) + f * 4 ^ z + morton z x y
 
-theorem equalTilesId_injective {f z x y f' z' x' y' : ℕ} (hf : f < 12) (hx : x < 2 ^ z)
+theorem twelveFaceId_injective {f z x y f' z' x' y' : ℕ} (hf : f < 12) (hx : x < 2 ^ z)
     (hy : y < 2 ^ z) (hf' : f' < 12) (hx' : x' < 2 ^ z') (hy' : y' < 2 ^ z')
-    (h : equalTilesId f z x y = equalTilesId f' z' x' y') :
+    (h : twelveFaceId f z x y = twelveFaceId f' z' x' y') :
     f = f' ∧ z = z' ∧ x = x' ∧ y = y' := by
-  rw [equalTilesId, equalTilesId, ← offset_twelve, ← offset_twelve] at h
+  rw [twelveFaceId, twelveFaceId, ← offset_twelve, ← offset_twelve] at h
   obtain ⟨rfl, h1, h2⟩ := globalId_injective hf (morton_lt z x y hx hy) hf'
     (morton_lt z' x' y' hx' hy') h
   have h3 := congrArg (mortonDecode z) h2
@@ -142,9 +144,9 @@ theorem equalTilesId_injective {f z x y f' z' x' y' : ℕ} (hf : f < 12) (hx : x
   exact ⟨h1, rfl, congrArg Prod.fst h3, congrArg Prod.snd h3⟩
 
 /-- Up to zoom `28` the numbers of all twelve faces fit in 64 bits, with room to spare. -/
-theorem equalTilesId_lt {f z x y : ℕ} (hz : z ≤ 28) (hf : f < 12) (hx : x < 2 ^ z)
-    (hy : y < 2 ^ z) : equalTilesId f z x y < 2 ^ 60 := by
-  rw [equalTilesId, ← offset_twelve]
+theorem twelveFaceId_lt {f z x y : ℕ} (hz : z ≤ 28) (hf : f < 12) (hx : x < 2 ^ z)
+    (hy : y < 2 ^ z) : twelveFaceId f z x y < 2 ^ 60 := by
+  rw [twelveFaceId, ← offset_twelve]
   refine (globalId_mem hf (morton_lt z x y hx hy)).2.trans_le ?_
   refine (offset_mono 12 (Nat.succ_le_succ hz)).trans ?_
   rw [offset_twelve]

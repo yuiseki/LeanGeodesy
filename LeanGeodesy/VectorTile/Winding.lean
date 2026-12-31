@@ -184,7 +184,7 @@ def gather (s : ℤ) : List α → List α × List (List α)
   | a :: l => let r := gather s l
     if area a = 0 then r else if 0 < s * area a then ([], (a :: r.1) :: r.2) else (a :: r.1, r.2)
 
-/-- What a reader does: the first ring with an area says which sign is "outer"; a ring of that sign
+/-- What several readers do, though the specification fixes the sign: the first ring with an area says which sign is "outer"; a ring of that sign
 begins a polygon, the others are holes of the polygon before. -/
 def classify (l : List α) : List (List α) :=
   match l.find? (fun a => area a ≠ 0) with
