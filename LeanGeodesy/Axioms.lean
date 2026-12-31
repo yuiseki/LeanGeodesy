@@ -4906,3 +4906,79 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.VectorTile.drop_filling_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.VectorTile.drop_filling_gap
+
+/-- info: 'Geodesy.Tiles.halved_eq_lastFrom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.halved_eq_lastFrom
+
+/-- info: 'Geodesy.Tiles.lookup_eq_find' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.lookup_eq_find
+
+/-- info: 'Geodesy.Tiles.lookup_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.lookup_iff
+
+/-- info: 'Geodesy.Tiles.follow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.follow_iff
+
+/-- info: 'Geodesy.Tiles.follow_leaves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.follow_leaves
+
+/-- info: 'Geodesy.Tiles.leaf_late' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.leaf_late
+
+/-- info: 'Geodesy.Tiles.leaf_overlap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.leaf_overlap
+
+/-- info: 'Geodesy.Tiles.follow_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Tiles.follow_self
+
+/-- info: 'Geodesy.VectorTile.exists_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.exists_steps
+
+/-- info: 'Geodesy.VectorTile.pointsForm_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.pointsForm_iff
+
+/-- info: 'Geodesy.VectorTile.sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.sequence_iff
+
+/-- info: 'Geodesy.VectorTile.sequence_write' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.sequence_write
+
+/-- info: 'Geodesy.VectorTile.step_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.step_zero_iff
+
+/-- info: 'Geodesy.VectorTile.skip_chain' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.skip_chain
+
+/-- info: 'Geodesy.VectorTile.line_enough' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.line_enough
+
+/-- info: 'Geodesy.VectorTile.ring_tidy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.ring_tidy
+
+/-- info: 'Geodesy.VectorTile.rings_written' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.rings_written
+
+/-- info: 'Geodesy.VectorTile.enough_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.enough_flat
+
+/-- info: 'Geodesy.VectorTile.rounded_short' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.VectorTile.rounded_short

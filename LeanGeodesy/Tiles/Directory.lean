@@ -17,10 +17,10 @@ whether its run reaches the tile.
   (`Apart`).
 * `overlap_lost`: **without that a tile may be lost**: for the entries `5, 6, 7` and `6` the reader
   finds nothing at `7`.  The text of PMTiles 3 does not ask for `Apart`.
-* `search_spec`: halving finds the last place where an increasing function is not above `t`.  It is
-  stated for a function on the whole numbers, not for the list of `find`.
+* `search_spec`: halving finds the last place where an increasing function is not above `t`.
+  `Tiles.Lookup` applies it to the list of `find`.
 * `find_two_levels`: **a directory cut into leaves finds the same** as the whole one.  Leaves are lists
-  here; the entries with run `0` that point to them in a file are not modelled.
+  here; the entries with run `0` that point to them are in `Tiles.Lookup`.
 * `count_le_53_iff`, `count_le_64_iff`: how deep the numbers fit.
 -/
 
@@ -204,24 +204,28 @@ termination_by n - m
 
 /-- **Halving finds the last entry that does not begin after `t`**: those before the answer do not,
 those from the answer on do. -/
-theorem search_spec {f : ℕ → ℕ} (hf : StrictMono f) (t m n : ℕ) (hmn : m ≤ n)
+theorem search_spec {f : ℕ → ℕ} {n : ℕ} (hf : StrictMonoOn f (Set.Iio n)) (t m : ℕ) (hmn : m ≤ n)
     (hm : ∀ j < m, f j ≤ t) : m ≤ search f t m n ∧ search f t m n ≤ n ∧
       (∀ j < search f t m n, f j ≤ t) ∧ ∀ j, search f t m n ≤ j → j < n → t < f j := by
   fun_induction search f t m n with
   | case1 m n h k h1 ih =>
-    obtain ⟨a, b, c, d⟩ := ih (by omega) (fun j hj => (hf.monotone (by omega : j ≤ k)).trans h1.le)
+    have hk : k < n := by omega
+    obtain ⟨a, b, c, d⟩ := ih hf (by omega) (fun j hj =>
+      (hf.monotoneOn (show j < n by omega) hk (by omega : j ≤ k)).trans h1.le)
     exact ⟨by omega, b, c, d⟩
   | case2 m n h k h1 h2 ih =>
-    obtain ⟨a, b, c, d⟩ := ih (by omega) hm
+    have hk : k < n := by omega
+    obtain ⟨a, b, c, d⟩ := ih (hf.mono (Set.Iio_subset_Iio hk.le)) (by omega) hm
     refine ⟨a, by omega, c, fun j hj hn => ?_⟩
-    by_cases hk : j < k
-    · exact d j hj hk
-    · exact h2.trans_le (hf.monotone (by omega))
+    by_cases hj' : j < k
+    · exact d j hj hj'
+    · exact h2.trans_le (hf.monotoneOn hk hn (by omega))
   | case3 m n h k h1 h2 =>
+    have hk : k < n := by omega
     have e : f k = t := by omega
-    refine ⟨by omega, by omega, fun j hj => ?_, fun j hj _ => ?_⟩
-    · rw [← e]; exact hf.monotone (by omega)
-    · rw [← e]; exact hf (by omega)
+    refine ⟨by omega, by omega, fun j hj => ?_, fun j hj hn => ?_⟩
+    · rw [← e]; exact hf.monotoneOn (show j < n by omega) hk (by omega)
+    · rw [← e]; exact hf hk hn (by omega)
   | case4 m n h => exact ⟨le_rfl, hmn, hm, fun j hj hn => by omega⟩
 
 /-! ### Leaves -/

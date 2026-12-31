@@ -701,7 +701,7 @@ tile above as well (`Nested`), and in the same tile however the place is written
 | Equal-area faces, `[0,1)` and `(0,1]` | everything but the poles (`faceScheme_sound`) | the poles |
 | The same with the poles given away | everything (`sphereScheme_sound`) | |
 | MBTiles table | the row turned round is another name for the same tile (`parent_flipEquiv`); one answer with a unique index (`reads_of_keyed`) | two answers without it (`two_answers`) |
-| PMTiles directory | read back (`decodeDir_encodeDir`), right look-up when runs keep apart (`find_iff`), also through leaves (`find_two_levels`); halving is proved for an increasing function (`search_spec`), not for the list | tiles lost when runs overlap (`overlap_lost`) |
+| PMTiles directory | read back (`decodeDir_encodeDir`), right look-up when runs keep apart (`find_iff`), also through leaves (`find_two_levels`); by halving (`lookup_iff`), through leaves of any depth when they are placed well (`follow_iff`, `follow_leaves`) | tiles lost when runs overlap (`overlap_lost`), also across leaves (`leaf_overlap`), or when a pointer has a larger number than its first tile (`leaf_late`) |
 
 These are statements about rules, not about programs.
 
@@ -711,6 +711,12 @@ These are statements about rules, not about programs.
   the list of numbers (`readPoints_writePoints`, `readPaths_writePaths`), with
   the examples of the specification; steps between points within `2^30 - 1` of
   the corner fit in 32 bits (`step_bound`).
+- Minimum counts (`VectorTile.Counts`): the numbers written have the form the
+  specification asks for exactly when every line and ring has enough points
+  (`sequence_write`), and every sequence of that form comes from such lines or
+  rings (`sequence_iff`). A ring whose area is not zero can always be written:
+  leaving out repeated points keeps its area and at least three points
+  (`ring_tidy`). Three points are not enough for an area (`enough_flat`).
 - Seams (`VectorTile.Seam`): a point in the margin is `x` for one tile and
   `x - E` for its neighbour.
 
@@ -1150,9 +1156,11 @@ other file refers to the labels.
 | `LeanGeodesy/Tiles/WorldRule.lean` | Web Mercator held against `Scheme.Sound`; a rule for all longitudes |
 | `LeanGeodesy/Tiles/RowTable.lean` | Rows counted from the south; when a table of tiles has one answer |
 | `LeanGeodesy/Tiles/Directory.lean` | Directories of PMTiles: bytes, look-up, halving, leaves, depth of the numbers |
+| `LeanGeodesy/Tiles/Lookup.lean` | The look-up of PMTiles readers: halving a list of entries, and leaf directories of any depth |
 | `LeanGeodesy/Tiles/Numbers.lean` | Tile numbers apart, their size; positions as whole numbers of `10^-7` degrees |
 | `LeanGeodesy/HEALPix/SchemeSound.lean` | The equal-area tiles held against `Scheme.Sound`, with and without the poles |
 | `LeanGeodesy/VectorTile/Commands.lean` | Points, lines and rings as lists of numbers, read back; 32 bits |
+| `LeanGeodesy/VectorTile/Counts.lean` | The minimum numbers of points of lines and rings, and leaving out repeated points |
 | `LeanGeodesy/VectorTile/Seam.lean` | Rounding that fits between neighbouring tiles, lines across a seam, rounding twice |
 | `LeanGeodesy/VectorTile/Winding.lean` | The sign of a ring under shifts, flips and rounding; outer rings and holes |
 | `LeanGeodesy/VectorTile/Cover.lean` | Rounding a map of areas: no gap with shared points, no overlap when no triangle turns over; leaving out lost rings with their holes |

@@ -102,7 +102,10 @@ last entry whose id is not above the one it wants, and checks whether its run
 reaches that far.
 
 **Proved.** This finds exactly what the entries say if no run reaches into the next
-entry. Without that condition a tile can be lost.
+entry. Without that condition a tile can be lost. The same holds for the binary
+search that readers use, and through leaf directories of any depth, if each leaf
+entry has the id of the first tile of its leaf and no run reaches into the next
+leaf.
 
 **Text.** We found no sentence in the specification that forbids overlapping runs.
 
@@ -297,9 +300,8 @@ margin of a tile; a hole in a very thin polygon.
 - That the behaviour of the programs above is a violation of a specification.
   Where the text is silent there is nothing to violate.
 - Anything about floating point. The theorems use exact numbers.
-- Some parts are not proved yet: that a binary search over the entries of a
-  PMTiles directory finds the entry we describe, the entries that point to leaf
-  directories, and the minimum numbers of points that MVT requires.
+- That compression is right. The theorems about PMTiles and MVT start from the
+  uncompressed bytes or numbers.
 
 Two AI agents from other providers reviewed the repository before this text was
 written. They found one wrong description and some comments that said more than
