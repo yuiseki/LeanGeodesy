@@ -211,6 +211,8 @@ has a setting for them, `on_invalid_geometry`, with three ready-made choices:
 The last one repairs the shape by the even-odd rule. The flat outer ring encloses
 nothing, so the inside of the hole counts as filled.
 
+![Three steps: a thin triangle with a hole; after rounding, the outer ring is a line; after the repair, the hole is a filled triangle.](hole-after-repair.png)
+
 That rounding makes shapes invalid is known to the project:
 [#45](https://github.com/tilezen/mapbox-vector-tile/issues/45) led to the setting
 above, and [#100](https://github.com/tilezen/mapbox-vector-tile/issues/100), still
