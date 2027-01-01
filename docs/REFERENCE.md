@@ -1179,7 +1179,7 @@ circle is not covered.
 For a fixed geodesic, shorter than half a great circle on the auxiliary sphere, and a varying flattening `f`, the
 formula of Lambert with parametric latitudes (`lambert_first_order`) and that of Andoyer with geodetic latitudes, as
 in Boost.Geometry (`andoyer_first_order`), differ from the length by `o (f)`. There is no bound for a given `f`, and
-none that is uniform near antipodal points. The second-order formula of Thomas is not covered.
+none that is uniform near antipodal points. For the second-order formula of Thomas see `Geodesic.Thomas`.
 
 ### Geodesic.Vincenty
 
@@ -1211,6 +1211,12 @@ distance between two places in general.
 The polygon with `n ≥ 3` vertices at equal distances on a circle of angular radius `r < π / 2` contains the circle of
 radius `ρ` with `tan ρ = tan r cos (π / n)` and lies in the circle of radius `r`, which bounds its area
 (`area_regular_bounds`). The ellipsoid is not covered.
+
+### Geodesic.Thomas
+
+The second-order formula of Thomas, as Boost.Geometry computes it with parametric latitudes, differs from the length
+of a fixed geodesic, shorter than half a great circle on the auxiliary sphere, by `o (f²)` as the flattening `f` tends
+to `0` (`thomas_second_order`). There is no bound for a given `f`, and none that is uniform near antipodal points.
 
 ### CRS
 
@@ -1328,6 +1334,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Geodesic/Thomas.lean` | The distance formula of Thomas is right to the second order in the flattening |
 | `LeanGeodesy/Spherical/RegularPolygon.lean` | Bounds for a circle on the sphere drawn with n points |
 | `LeanGeodesy/Geodesic/Shortest.lean` | A geodesic is the shortest way within its belt |
 | `LeanGeodesy/Spherical/Rounding.lean` | Rounding unit vectors to whole coordinates: change of direction and of side |
