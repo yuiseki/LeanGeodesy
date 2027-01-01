@@ -5650,3 +5650,15 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Thomas.thomas_second_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Thomas.thomas_second_order
+
+/-- info: 'Geodesy.LongitudeWrap.wrapLon_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LongitudeWrap.wrapLon_mem
+
+/-- info: 'Geodesy.LongitudeWrap.ofDegrees_wrapLon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LongitudeWrap.ofDegrees_wrapLon
+
+/-- info: 'Geodesy.LongitudeWrap.eq_wrapLon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.LongitudeWrap.eq_wrapLon

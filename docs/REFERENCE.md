@@ -1218,6 +1218,12 @@ The second-order formula of Thomas, as Boost.Geometry computes it with parametri
 of a fixed geodesic, shorter than half a great circle on the auxiliary sphere, by `o (f²)` as the flattening `f` tends
 to `0` (`thomas_second_order`). There is no bound for a given `f`, and none that is uniform near antipodal points.
 
+### LongitudeWrap
+
+The usual code for a longitude in `[-180, 180)`, with `fmod` and a correction of negative remainders, gives a number in
+this range (`wrapLon_mem`) for the same longitude (`ofDegrees_wrapLon`), and it is the only one (`eq_wrapLon`).
+Floating-point remainders are not covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1334,6 +1340,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/LongitudeWrap.lean` | Bringing a longitude into [-180, 180) with fmod |
 | `LeanGeodesy/Geodesic/Thomas.lean` | The distance formula of Thomas is right to the second order in the flattening |
 | `LeanGeodesy/Spherical/RegularPolygon.lean` | Bounds for a circle on the sphere drawn with n points |
 | `LeanGeodesy/Geodesic/Shortest.lean` | A geodesic is the shortest way within its belt |
