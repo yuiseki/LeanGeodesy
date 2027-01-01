@@ -5558,3 +5558,23 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.share_mul_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.share_mul_cell
+
+/-- info: 'Geodesy.DiscArea.area_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.DiscArea.area_comparison
+
+/-- info: 'Geodesy.DiscArea.geodesicDisc_area_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.DiscArea.geodesicDisc_area_bounds
+
+/-- info: 'Geodesy.Andoyer.lambert_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Andoyer.lambert_first_order
+
+/-- info: 'Geodesy.Andoyer.andoyer_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Andoyer.andoyer_first_order
+
+/-- info: 'Geodesy.Andoyer.sphere_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Andoyer.sphere_ends

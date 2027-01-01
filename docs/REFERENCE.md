@@ -1166,6 +1166,21 @@ from them that the surface measure of the sphere is the image of the Lebesgue me
 (`map_cylinder`). Uniform longitudes and sines are therefore uniform points, also inside a cell of longitudes and
 latitudes (`surfaceArea_cell_inter`, `share_mul_cell`).
 
+### Geodesic.DiscArea
+
+Areas on the ellipsoid are between `a b` and `a²` times the areas on the unit sphere with the same longitudes and
+the parametric latitudes (`area_comparison`). With the bounds for distances this gives the area of a geodesic
+circle of radius `r` between `2 π a b (1 - cos (r / a))` and `2 π a² (1 - cos (r / b))`
+(`geodesicDisc_area_bounds`). Longitudes lie in `(-π, π)`. The difference from a polygon with its vertices on the
+circle is not covered.
+
+### Geodesic.Andoyer
+
+For a fixed geodesic, shorter than half a great circle on the auxiliary sphere, and a varying flattening `f`, the
+formula of Lambert with parametric latitudes (`lambert_first_order`) and that of Andoyer with geodetic latitudes, as
+in Boost.Geometry (`andoyer_first_order`), differ from the length by `o (f)`. There is no bound for a given `f`, and
+none that is uniform near antipodal points. The second-order formula of Thomas is not covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1282,6 +1297,8 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Geodesic/Andoyer.lean` | The distance formulas of Lambert and Andoyer are right to the first order in the flattening |
+| `LeanGeodesy/Geodesic/DiscArea.lean` | Bounds for the area of a geodesic circle on the ellipsoid |
 | `LeanGeodesy/Spherical/CylinderCoordinates.lean` | The surface measure from longitude and sine of the latitude; uniform points |
 | `LeanGeodesy/Spherical/ConvexPolygon.lean` | Area of a convex polygon on the sphere; the side of the sum of the vertices |
 | `LeanGeodesy/Geodesic/PolygonArea.lean` | Area of a polygon on the ellipsoid from one integral for each side; poles and holes |
