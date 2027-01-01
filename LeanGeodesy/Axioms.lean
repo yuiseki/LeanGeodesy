@@ -5602,3 +5602,15 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Vincenty.vincenty_equator_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Vincenty.vincenty_equator_not_tendsto
+
+/-- info: 'Geodesy.Spherical.sin_angle_rounded_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.sin_angle_rounded_le
+
+/-- info: 'Geodesy.Spherical.angle_rounded_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.angle_rounded_le
+
+/-- info: 'Geodesy.Spherical.tri_rounded_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.tri_rounded_pos

@@ -1191,6 +1191,13 @@ latitudes, is at most `π - 0.044` (`vincenty_tendsto_earth`). For two places on
 `vincenty_equator_not_tendsto`). These are statements about real numbers. How near the distance from the limit is to
 the length of the geodesic is not covered.
 
+### Spherical.Rounding
+
+A unit vector times `S`, rounded to whole coordinates, has a direction that differs by an angle whose sine is at most
+`√3 / (2 S)` (`sin_angle_rounded_le`, `angle_rounded_le`). A point stays on its side of the great circle through two
+points, all three rounded, if their determinant is more than `3 / S` (`tri_rounded_pos`). Points nearer to the great
+circle may change sides.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1307,6 +1314,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Spherical/Rounding.lean` | Rounding unit vectors to whole coordinates: change of direction and of side |
 | `LeanGeodesy/Geodesic/Vincenty.lean` | Where Vincenty's iteration converges, and where it does not |
 | `LeanGeodesy/Geodesic/Andoyer.lean` | The distance formulas of Lambert and Andoyer are right to the first order in the flattening |
 | `LeanGeodesy/Geodesic/DiscArea.lean` | Bounds for the area of a geodesic circle on the ellipsoid |
