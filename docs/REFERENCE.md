@@ -1150,6 +1150,22 @@ other, and equally often for all other points, the sum is the area of the region
 between two curves it is proved (`ringArea_between`). Longitudes are unwrapped. Series for the integral are not
 covered.
 
+### Spherical.ConvexPolygon
+
+Convex polygons on the sphere as intersections of the hemispheres on the left of their sides. The area is the sum
+of the interior angles less `(number of vertices - 2) π` (`area_polygonRegion`), by induction on the triangles at
+the first vertex (`polygonRegion_succ`). Convexity follows from the vertices lying on the left of the sides
+(`isConvex_of_left`). Choosing for each side the hemisphere that contains the sum of the vertices gives the same
+region for both directions of the ring (`centroidRegion_eq`, `centroidRegion_reverse`). Polygons with a dent are
+not covered.
+
+### Spherical.CylinderCoordinates
+
+Integrals over the space in the radius, the longitude and the sine of the latitude (`lintegral_spherical`), and
+from them that the surface measure of the sphere is the image of the Lebesgue measure on longitude and sine
+(`map_cylinder`). Uniform longitudes and sines are therefore uniform points, also inside a cell of longitudes and
+latitudes (`surfaceArea_cell_inter`, `share_mul_cell`).
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1266,6 +1282,8 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Spherical/CylinderCoordinates.lean` | The surface measure from longitude and sine of the latitude; uniform points |
+| `LeanGeodesy/Spherical/ConvexPolygon.lean` | Area of a convex polygon on the sphere; the side of the sum of the vertices |
 | `LeanGeodesy/Geodesic/PolygonArea.lean` | Area of a polygon on the ellipsoid from one integral for each side; poles and holes |
 | `LeanGeodesy/Spherical/HemisphereConvex.lean` | Intersections of hemispheres are convex, so a region with a dent is none |
 | `LeanGeodesy/Projection/RingArea.lean` | What the usual sum for the area of a longitude-latitude ring means |

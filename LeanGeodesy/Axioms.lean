@@ -5530,3 +5530,31 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.PolygonArea.ellipsoidArea_sdiff_holes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.PolygonArea.ellipsoidArea_sdiff_holes
+
+/-- info: 'Geodesy.Spherical.area_polygonRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.area_polygonRegion
+
+/-- info: 'Geodesy.Spherical.isConvex_of_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.isConvex_of_left
+
+/-- info: 'Geodesy.Spherical.centroidRegion_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.centroidRegion_eq
+
+/-- info: 'Geodesy.Spherical.centroidRegion_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.centroidRegion_reverse
+
+/-- info: 'Geodesy.Spherical.lintegral_spherical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.lintegral_spherical
+
+/-- info: 'Geodesy.Spherical.map_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.map_cylinder
+
+/-- info: 'Geodesy.Spherical.share_mul_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.share_mul_cell
