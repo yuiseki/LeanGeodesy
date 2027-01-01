@@ -1181,6 +1181,16 @@ formula of Lambert with parametric latitudes (`lambert_first_order`) and that of
 in Boost.Geometry (`andoyer_first_order`), differ from the length by `o (f)`. There is no bound for a given `f`, and
 none that is uniform near antipodal points. The second-order formula of Thomas is not covered.
 
+### Geodesic.Vincenty
+
+Vincenty's inverse method repeats `λ ↦ L + correction (λ)`. The correction changes at most at the rate
+`3.1 f σ / sin σ` for a flattening `f ≤ 1/100` (`abs_deriv_correction_le`), so the iteration converges where that is
+less than `1` (`vincenty_tendsto`), and with `f ≤ 1/298` for all pairs whose central angle, with parametric
+latitudes, is at most `π - 0.044` (`vincenty_tendsto_earth`). For two places on the equator with
+`(1 - f) π < L < π` successive values always differ by a fixed amount, and there is no limit (`vincenty_equator`,
+`vincenty_equator_not_tendsto`). These are statements about real numbers. How near the distance from the limit is to
+the length of the geodesic is not covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1297,6 +1307,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Geodesic/Vincenty.lean` | Where Vincenty's iteration converges, and where it does not |
 | `LeanGeodesy/Geodesic/Andoyer.lean` | The distance formulas of Lambert and Andoyer are right to the first order in the flattening |
 | `LeanGeodesy/Geodesic/DiscArea.lean` | Bounds for the area of a geodesic circle on the ellipsoid |
 | `LeanGeodesy/Spherical/CylinderCoordinates.lean` | The surface measure from longitude and sine of the latitude; uniform points |

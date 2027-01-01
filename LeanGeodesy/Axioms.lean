@@ -5578,3 +5578,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Andoyer.sphere_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Andoyer.sphere_ends
+
+/-- info: 'Geodesy.Vincenty.correction_eq_vincenty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.correction_eq_vincenty
+
+/-- info: 'Geodesy.Vincenty.abs_deriv_correction_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.abs_deriv_correction_le
+
+/-- info: 'Geodesy.Vincenty.vincenty_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.vincenty_tendsto
+
+/-- info: 'Geodesy.Vincenty.vincenty_tendsto_earth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.vincenty_tendsto_earth
+
+/-- info: 'Geodesy.Vincenty.vincenty_equator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.vincenty_equator
+
+/-- info: 'Geodesy.Vincenty.vincenty_equator_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Vincenty.vincenty_equator_not_tendsto
