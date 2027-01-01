@@ -5614,3 +5614,27 @@ This file is not imported by `LeanGeodesy`; the library's glob builds it.
 /-- info: 'Geodesy.Spherical.tri_rounded_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Geodesy.Spherical.tri_rounded_pos
+
+/-- info: 'Geodesy.Geodesic.Shortest.calibration_le_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.Shortest.calibration_le_length
+
+/-- info: 'Geodesy.Geodesic.Shortest.calibration_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.Shortest.calibration_geodesic
+
+/-- info: 'Geodesy.Geodesic.Shortest.geodesic_le_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Geodesic.Shortest.geodesic_le_length
+
+/-- info: 'Geodesy.Spherical.closedCap_subset_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.closedCap_subset_regular
+
+/-- info: 'Geodesy.Spherical.regular_subset_closedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.regular_subset_closedCap
+
+/-- info: 'Geodesy.Spherical.area_regular_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Geodesy.Spherical.area_regular_bounds

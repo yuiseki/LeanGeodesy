@@ -142,6 +142,8 @@ import LeanGeodesy.Projection.RhumbLonger
 import LeanGeodesy.Projection.MercatorDistance
 import LeanGeodesy.Geodesic.EllipsoidDistance
 import LeanGeodesy.Geodesic.AuxiliarySphere
+import LeanGeodesy.Spherical.RegularPolygon
+import LeanGeodesy.Geodesic.Shortest
 import LeanGeodesy.Spherical.Rounding
 import LeanGeodesy.Geodesic.Vincenty
 import LeanGeodesy.Geodesic.Andoyer

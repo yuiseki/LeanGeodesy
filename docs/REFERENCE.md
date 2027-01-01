@@ -1198,6 +1198,20 @@ A unit vector times `S`, rounded to whole coordinates, has a direction that diff
 points, all three rounded, if their determinant is more than `3 / S` (`tri_rounded_pos`). Points nearer to the great
 circle may change sides.
 
+### Geodesic.Shortest
+
+A geodesic between two successive turns of its latitude is at most as long as any continuously differentiable curve
+with the same ends that stays between the two parallels where it turns, and goes round the axis as often
+(`geodesic_le_length`). The proof is a calibration (`rate_le`, `calibration_le_length`, `calibration_geodesic`).
+Curves that leave this belt, geodesics past a turn and meridians are not covered, and so neither is the shortest
+distance between two places in general.
+
+### Spherical.RegularPolygon
+
+The polygon with `n ≥ 3` vertices at equal distances on a circle of angular radius `r < π / 2` contains the circle of
+radius `ρ` with `tan ρ = tan r cos (π / n)` and lies in the circle of radius `r`, which bounds its area
+(`area_regular_bounds`). The ellipsoid is not covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1314,6 +1328,8 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Spherical/RegularPolygon.lean` | Bounds for a circle on the sphere drawn with n points |
+| `LeanGeodesy/Geodesic/Shortest.lean` | A geodesic is the shortest way within its belt |
 | `LeanGeodesy/Spherical/Rounding.lean` | Rounding unit vectors to whole coordinates: change of direction and of side |
 | `LeanGeodesy/Geodesic/Vincenty.lean` | Where Vincenty's iteration converges, and where it does not |
 | `LeanGeodesy/Geodesic/Andoyer.lean` | The distance formulas of Lambert and Andoyer are right to the first order in the flattening |
