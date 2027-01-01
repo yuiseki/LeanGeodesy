@@ -142,6 +142,7 @@ import LeanGeodesy.Projection.RhumbLonger
 import LeanGeodesy.Projection.MercatorDistance
 import LeanGeodesy.Geodesic.EllipsoidDistance
 import LeanGeodesy.Geodesic.AuxiliarySphere
+import LeanGeodesy.Projection.MercatorPixel
 import LeanGeodesy.LongitudeWrap
 import LeanGeodesy.Geodesic.Thomas
 import LeanGeodesy.Spherical.RegularPolygon

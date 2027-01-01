@@ -1224,6 +1224,13 @@ The usual code for a longitude in `[-180, 180)`, with `fmod` and a correction of
 this range (`wrapLon_mem`) for the same longitude (`ofDegrees_wrapLon`), and it is the only one (`eq_wrapLon`).
 Floating-point remainders are not covered.
 
+- Web Mercator pixels with few digits (`Projection.MercatorPixel`). With longitudes in whole units of `10⁻⁷`
+  degrees the column of zoom 14 comes out exactly without exceeding 32 bits (`tileX_exact`, `tileX_no_overflow`).
+  Northward, the cubic Taylor polynomial around a tabulated latitude is off by at most `d⁴ / (4 c⁴)`
+  (`abs_mercatorY_sub_cubic_le`): with a table every `1/32°` less than `10⁻⁵` pixels up to about `78.4°`
+  (`cubic_pixel_mid`) and less than `3 · 10⁻⁴` in all of Web Mercator (`cubic_pixel_all`). Rounding in single
+  precision is not covered.
+
 ### CRS
 
 This layer does not formalise the EPSG specifications. It defines what a
@@ -1340,6 +1347,7 @@ other file refers to the labels.
 | `LeanGeodesy/Projection/MercatorDistance.lean` | Distances and circles measured on the Mercator map, with error bounds |
 | `LeanGeodesy/Geodesic/EllipsoidDistance.lean` | Distance on the ellipsoid, and the error of the haversine formula |
 | `LeanGeodesy/Geodesic/AuxiliarySphere.lean` | Geodesics on the ellipsoid from a great circle on Bessel's auxiliary sphere |
+| `LeanGeodesy/Projection/MercatorPixel.lean` | Web Mercator pixels in whole numbers and by a table with a cubic |
 | `LeanGeodesy/LongitudeWrap.lean` | Bringing a longitude into [-180, 180) with fmod |
 | `LeanGeodesy/Geodesic/Thomas.lean` | The distance formula of Thomas is right to the second order in the flattening |
 | `LeanGeodesy/Spherical/RegularPolygon.lean` | Bounds for a circle on the sphere drawn with n points |
